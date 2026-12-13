@@ -1,4 +1,5 @@
 import React, {Fragment, useMemo, useState} from 'react';
+import {DemoBar} from './mdx';
 
 // A recreation of the roadmap dashboard on one fictional dataset.
 // Internal view: sections by team, areas by functional area, every field.
@@ -93,6 +94,7 @@ export default function RoadmapDemo() {
 
   return (
     <div className="rmx">
+      <DemoBar hint="Switch views, pick a quarter or status, and click a row" />
       <div className="rmx__top">
         <span className="rmx__label">Recreation with fictional data</span>
         <div className="rmx__switch" role="group" aria-label="Roadmap view">

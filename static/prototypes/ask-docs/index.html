@@ -1,0 +1,883 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Docs in Meridian Studio: prototype</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{
+  --plum:#735385; --plum-6:#5C426A; --plum-0:#F5F3F6; --plum-1:#E7E2E9; --plum-3:#B9A9C2; --plum-4:#8F759D;
+  --text:#2C2D30; --helper:#5E6066; --subtle:#9C9EA3;
+  --border:#E0E1E5; --border-light:#F2F3F5;
+  --surface:#FFFFFF; --hover:#F7F8FA; --active:#F2F3F5; --canvas:#F7F8FA;
+  --blue:#2424F5; --yellow:#E8B931; --green:#28A050;
+  --shadow-sm:-0.4px -0.1px 5px 1.5px rgba(0,0,0,.06), 1px 5px 6px -0.4px rgba(0,0,0,.10);
+  --mark:#FFF3B8;
+}
+*{box-sizing:border-box}
+html,body{height:100%;margin:0}
+body{font-family:Inter,system-ui,sans-serif;font-size:14px;color:var(--text);background:#1D1E21;display:flex;flex-direction:column;overflow:hidden}
+button{font:inherit;color:inherit;cursor:pointer}
+svg{display:block;flex:none}
+
+/* Prototype controls: hidden on the portfolio copy */
+.proto{display:none!important;}
+.proto-orig{flex:none;display:flex;align-items:center;gap:16px;padding:6px 12px;background:#1D1E21;color:#C9CACF;font-size:12px}
+.proto b{color:#fff;font-weight:600}
+.proto .seg{display:inline-flex;border:1px solid #4A4B50;border-radius:2px;overflow:hidden}
+.proto .seg button{background:none;border:0;padding:3px 10px;color:#C9CACF;font-size:12px}
+.proto .seg button.on{background:#fff;color:#1D1E21;font-weight:600}
+.proto .note{margin-left:auto;color:#9C9EA3}
+
+.app{flex:1;min-height:0;display:flex;flex-direction:column;background:var(--surface)}
+
+/* Composer header, 53px */
+.hdr{flex:none;height:53px;display:flex;align-items:center;gap:12px;padding:0 16px;border-bottom:1px solid var(--border);background:var(--surface)}
+.hdr .vr{width:1px;height:20px;background:var(--border)}
+.crumb{display:flex;align-items:center;gap:8px;font-weight:600;font-size:14px}
+.crumb .sep{color:var(--subtle);font-weight:400}
+.crumb span{display:inline-flex;align-items:center;gap:6px}
+.hdr-right{margin-left:auto;display:flex;align-items:center;gap:8px}
+.cue-btn{height:30px;padding:0 12px;border-radius:12px;border:0;background:var(--plum);color:#fff;font-size:12px;font-weight:600;display:inline-flex;align-items:center;gap:6px}
+.cue-btn.open{background:var(--plum-0);color:var(--plum)}
+.mode{display:inline-flex;background:var(--active);border-radius:2px;padding:2px;font-size:12px}
+.mode span{padding:4px 10px;border-radius:2px;color:var(--helper)}
+.mode span.on{background:#fff;color:var(--text);font-weight:500;box-shadow:0 1px 2px rgba(0,0,0,.08)}
+.ib{width:30px;height:30px;border:0;background:none;border-radius:2px;display:inline-flex;align-items:center;justify-content:center;color:var(--helper);position:relative}
+.ib:hover{background:var(--hover)}
+.ib.on{background:var(--plum-0);color:var(--plum)}
+.ib.bordered{border:1px solid var(--border);background:#fff}
+.ib[data-tip]:hover::after{content:attr(data-tip);position:absolute;top:34px;right:0;white-space:nowrap;background:#2C2D30;color:#fff;font-size:12px;padding:4px 8px;border-radius:2px;z-index:20}
+.avatar{width:26px;height:26px;border-radius:50%;background:var(--plum-1);color:var(--plum-6);font-size:11px;font-weight:600;display:flex;align-items:center;justify-content:center}
+
+.body{flex:1;min-height:0;display:flex}
+.main{flex:1;min-width:0;display:flex;flex-direction:column}
+
+.docs-wrap{position:relative;display:inline-flex}
+.docs-link{height:30px;padding:0 10px 0 8px;border:0;background:none;border-radius:2px;font-size:13px;font-weight:500;color:var(--text);display:inline-flex;align-items:center;gap:6px;position:relative}
+.docs-link svg{color:var(--plum)}
+.docs-link:hover{background:var(--hover)}
+.docs-link.open{background:var(--plum-0);color:var(--plum-6)}
+.spot{position:absolute;top:42px;right:-40px;width:292px;z-index:40;background:#fff;border-radius:8px;padding:14px 14px 12px;box-shadow:0 0 0 1px rgba(0,0,0,.06),0 8px 28px rgba(28,20,34,.18);text-align:left}
+.spot::before{content:"";position:absolute;top:-5px;right:66px;width:10px;height:10px;background:#fff;transform:rotate(45deg);box-shadow:-1px -1px 0 rgba(0,0,0,.06)}
+.spot .new{display:inline-block;font-size:10px;font-weight:600;letter-spacing:.03em;color:#fff;background:var(--plum);border-radius:999px;padding:2px 7px;margin-bottom:8px}
+.spot h4{margin:0 0 4px;font-size:14px;font-weight:600}
+.spot p{margin:0 0 12px;font-size:13px;line-height:1.5;color:var(--helper)}
+.spot .acts{display:flex;align-items:center;gap:12px}
+.spot .txt{border:0;background:none;font-size:13px;color:var(--helper);padding:0}
+.spot kbd,.kbd{margin-left:auto;font:inherit;font-size:11px;color:var(--subtle);border:1px solid var(--border);border-radius:4px;padding:1px 5px}
+.body{position:relative}
+.cfg{position:relative}
+.cfg-help{position:absolute;right:10px;top:7px}
+/* NCT sub-header */
+.sub{flex:none;height:53px;display:flex;align-items:center;gap:8px;padding:0 16px;border-bottom:1px solid var(--border)}
+.sub .crumb{font-weight:500}
+.sub .crumb .dim{color:var(--helper);font-weight:400}
+.sub-right{margin-left:auto;display:flex;align-items:center;gap:8px}
+.status{font-size:12px;color:var(--helper);display:inline-flex;align-items:center;gap:6px;margin-right:4px}
+.status i{width:6px;height:6px;border-radius:50%;background:var(--green)}
+.btn{white-space:nowrap;height:30px;padding:0 12px;border-radius:2px;border:1px solid var(--border);background:#fff;font-size:13px;font-weight:500;display:inline-flex;align-items:center;gap:6px}
+.btn.primary{background:var(--plum);border-color:var(--plum);color:#fff}
+.btn:hover{background:var(--hover)} .btn.primary:hover{background:var(--plum-6)}
+
+/* Workspace */
+.work{flex:1;min-height:0;display:grid;grid-template-columns:minmax(0,4fr) minmax(250px,2fr);grid-template-rows:1fr 35%}
+.work.nocard{grid-template-columns:1fr}
+.work.nocard .cfg,.work.nocard .preview{display:none}
+.work.nocard{grid-template-rows:1fr}
+.canvas{position:relative;background:var(--canvas);background-image:radial-gradient(#D9DADF 1px,transparent 1px);background-size:18px 18px;overflow:hidden}
+.canvas-tools{position:absolute;left:12px;top:12px;display:flex;gap:6px;z-index:2}
+.search{height:30px;width:170px;border:1px solid var(--border);border-radius:2px;background:#fff;display:flex;align-items:center;gap:6px;padding:0 8px;color:var(--subtle);font-size:13px}
+.flow{position:absolute;left:50%;top:54%;width:560px;height:230px;transform:translate(-50%,-50%)}
+.flow svg.wires{position:absolute;inset:0}
+.card{position:absolute;width:150px;background:#fff;border:1px solid var(--border);border-radius:2px;padding:8px 10px;cursor:pointer}
+.card:hover{border-color:var(--plum-3)}
+.card.sel{border-color:var(--plum);box-shadow:0 0 0 1px var(--plum)}
+.card .t{display:flex;align-items:center;gap:6px;font-size:13px;font-weight:600}
+.card .m{margin-top:4px;font-size:12px;color:var(--helper);display:flex;align-items:center;gap:6px}
+.card .dot{width:6px;height:6px;border-radius:50%;background:var(--yellow)}
+.card .ic{width:20px;height:20px;border-radius:2px;display:flex;align-items:center;justify-content:center;background:var(--active);color:var(--helper)}
+.card.join .ic{background:#E6E6FD;color:var(--blue)}
+
+/* Card settings panel */
+.cfg{grid-row:1 / span 2;grid-column:2;border-left:1px solid var(--border);display:flex;flex-direction:column;min-width:0}
+.tabs{flex:none;display:flex;gap:20px;padding:0 16px;border-bottom:1px solid var(--border)}
+.tabs button{white-space:nowrap;border:0;background:none;padding:12px 0;font-size:13px;color:var(--helper);border-bottom:2px solid transparent;margin-bottom:-1px;display:inline-flex;align-items:center;gap:6px}
+.tabs button.on{color:var(--text);font-weight:600;border-bottom-color:var(--plum)}
+.cfg-body{flex:1;overflow:auto;padding:16px;display:flex;flex-direction:column;gap:14px}
+.field label{display:flex;align-items:center;gap:6px;font-size:12px;font-weight:500;margin-bottom:6px}
+.inp{height:30px;border:1px solid var(--border);border-radius:2px;padding:0 8px;display:flex;align-items:center;justify-content:space-between;font-size:13px;background:#fff}
+.inp.ph{color:var(--subtle)}
+.pair{display:grid;grid-template-columns:1fr auto 1fr;gap:8px;align-items:center}
+.mini{width:18px;height:18px;border:0;background:none;border-radius:50%;color:var(--subtle);display:inline-flex;align-items:center;justify-content:center;padding:0}
+.mini:hover{color:var(--plum);background:var(--plum-0)}
+.cfg-foot{flex:none;display:flex;justify-content:flex-end;gap:8px;padding:12px 16px;border-top:1px solid var(--border)}
+
+/* Preview */
+.preview{grid-column:1;border-top:1px solid var(--border);display:flex;min-height:0}
+.ptabs{flex:none;width:150px;border-right:1px solid var(--border);padding:8px;display:flex;flex-direction:column;gap:2px;font-size:13px}
+.ptabs div{padding:6px 8px;border-radius:2px;color:var(--helper)}
+.ptabs div.on{background:var(--active);color:var(--text);font-weight:500}
+.grid{flex:1;overflow:auto}
+table{border-collapse:collapse;width:100%;font-size:13px}
+th{position:sticky;top:0;height:34px;background:var(--hover);text-align:left;font-weight:600;padding:0 12px;border-right:1px solid var(--border);border-bottom:1px solid var(--border);white-space:nowrap}
+td{height:34px;padding:0 12px;color:var(--helper);border-right:1px solid var(--border);border-bottom:1px solid var(--border);white-space:nowrap}
+td.null{color:var(--subtle);font-style:italic}
+
+/* Right pane shared by Agent and Ask Docs */
+.pane{flex:none;width:404px;border-left:1px solid var(--border);display:none;flex-direction:column;min-height:0;background:#fff}
+#cuePane{width:360px}
+.pane.show{display:flex}
+.pane.wide{width:600px}
+.pane-h{flex:none;display:flex;align-items:center;justify-content:space-between;padding:10px;gap:8px}
+.pane-actions{display:flex;gap:6px}
+.pane-body{flex:1;overflow:auto;padding:14px 16px 16px}
+.send{flex:none;width:28px;height:28px;border-radius:50%;border:0;background:var(--plum);color:#fff;display:flex;align-items:center;justify-content:center}
+.fine{margin-top:8px;font-size:11px;color:var(--subtle);text-align:center;line-height:1.4}
+
+/* Ask Docs */
+.ad-h{flex:none;height:48px;display:flex;align-items:center;gap:4px;padding:0 10px 0 14px}
+.ad-h .ttl{display:flex;align-items:center;gap:8px;font-size:14px;font-weight:600;min-width:0}
+.ad-h .ttl span.t{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.ad-h .ttl svg{color:var(--plum)}
+.ad-h .sp{flex:1}
+.ad-h .ib{border-radius:6px}
+#docsBody{padding:8px 20px 20px}
+.scope{display:flex;align-items:center;gap:8px;font-size:12px;color:var(--helper);margin-bottom:12px}
+.chip{display:inline-flex;align-items:center;gap:5px;height:22px;padding:0 9px 0 7px;border-radius:999px;background:var(--active);color:var(--text);font-size:12px;font-weight:500;white-space:nowrap}
+.chip svg{color:var(--helper)}
+.hero{border-radius:8px;padding:16px;background:linear-gradient(180deg,var(--plum-0),#fff 85%);box-shadow:inset 0 0 0 1px var(--plum-1);cursor:pointer;transition:box-shadow .12s}
+.hero:hover{box-shadow:inset 0 0 0 1px var(--plum-3)}
+.hero .eyebrow{font-size:11px;color:var(--helper);margin-bottom:6px}
+.hero h3{margin:0 0 6px;font-size:17px;font-weight:600;letter-spacing:-.01em;display:flex;align-items:center;justify-content:space-between;gap:8px}
+.hero h3 svg{color:var(--plum)}
+.hero p{margin:0 0 12px;font-size:13px;color:var(--helper);line-height:1.5}
+.pills{display:flex;flex-wrap:wrap;gap:6px}
+.pill{height:26px;padding:0 10px;border-radius:999px;border:0;background:#fff;box-shadow:inset 0 0 0 1px var(--border);font-size:12px;color:var(--text)}
+.pill:hover{box-shadow:inset 0 0 0 1px var(--plum-3);color:var(--plum-6)}
+.blk-h{display:flex;align-items:center;gap:8px;margin:22px 0 6px;font-size:12px;font-weight:600;color:var(--helper)}
+.blk-h .lnk{margin-left:auto;border:0;background:none;padding:0;font-size:12px;font-weight:500;color:var(--plum)}
+.blk-h .soon{font-size:10px;font-weight:600;color:var(--plum);background:var(--plum-0);padding:1px 6px;border-radius:999px}
+.sq{display:flex;align-items:center;gap:10px;width:calc(100% + 20px);margin:0 -10px;text-align:left;border:0;background:none;padding:8px 10px;border-radius:6px;font-size:13px;line-height:1.4}
+.sq:hover{background:var(--hover)}
+.sq .go{margin-left:auto;color:var(--subtle);opacity:0;transition:opacity .12s}
+.sq:hover .go{opacity:1}
+.upd{display:flex;align-items:baseline;gap:10px;width:calc(100% + 20px);margin:0 -10px;text-align:left;border:0;background:none;padding:8px 10px;border-radius:6px;font-size:13px;line-height:1.4}
+.upd:hover{background:var(--hover)}
+.upd i{flex:none;width:6px;height:6px;border-radius:50%;background:var(--plum);transform:translateY(-2px)}
+.upd i.enh{background:none;box-shadow:inset 0 0 0 1.5px var(--plum-4)}
+.upd .t{flex:1;min-width:0}
+.upd .d{flex:none;font-size:12px;color:var(--subtle)}
+.ghost{border-radius:8px;border:1px dashed var(--border);padding:14px;font-size:13px;color:var(--helper)}
+.foot-links{display:flex;gap:16px;margin-top:24px;padding-top:14px;border-top:1px solid var(--border-light);font-size:12px}
+.foot-links a{color:var(--helper);text-decoration:none;display:inline-flex;align-items:center;gap:4px}
+.foot-links a:hover{color:var(--plum)}
+
+/* home */
+.pane{width:420px}
+#docsBody{padding:8px 24px 24px}
+.home-h{font-size:20px;font-weight:600;letter-spacing:-.015em;line-height:1.3;margin:20px 0 16px}
+.askhero{border-radius:14px;background:#fff;box-shadow:0 0 0 1.5px var(--plum-3),0 10px 28px rgba(115,83,133,.14);padding:14px 12px 10px 16px;transition:box-shadow .12s}
+.askhero:focus-within{box-shadow:0 0 0 1.5px var(--plum),0 0 0 5px var(--plum-0)}
+.askhero textarea{display:block;width:100%;border:0;outline:0;resize:none;font:inherit;font-size:14px;height:52px;color:var(--text);background:none}
+.askhero textarea::placeholder{color:var(--helper)}
+.askhero .bar{display:flex;align-items:center;justify-content:space-between;margin-top:4px}
+.askhero .send{width:30px;height:30px}
+.topics{display:flex;flex-wrap:wrap;gap:8px;margin-top:16px}
+.topic{height:30px;padding:0 12px;border-radius:999px;border:0;background:var(--hover);font-size:13px;color:var(--text);display:inline-flex;align-items:center;gap:6px}
+.topic:hover{background:var(--plum-0);color:var(--plum-6)}
+.topic svg{color:var(--plum)}
+.topic.page{background:none;box-shadow:inset 0 0 0 1px var(--border)}
+.topic.page:hover{box-shadow:inset 0 0 0 1px var(--plum-3)}
+.shelves{margin-top:36px;border-top:1px solid var(--border-light)}
+.shelf{display:flex;align-items:center;gap:14px;width:100%;text-align:left;border:0;background:none;padding:16px 0;border-bottom:1px solid var(--border-light)}
+.shelf .tile{flex:none;width:36px;height:36px;border-radius:10px;background:var(--plum-0);color:var(--plum);display:flex;align-items:center;justify-content:center}
+.shelf .tx{flex:1;min-width:0}
+.shelf b{display:flex;align-items:center;gap:8px;font-size:14px;font-weight:600}
+.shelf .sb{display:block;margin-top:2px;font-size:12.5px;color:var(--helper);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.shelf .n{flex:none;min-width:22px;height:22px;padding:0 7px;border-radius:999px;background:var(--active);font-size:12px;font-weight:500;color:var(--helper);display:flex;align-items:center;justify-content:center}
+.shelf .go{flex:none;color:var(--subtle)}
+.shelf:hover b{color:var(--plum)}
+.shelf:hover .go{color:var(--plum)}
+.shelf.soon{opacity:.6;cursor:default}
+.soonb{font-size:10px;font-weight:600;color:var(--plum);background:var(--plum-0);padding:1px 7px;border-radius:999px}
+.home-fine{margin-top:20px;font-size:11.5px;color:var(--subtle);line-height:1.5}
+.home-fine a{color:var(--helper);text-decoration:none}
+.home-fine a:hover{color:var(--plum)}
+.tag.ts{background:#FDECEC;color:#B4322F}
+.tag.how{background:#E6F4EA;color:#1F7A3D}
+.tag.kq{background:var(--active);color:var(--helper)}
+.lead-p{font-size:13px;color:var(--helper);line-height:1.5;margin:6px 0 10px}
+.doc pre{background:var(--hover);border-radius:6px;padding:10px 12px;font-size:12px;white-space:pre-wrap;word-break:break-word;margin:0 0 10px;font-family:ui-monospace,Menlo,monospace}
+
+/* run error matching */
+.status.fail{color:#B4322F} .status.fail i{background:#D9413D}
+.card.err{border-color:#E08E8B} .card.err .m{color:#B4322F}
+.errbar{position:absolute;left:12px;right:12px;top:52px;z-index:3;display:none;align-items:center;gap:10px;padding:7px 8px 7px 12px;background:#FDECEC;border:1px solid #F3C4C2;border-radius:6px;font-size:12.5px;color:#7A2320}
+.errbar b{flex:none} .errbar code,.alertc code{font-family:ui-monospace,Menlo,monospace;font-size:12px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.errbar code{flex:1;min-width:0}
+.errbar button{flex:none;border:0;background:#fff;border-radius:999px;height:26px;padding:0 12px 0 9px;font-size:12px;font-weight:600;color:var(--plum-6);box-shadow:inset 0 0 0 1px #F3C4C2;display:inline-flex;gap:6px;align-items:center}
+.errbar button svg{color:var(--plum)}
+.docs-link .badge{position:absolute;top:3px;right:3px;width:7px;height:7px;border-radius:50%;background:#D9413D;box-shadow:0 0 0 2px #fff;display:none}
+.alertc{margin-top:20px;border-radius:14px;background:#FEF6F5;box-shadow:inset 0 0 0 1px #F3C4C2;padding:14px}
+.alertc .k{display:flex;gap:8px;align-items:center;font-size:13px;font-weight:600;color:#B4322F}
+.alertc code{display:block;margin:6px 0 12px;color:#7A2320}
+.fix{display:flex;gap:12px;align-items:center;width:100%;text-align:left;border:0;background:#fff;border-radius:10px;padding:11px 12px;box-shadow:inset 0 0 0 1px var(--border)}
+.fix:hover{box-shadow:inset 0 0 0 1px var(--plum-3)}
+.fix .tx{flex:1;min-width:0} .fix small{display:block;font-size:11px;font-weight:600;color:var(--plum);margin-bottom:2px}
+.fix b{display:block;font-size:13.5px;font-weight:600;line-height:1.35} .fix .s{display:block;font-size:12.5px;color:var(--helper);margin-top:3px;line-height:1.45}
+.fix .go{flex:none;color:var(--subtle)}
+.match{font-size:10px;font-weight:600;color:#B4322F;background:#FDECEC;border-radius:999px;padding:2px 7px}
+.alertc + .home-h{font-size:16px;margin-top:26px}
+
+/* polish pass: one type scale (18 / 13.5 / 12), 8px rhythm, one accent, no ornament */
+#docsBody{padding:4px 24px 24px}
+.home-h{font-size:18px;font-weight:600;letter-spacing:-.01em;line-height:1.3;margin:20px 0 4px}
+.home-sub{margin:0 0 16px;font-size:13.5px;line-height:1.5;color:var(--helper)}
+.askhero{border-radius:10px;box-shadow:0 0 0 1px var(--plum-3),0 1px 2px rgba(44,45,48,.06);padding:12px 10px 10px 14px}
+.askhero:focus-within{box-shadow:0 0 0 1px var(--plum),0 0 0 4px var(--plum-0)}
+.askhero textarea{font-size:13.5px;height:44px;line-height:1.5}
+.askhero textarea::placeholder{color:var(--subtle)}
+.askhero .send{width:28px;height:28px}
+.chip{background:none;padding:0;height:auto;color:var(--helper);font-weight:400}
+.chip svg{color:var(--subtle)}
+.sec{margin:28px 0 10px;font-size:12px;font-weight:500;color:var(--helper)}
+.topics{margin-top:0;gap:8px}
+.topic{height:28px;padding:0 12px;background:#fff;box-shadow:inset 0 0 0 1px var(--border);font-size:13px}
+.topic:hover{background:#fff;box-shadow:inset 0 0 0 1px var(--plum-3);color:var(--plum-6)}
+.shelves{margin-top:0;border-top:0;border-radius:10px;box-shadow:inset 0 0 0 1px var(--border);overflow:hidden}
+.shelf{padding:12px 12px 12px 14px;gap:12px;border-bottom:1px solid var(--border-light)}
+.shelf:last-child{border-bottom:0}
+.shelf:hover{background:var(--hover)}
+.shelf:hover b{color:var(--text)}
+.shelf.soon:hover{background:none}
+.shelf .tile{width:20px;height:20px;border-radius:0;background:none;color:var(--helper)}
+.shelf b{font-size:13.5px}
+.shelf .sb{font-size:12px;margin-top:1px}
+.shelf .n{min-width:0;height:auto;padding:0;background:none;font-size:12px;font-weight:400;color:var(--subtle)}
+.home-fine{margin-top:20px;font-size:12px;color:var(--subtle);line-height:1.5}
+.alertc{display:block;width:100%;text-align:left;border:0;margin-top:16px;border-radius:10px;background:#fff;box-shadow:inset 0 0 0 1px var(--border);padding:12px 14px;font:inherit;color:inherit}
+.alertc:hover{box-shadow:inset 0 0 0 1px var(--plum-3)}
+.alertc .k{font-size:12px;font-weight:600;color:#B4322F;gap:7px}
+.alertc .k i{width:6px;height:6px;border-radius:50%;background:#D9413D}
+.alertc code{margin:4px 0 10px;color:var(--helper);font-size:12px}
+.alertc .fx{display:flex;gap:12px;align-items:center;padding-top:10px;border-top:1px solid var(--border-light)}
+.alertc .tx{flex:1;min-width:0}
+.alertc small{display:block;font-size:12px;font-weight:500;color:var(--plum);margin-bottom:2px}
+.alertc b{display:block;font-size:13.5px;font-weight:600;line-height:1.35}
+.alertc .s{display:block;font-size:12px;color:var(--helper);margin-top:2px;line-height:1.5}
+.alertc .go{flex:none;color:var(--subtle)}
+.alertc + .home-h{font-size:18px;margin-top:24px}
+.match{font-weight:500;font-size:11px}
+button:focus-visible,a:focus-visible{outline:2px solid var(--plum-4);outline-offset:2px}
+
+/* home sections with real content */
+.topics{margin-top:14px}
+.topic.page{color:var(--plum-6);box-shadow:inset 0 0 0 1px var(--plum-1);background:var(--plum-0)}
+.topic.page svg{color:var(--plum)}
+.hsec{margin-top:24px;border-radius:10px;box-shadow:inset 0 0 0 1px var(--border);overflow:hidden}
+.hh{display:flex;align-items:center;gap:10px;padding:10px 12px 10px 12px;background:var(--hover);border-bottom:1px solid var(--border)}
+.hh b{flex:1;font-size:13.5px;font-weight:600}
+.hi{flex:none;width:26px;height:26px;border-radius:7px;display:flex;align-items:center;justify-content:center;background:#fff;color:var(--helper);box-shadow:inset 0 0 0 1px var(--border)}
+.hi.new{background:var(--plum);color:#fff;box-shadow:none}
+.hi.fixi{background:#FDECEC;color:#B4322F;box-shadow:none}
+.all{border:0;background:none;padding:0;font-size:12px;font-weight:500;color:var(--plum)}
+.all:hover{text-decoration:underline}
+.hrow{display:flex;align-items:center;gap:10px;width:100%;text-align:left;border:0;background:#fff;padding:11px 12px 11px 14px;border-bottom:1px solid var(--border-light);text-decoration:none;color:inherit;font:inherit;cursor:pointer}
+.hrow:last-child{border-bottom:0}
+.hrow:hover{background:var(--hover)}
+.hrow .tx{flex:1;min-width:0}
+.hrow .t{display:block;font-size:13.5px;font-weight:500;line-height:1.4}
+.hrow .m{display:flex;align-items:center;gap:8px;margin-top:5px;font-size:12px;color:var(--helper)}
+.hrow .go{flex:none;color:var(--subtle)}
+
+.here-c{display:inline-flex;align-items:center;gap:6px;height:24px;padding:0 10px 0 8px;margin:4px 0 10px;border-radius:999px;background:var(--plum-0);color:var(--plum-6);font-size:12px;font-weight:500}
+.here-c svg{color:var(--plum)}
+.home-h{margin-bottom:6px}
+
+/* focused layout */
+.ctxline{display:flex;align-items:center;gap:6px;margin:2px 0 14px;font-size:12px;color:var(--helper);white-space:nowrap}
+.ctxline svg{color:var(--plum)} .ctxline b{font-weight:600;color:var(--text)}
+.ctxline i{width:3px;height:3px;border-radius:50%;background:var(--plum-3);margin:0 2px}
+.lead-h{display:flex;align-items:center;margin:28px 0 8px}
+.lead-h b{flex:1;font-size:13.5px;font-weight:600}
+.hsec.lead{margin-top:0;box-shadow:none;border:1px solid var(--border)}
+.hrow .d2{display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;margin-top:3px;font-size:12.5px;line-height:1.5;color:var(--helper)}
+.lrows{margin-top:16px}
+.lrow{display:flex;align-items:center;gap:10px;width:100%;text-align:left;border:0;background:none;padding:11px 2px;border-top:1px solid var(--border-light);font:inherit;color:inherit}
+.lrow:last-child{border-bottom:1px solid var(--border-light)}
+.lrow svg{flex:none;color:var(--helper)}
+.lrow b{flex:1;min-width:0;font-size:13.5px;font-weight:500;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.lrow .n{flex:none;font-size:12px;color:var(--subtle)}
+.lrow .go{flex:none;display:flex} .lrow .go svg{color:var(--subtle)}
+.lrow:hover b{color:var(--plum-6)} .lrow:hover svg{color:var(--plum)}
+.lrow.off{opacity:.6}
+
+/* thread */
+.msg-u{margin:8px 0 14px auto;max-width:86%;width:fit-content;background:var(--active);padding:8px 12px;border-radius:12px 12px 2px 12px;font-size:13px;line-height:1.45}
+.msg-a{margin:0 0 20px;font-size:13.5px;line-height:1.6}
+.msg-a p{margin:0 0 8px} .msg-a ol,.msg-a ul{margin:0 0 8px;padding-left:20px} .msg-a li{margin:3px 0}
+.pending{color:var(--helper);display:flex;align-items:center;gap:8px}
+.pending span{background:linear-gradient(90deg,var(--subtle) 30%,var(--text) 50%,var(--subtle) 70%);background-size:200% 100%;-webkit-background-clip:text;background-clip:text;color:transparent;animation:sh 1.2s linear infinite}
+@keyframes sh{from{background-position:120% 0}to{background-position:-80% 0}}
+.cite{display:inline-flex;align-items:center;justify-content:center;min-width:16px;height:16px;padding:0 4px;border-radius:999px;background:var(--plum-0);color:var(--plum);font-size:10px;font-weight:600;border:0;vertical-align:1px;margin-left:2px}
+.cite:hover{background:var(--plum-1)}
+.srccard{display:flex;align-items:center;gap:10px;width:100%;text-align:left;border:0;background:#fff;box-shadow:inset 0 0 0 1px var(--border);border-radius:8px;padding:10px 12px;margin-top:10px;font-size:12px}
+.srccard:hover{box-shadow:inset 0 0 0 1px var(--plum-3)}
+.srccard .ic{flex:none;width:28px;height:28px;border-radius:6px;background:var(--plum-0);color:var(--plum);display:flex;align-items:center;justify-content:center}
+.srccard b{display:block;font-size:13px;font-weight:600}
+.srccard .s{color:var(--helper)}
+.srccard .go{margin-left:auto;color:var(--subtle)}
+.fb{display:flex;gap:2px;margin-top:8px;color:var(--subtle)}
+.fb .ib{width:26px;height:26px;border-radius:6px}
+.fus{display:flex;flex-direction:column;align-items:flex-start;gap:6px;margin-top:14px}
+.fu{border:0;background:none;box-shadow:inset 0 0 0 1px var(--border);border-radius:999px;padding:6px 12px;font-size:12.5px;text-align:left;display:inline-flex;align-items:center;gap:6px}
+.fu:hover{box-shadow:inset 0 0 0 1px var(--plum-3);background:var(--plum-0)}
+.fu svg{color:var(--plum)}
+.boundary{margin:0 0 10px;padding:10px 12px;border-radius:8px;background:var(--hover);font-size:13px;line-height:1.5;display:flex;gap:8px}
+.boundary svg{color:var(--helper);margin-top:2px}
+.handoff{margin-top:12px;display:flex;align-items:center;gap:10px;font-size:12px;color:var(--helper)}
+.handoff .cue-btn{flex:none}
+.composer{flex:none;padding:8px 16px 12px}
+.composer .box{border-radius:12px;box-shadow:0 0 0 1px var(--border),0 2px 10px rgba(0,0,0,.05);padding:10px 10px 8px 12px;background:#fff;transition:box-shadow .12s}
+.composer .box:focus-within{box-shadow:0 0 0 1px var(--plum-4),0 0 0 4px var(--plum-0)}
+.composer textarea{display:block;width:100%;border:0;outline:0;resize:none;font:inherit;font-size:13.5px;height:38px;color:var(--text);background:none}
+.composer .bar{display:flex;align-items:center;justify-content:space-between;margin-top:4px}
+
+/* reader + updates */
+.doc{font-size:13.5px;line-height:1.65}
+.doc .path{font-size:11px;color:var(--helper)}
+.doc h1{font-size:21px;margin:4px 0 10px;font-weight:600;letter-spacing:-.01em}
+.doc h2{font-size:15px;margin:22px 0 6px;font-weight:600;scroll-margin-top:8px}
+.doc p{margin:0 0 10px} .doc ul,.doc ol{margin:0 0 10px;padding-left:20px} .doc li{margin:3px 0}
+.doc .warn{border-radius:6px;background:#FFF9E5;padding:10px 12px;margin:0 0 10px;font-size:13px}
+.doc .hl{background:var(--mark);box-shadow:0 0 0 4px var(--mark);border-radius:2px}
+.doc .warn.hl{box-shadow:0 0 0 2px var(--yellow)}
+.doc .here{display:inline-block;font-size:10px;font-weight:600;color:var(--plum);background:var(--plum-0);border-radius:999px;padding:1px 7px;margin-left:6px;vertical-align:2px}
+.tag{flex:none;font-size:10px;font-weight:600;letter-spacing:.02em;padding:2px 7px;border-radius:999px;background:var(--plum);color:#fff}
+.tag.enh{background:#fff;color:var(--plum);box-shadow:inset 0 0 0 1px var(--plum-3)}
+.rel-month{margin:20px 0 4px;font-size:12px;font-weight:600;color:var(--helper)}
+.rel-month:first-child{margin-top:4px}
+.rel{display:block;padding:12px 0;border-bottom:1px solid var(--border-light);text-decoration:none;color:inherit}
+.rel:hover h4{color:var(--plum)}
+.rel .top{display:flex;align-items:center;gap:8px;font-size:12px;color:var(--helper);margin-bottom:6px}
+.rel h4{margin:0 0 3px;font-size:14px;font-weight:600;line-height:1.35}
+.rel p{margin:0;font-size:13px;color:var(--helper);line-height:1.5}
+
+/* Agent pane */
+.cue-h .pill{display:flex;align-items:center;gap:4px;background:var(--active);border-radius:4px;padding:3px}
+.cue-h .sess{height:24px;border:1px solid var(--border);background:#fff;border-radius:2px;font-size:12px;font-weight:600;padding:0 8px;display:inline-flex;align-items:center;gap:6px}
+.cue-body h3{margin:8px 0 2px;font-size:18px;font-weight:600}
+.cue-body .subt{color:var(--helper);font-size:13px;margin-bottom:14px}
+.faq{display:flex;gap:10px;align-items:flex-start;padding:10px 12px;border-radius:6px;box-shadow:inset 0 0 0 1px var(--border);margin-bottom:8px;font-size:13px}
+.faq .d{font-size:12px;color:var(--helper);margin-top:2px}
+.faq .g{color:var(--plum);margin-top:1px}
+.cue-in{flex:none;padding:10px 16px 10px}
+.cue-in .box{border-radius:6px;box-shadow:0 1px 3px rgba(0,0,0,.05),0 4px 16px rgba(0,0,0,.06);padding:10px;border:1px solid var(--border-light)}
+.cue-in textarea{width:100%;border:0;outline:0;resize:none;font:inherit;font-size:13px;height:40px}
+.cue-in .bar{display:flex;align-items:center;justify-content:space-between}
+.cue-in .agent{font-size:12px;font-weight:500;color:var(--helper);display:inline-flex;align-items:center;gap:4px}
+</style>
+</head>
+<body>
+
+<div class="proto">
+  <b>Prototype controls</b>
+  <span>Customer</span>
+  <span class="seg" id="segCue"><button data-v="1">Has Agent</button><button data-v="0">No Agent</button></span>
+  <span>Scope</span>
+  <span class="seg" id="segPhase"><button data-v="1">Phase 1</button><button data-v="2">Phase 2</button></span>
+  <span>Last run</span>
+  <span class="seg" id="segFail"><button data-v="0">OK</button><button data-v="1">Failed</button></span>
+  <span>Panel</span>
+  <span class="seg" id="segLayout"><button data-v="1">Focused</button><button data-v="0">Full</button></span>
+  <span>First visit</span>
+  <span class="seg" id="segFirst"><button data-v="1">On</button><button data-v="0">Off</button></span>
+  <span class="note">Answers are scripted from real docs pages.</span>
+</div>
+
+<div class="app">
+  <header class="hdr">
+    <svg width="21" height="18" viewBox="0 0 82 72" fill="none"><path d="M81.9998 16.5657C81.9998 21.1461 80.1444 25.2875 77.146 28.2776C75.9699 29.4537 74.6198 30.456 73.1289 31.2345C71.2073 24.2107 64.7881 19.0505 57.1513 19.0505H24.8483C22.0735 19.0505 19.4479 19.738 17.1535 20.9473C16.7725 19.5558 16.5654 18.0814 16.5654 16.5657C16.5654 7.41313 23.9786 0 33.1311 0H65.4341C74.5866 0 81.9998 7.41313 81.9998 16.5657Z" fill="black"/><path d="M73.7176 35.6152C73.7176 40.1956 71.8622 44.337 68.8638 47.3271C67.6877 48.5033 66.3376 49.5055 64.8466 50.2841C62.925 43.2602 56.5058 38.1 48.8691 38.1H16.566C13.7913 38.1 11.1656 38.7875 8.87128 39.9968C8.49027 38.6053 8.2832 37.1309 8.2832 35.6152C8.2832 29.2457 11.878 23.7128 17.1541 20.9463C19.0757 27.9701 25.4949 33.1303 33.1317 33.1303H65.4347C68.2095 33.1303 70.8351 32.4429 73.1295 31.2336C73.5105 32.6251 73.7176 34.0994 73.7176 35.6152Z" fill="black"/><path d="M65.4343 54.666C65.4343 59.2464 63.579 63.3878 60.5806 66.3779C57.5822 69.3763 53.4408 71.2316 48.8687 71.2316H16.5657C7.41313 71.2316 0 63.8185 0 54.666C0 48.2965 3.59475 42.7635 8.87091 39.9971C10.7925 47.0209 17.2117 52.1811 24.8485 52.1811H57.1515C59.9263 52.1811 62.5519 51.4936 64.8463 50.2843C65.2273 51.6759 65.4343 53.1502 65.4343 54.666Z" fill="black"/></svg>
+    <span class="vr"></span>
+    <div class="crumb">
+      <span data-i="folders"></span><span>Order Planning</span><span class="sep">/</span>
+      <span data-i="app"></span><span>Customer Orders</span>
+    </div>
+    <div class="hdr-right">
+      <button class="cue-btn" id="cueBtn"><span data-i="sparkle" data-s="14"></span>Ask Agent</button>
+      <span class="mode"><span>Classic</span><span class="on">Next Gen</span></span>
+      <span class="vr"></span>
+      <button class="ib" data-tip="Admin Settings" data-i="gear"></button>
+      <button class="ib" data-i="bell"></button>
+      <span class="docs-wrap">
+        <button class="docs-link" id="docsBtn"><span data-i="askdocs" data-s="16"></span>Docs<i class="badge" id="docsBadge"></i></button>
+        <div class="spot" id="spot">
+          <span class="new">NEW</span>
+          <h4>Docs, now with a docs assistant</h4>
+          <p>Get answers from the Meridian docs for the screen you are on, and read the page without leaving your work.</p>
+          <div class="acts"><button class="btn primary" id="spotOpen">Open Docs</button><button class="txt" id="spotNo">Not now</button><kbd>⌘I</kbd></div>
+        </div>
+      </span>
+      <span class="avatar">MR</span>
+    </div>
+  </header>
+
+  <div class="body">
+    <div class="main">
+      <div class="sub">
+        <div class="crumb"><span class="dim">Prepare Orders</span><span class="sep">›</span><span>Orders with Customers</span></div>
+        <div class="sub-right">
+          <span class="status" id="runStatus"><i></i><span id="runStatusT">Updated</span></span>
+          <button class="ib bordered" data-i="gear"></button>
+          <button class="ib bordered" data-i="logs"></button>
+          <button class="ib bordered" data-i="dots"></button>
+          <button class="btn primary"><span data-i="play" data-s="14"></span>Run Transform</button>
+        </div>
+      </div>
+
+      <div class="work" id="work">
+        <div class="canvas" id="canvas">
+          <div class="canvas-tools">
+            <div class="search"><span data-i="search" data-s="14"></span>Search Card</div>
+            <button class="ib bordered" data-i="zoomin"></button>
+            <button class="ib bordered" data-i="zoomout"></button>
+            <button class="ib bordered" data-i="fit"></button>
+          </div>
+          <div class="errbar" id="errBar"><b>Run failed on Join</b><code id="errText"></code><button id="errFix"><span data-i="askdocs" data-s="14"></span>See the fix</button></div>
+          <div class="flow">
+            <svg class="wires" viewBox="0 0 560 230" fill="none" stroke="#B5B7BD" stroke-width="1.2">
+              <path d="M150 40 C185 40 170 115 205 115"/><path d="M150 190 C185 190 170 115 205 115"/><path d="M355 115 H410"/>
+            </svg>
+            <div class="card" data-card="table" style="left:0;top:12px"><div class="t"><span class="ic" data-i="table" data-s="14"></span>Orders</div><div class="m">7 columns</div></div>
+            <div class="card" data-card="table" style="left:0;top:162px"><div class="t"><span class="ic" data-i="table" data-s="14"></span>Customers</div><div class="m">4 columns</div></div>
+            <div class="card join" data-card="join" style="left:205px;top:87px"><div class="t"><span class="ic" data-i="join" data-s="14"></span>Join</div><div class="m" id="joinMeta">9 columns <span class="dot"></span></div></div>
+            <div class="card" data-card="table" style="left:410px;top:87px"><div class="t"><span class="ic" data-i="table" data-s="14"></span>orders_enriched</div><div class="m">Output table</div></div>
+          </div>
+        </div>
+
+        <aside class="cfg">
+          <button class="ib cfg-help" id="cfgHelp" data-tip="Docs for Join Settings" data-i="askdocs" data-s="16"></button>
+          <div class="tabs"><button class="on">Join Settings</button><button>Manage Columns</button></div>
+          <div class="cfg-body">
+            <div class="field"><label>Description</label><div class="inp ph">Enter Description</div></div>
+            <div class="field"><label>Join Type</label><div class="inp">Left Join <span data-i="chev" data-s="14"></span></div></div>
+            <div class="field">
+              <label>Tables</label>
+              <div class="pair"><div class="inp">Orders</div><button class="ib bordered" title="Swap Tables" data-i="swap"></button><div class="inp">Customers</div></div>
+            </div>
+            <div class="field"><label>Join Condition</label>
+              <div class="pair"><div class="inp">customer_id</div><span style="color:var(--helper)">=</span><div class="inp">customer_id</div></div>
+            </div>
+          </div>
+          <div class="cfg-foot"><button class="btn">Discard Changes</button><button class="btn primary">Apply Changes</button></div>
+        </aside>
+
+        <div class="preview">
+          <div class="ptabs"><div>Orders</div><div>Customers</div><div class="on">Join</div></div>
+          <div class="grid"><table id="grid"></table></div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Ask Docs pane -->
+    <aside class="pane" id="docsPane">
+      <div class="ad-h">
+        <button class="ib" id="adBack" title="Back" data-i="back" data-s="16"></button>
+        <div class="ttl"><span id="adIcon" data-i="askdocs"></span><span class="t" id="adTitle">Docs</span></div>
+        <span class="sp"></span>
+        <button class="ib" id="adNew" title="New question" data-i="edit" data-s="16"></button>
+        <a class="ib" id="adOpen" title="Open in docs" target="_blank" rel="noopener" data-i="ext" data-s="16"></a>
+        <button class="ib" id="wideBtn" title="Widen" data-i="max" data-s="16"></button>
+        <button class="ib" id="docsClose" title="Close" data-i="x" data-s="16"></button>
+      </div>
+      <div class="pane-body" id="docsBody"></div>
+      <div class="composer" id="composer">
+        <div class="box">
+          <textarea id="askInput" placeholder="Ask the docs"></textarea>
+          <div class="bar"><span class="chip"><span data-i="book" data-s="12"></span><span id="ctxChip"></span></span><button class="send" id="askSend" data-i="send" data-s="14"></button></div>
+        </div>
+        <div class="fine">The docs assistant answers only from Meridian docs. It cannot see your data or make changes.</div>
+      </div>
+    </aside>
+
+    <!-- Agent pane -->
+    <aside class="pane" id="cuePane">
+      <div class="pane-h cue-h">
+        <div class="pill"><button class="sess">New session <span data-i="chev" data-s="12"></span></button><button class="ib" style="width:24px;height:24px" data-i="plus" data-s="14"></button></div>
+        <div class="pane-actions">
+          <button class="ib bordered" data-i="panel"></button>
+          <button class="ib bordered" data-i="max"></button>
+          <button class="ib bordered" id="cueClose" data-i="x"></button>
+        </div>
+      </div>
+      <div class="pane-body cue-body">
+        <h3>Hi Maria Reyes</h3>
+        <div class="subt">Here are a few things I can help with</div>
+        <div class="faq"><span class="g" data-i="join" data-s="16"></span><div>Build a join between two cards<div class="d">Tell me the tables and the key</div></div></div>
+        <div class="faq"><span class="g" data-i="play" data-s="16"></span><div>Run this transform and check the output<div class="d">I will report row counts and errors</div></div></div>
+        <div class="faq"><span class="g" data-i="table" data-s="16"></span><div>Find rows with no matching customer<div class="d">Query the Join output</div></div></div>
+      </div>
+      <div class="cue-in">
+        <div class="box"><textarea id="cueInput" placeholder="Mention a card with @..."></textarea>
+          <div class="bar"><span class="agent"><span data-i="sparkle" data-s="12"></span>Meridian Agent <span data-i="chev" data-s="12"></span></span><button class="send" data-i="send" data-s="14"></button></div>
+        </div>
+        <div class="fine">AI can make mistakes. Please verify responses.</div>
+      </div>
+    </aside>
+  </div>
+</div>
+
+<script>
+/* ---------- icons (outline, 24 grid) ---------- */
+var P={
+ folders:'<path d="M9 4h3l2 2h5a2 2 0 0 1 2 2v7a2 2 0 0 1-2 2H9a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2"/><path d="M17 17v2a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-9a2 2 0 0 1 2-2h2"/>',
+ app:'<rect x="4" y="4" width="16" height="16" rx="2"/><path d="M4 9h16M9 9v11"/>',
+ gear:'<path d="M10.325 4.317c.426-1.756 2.924-1.756 3.35 0a1.724 1.724 0 0 0 2.573 1.066c1.543-.94 3.31.826 2.37 2.37a1.724 1.724 0 0 0 1.065 2.572c1.756.426 1.756 2.924 0 3.35a1.724 1.724 0 0 0-1.066 2.573c.94 1.543-.826 3.31-2.37 2.37a1.724 1.724 0 0 0-2.572 1.065c-.426 1.756-2.924 1.756-3.35 0a1.724 1.724 0 0 0-2.573-1.066c-1.543.94-3.31-.826-2.37-2.37a1.724 1.724 0 0 0-1.065-2.572c-1.756-.426-1.756-2.924 0-3.35a1.724 1.724 0 0 0 1.066-2.573c-.94-1.543.826-3.31 2.37-2.37c1 .608 2.296.07 2.572-1.065z"/><circle cx="12" cy="12" r="3"/>',
+ help:'<circle cx="12" cy="12" r="9"/><path d="M12 17v.01M12 13.5a1.5 1.5 0 0 1 1-1.5a2.6 2.6 0 1 0-3-4"/>',
+ bell:'<path d="M10 5a2 2 0 1 1 4 0a7 7 0 0 1 4 6v3a4 4 0 0 0 2 3H4a4 4 0 0 0 2-3v-3a7 7 0 0 1 4-6"/><path d="M9 17v1a3 3 0 0 0 6 0v-1"/>',
+ chev:'<path d="M6 9l6 6l6-6"/>', right:'<path d="M9 6l6 6l-6 6"/>', back:'<path d="M5 12h14M5 12l6 6M5 12l6-6"/>',
+ play:'<path d="M7 4v16l13-8z"/>', dots:'<circle cx="5" cy="12" r="1"/><circle cx="12" cy="12" r="1"/><circle cx="19" cy="12" r="1"/>',
+ logs:'<path d="M9 6h11M9 12h11M9 18h11M5 6v.01M5 12v.01M5 18v.01"/>',
+ x:'<path d="M18 6L6 18M6 6l12 12"/>', plus:'<path d="M12 5v14M5 12h14"/>',
+ max:'<path d="M16 4h4v4M14 10l6-6M8 20H4v-4M4 20l6-6"/>',
+ panel:'<rect x="4" y="4" width="16" height="16" rx="2"/><path d="M15 4v16"/>',
+ book:'<path d="M3 19a9 9 0 0 1 9 0a9 9 0 0 1 9 0M3 6a9 9 0 0 1 9 0a9 9 0 0 1 9 0M3 6v13M12 6v13M21 6v13"/>',
+ ext:'<path d="M12 6H6a2 2 0 0 0-2 2v10a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2v-6M11 13l9-9M15 4h5v5"/>',
+ send:'<path d="M12 19V5M5 12l7-7l7 7"/>',
+ up:'<path d="M7 11v8a1 1 0 0 1-1 1H4a1 1 0 0 1-1-1v-7a1 1 0 0 1 1-1h3a4 4 0 0 0 4-4V6a2 2 0 0 1 4 0v5h3a2 2 0 0 1 2 2l-1 5a2 3 0 0 1-2 2h-7a3 3 0 0 1-3-3"/>',
+ down:'<path d="M7 13V5a1 1 0 0 0-1-1H4a1 1 0 0 0-1 1v7a1 1 0 0 0 1 1h3a4 4 0 0 1 4 4v1a2 2 0 0 0 4 0v-5h3a2 2 0 0 0 2-2l-1-5a2 3 0 0 0-2-2h-7a3 3 0 0 0-3 3"/>',
+ table:'<rect x="4" y="4" width="16" height="16" rx="2"/><path d="M4 10h16M10 4v16"/>',
+ join:'<circle cx="9" cy="12" r="6"/><circle cx="15" cy="12" r="6"/>',
+ search:'<circle cx="10" cy="10" r="7"/><path d="M21 21l-6-6"/>',
+ zoomin:'<circle cx="10" cy="10" r="7"/><path d="M7 10h6M10 7v6M21 21l-6-6"/>',
+ zoomout:'<circle cx="10" cy="10" r="7"/><path d="M7 10h6M21 21l-6-6"/>',
+ fit:'<path d="M4 8V6a2 2 0 0 1 2-2h2M4 16v2a2 2 0 0 0 2 2h2M16 4h2a2 2 0 0 1 2 2v2M16 20h2a2 2 0 0 0 2-2v-2"/>',
+ swap:'<path d="M7 10h14l-4-4M17 14H3l4 4"/>',
+ pin:'<path d="M9 11a3 3 0 1 0 6 0a3 3 0 0 0-6 0"/><path d="M17.657 16.657L13.414 20.9a2 2 0 0 1-2.827 0l-4.244-4.243a8 8 0 1 1 11.314 0z"/>',
+ doc:'<path d="M14 3v4a1 1 0 0 0 1 1h4"/><path d="M17 21H7a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h7l5 5v11a2 2 0 0 1-2 2zM9 13h6M9 17h6"/>',
+ hash:'<path d="M5 9h14M5 15h14M11 4L7 20M17 4l-4 16"/>',
+ askdocs:'<path d="M3 19.5a8.5 8.5 0 0 1 9 0a8.5 8.5 0 0 1 9 0M3 7a8.5 8.5 0 0 1 9 0v12.5M3 7v12.5M21 11.5v8M12 7a8.5 8.5 0 0 1 2.5-1"/><path fill="currentColor" stroke="none" d="M18.6 1.2c0 2.4 1.4 3.8 3.8 3.8c-2.4 0-3.8 1.4-3.8 3.8c0-2.4-1.4-3.8-3.8-3.8c2.4 0 3.8-1.4 3.8-3.8z"/>',
+ edit:'<path d="M7 7H6a2 2 0 0 0-2 2v9a2 2 0 0 0 2 2h9a2 2 0 0 0 2-2v-1"/><path d="M20.385 6.585a2.1 2.1 0 0 0-2.97-2.97L9 12v3h3l8.385-8.415zM16 5l3 3"/>',
+ mega:'<path d="M18 8a3 3 0 0 1 0 6M10 8v11a1 1 0 0 1-1 1H8a1 1 0 0 1-1-1v-5"/><path d="M12 8l4.524-3.77A.9.9 0 0 1 18 4.922v12.156a.9.9 0 0 1-1.476.692L12 14H4a1 1 0 0 1-1-1V9a1 1 0 0 1 1-1h8"/>',
+ tool:'<path d="M7 10h3V7L6.5 3.5a6 6 0 0 1 8 8l6 6a2 2 0 0 1-3 3l-6-6a6 6 0 0 1-8-8z"/>',
+ ur:'<path d="M7 17L17 7M8 7h9v9"/>',
+ info:'<circle cx="12" cy="12" r="9"/><path d="M12 8v.01M11 12h1v4h1"/>',
+ sparkleO:'<path d="M12 4c0 5 3 8 8 8c-5 0-8 3-8 8c0-5-3-8-8-8c5 0 8-3 8-8z"/>'
+};
+var SPARKLE='<path fill="currentColor" stroke="none" d="M20.5402 3.36267C19.9643 2.75178 19.7201 1.83922 19.7201 1H19.16C19.16 1.83575 18.9181 2.74893 18.3386 3.35264C17.759 3.95635 16.8824 4.20833 16.0801 4.20833V4.79167C16.8857 4.79167 17.7618 5.04611 18.3483 5.64596C18.943 6.25433 19.16 7.15499 19.16 8H19.7201C19.7201 7.15156 19.9396 6.25159 20.5305 5.63594C21.1216 5.02029 21.9856 4.79167 22.8001 4.79167V4.20833C21.9889 4.20833 21.1242 3.98225 20.5402 3.36267Z"/><path fill="currentColor" stroke="none" d="M2.63989 13.75C5.552 13.75 7.48445 14.4196 8.70078 15.6866C9.91708 16.9536 10.5599 18.9666 10.5599 22H11.9999C11.9999 18.9666 12.6427 16.9536 13.859 15.6866C15.0753 14.4196 17.0078 13.75 19.9199 13.75V12.25C17.0078 12.25 15.0753 11.5804 13.859 10.3134C12.6427 9.04641 11.9999 7.03345 11.9999 4H10.5599C10.5599 7.03345 9.91708 9.04641 8.70078 10.3134C7.48445 11.5804 5.552 12.25 2.63989 12.25V13.75Z"/>';
+function ico(n,s){s=s||18;return '<svg width="'+s+'" height="'+s+'" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">'+(n==='sparkle'?SPARKLE:P[n])+'</svg>';}
+function paintIcons(root){(root||document).querySelectorAll('[data-i]').forEach(function(el){if(el.dataset.done)return;el.insertAdjacentHTML('afterbegin',ico(el.dataset.i,+el.dataset.s||0));el.dataset.done=1;});}
+
+/* ---------- docs content: taken from the live docs pages ---------- */
+var DOCS_BASE='#docs/';
+var PAGES={
+ join:{
+  ctx:'Join card docs', title:'Join: Combine Tables', url:'apply-transformations/join-combine-tables',
+  path:'Transform Notes / No Code Transform / Apply Transformations',
+  desc:'Merge columns from two tables by matching rows based on common values.',
+  sections:[['overview','Overview'],['add','Add Join Card'],['configure','Configure Join Settings'],['swap','Swap Tables']],
+  related:['Preview Output: Validate Data at Each Step','Manage Output Columns','Troubleshooting'],
+  qs:['left','swap','add'], action:'do',
+  html:'<h2 id="overview">Overview</h2><p>A Join card lets you combine data from two different tables by matching rows where specific column values align. Think of it like merging two spreadsheets side-by-side based on a common identifier.</p><p><b>Parent-child relationship:</b> A Join card always has exactly two parent cards (Table A and Table B). The joined output flows to any connected child cards.</p>'+
+   '<h2 id="add">Add Join Card</h2><div data-hl="add"><ol><li>Hover over the input table card on the canvas, and click the <b>+</b> button to its right.</li><li>Select <b>Add Join</b> from the options. The <b>Join Settings</b> panel opens automatically on the right side.</li><li>Configure your join settings.</li><li>Click <b>Apply Changes</b> to create the join.</li></ol></div>'+
+   '<h2 id="configure">Configure Join Settings</h2><p>When you add a Join card, the <b>Join Settings</b> panel opens on the right side. Add an optional description, then select one of the six join types and set the join conditions.</p>'+
+   '<h2 id="swap">Swap Tables</h2><p data-hl="swap">The <b>Swap Tables</b> option lets you instantly exchange the position of left and right tables. Swapping tables also swaps the column references in all your join conditions automatically. You don\'t need to reconfigure your rules manually.</p><p>For directional join types, the left table determines which rows are preserved in the output:</p><div data-hl="left"><ul><li><b>Left Join</b> keeps all rows from the left table</li><li><b>Left Anti Join</b> returns left table rows with no match in the right table</li><li><b>Left Semi Join</b> returns left table rows that have at least one match in the right table</li></ul></div><p data-hl="swap2">For <b>Inner Join</b>, <b>Outer Join</b>, and <b>Cross Join</b>, swapping tables does not affect which rows are returned, but it does change the column order in the output: left table columns always appear before the right table columns.</p>'
+ },
+ tour:{
+  ctx:'NCT Note docs', title:'Tour the NCT Interface', url:'tour-the-nct-interface',
+  path:'Transform Notes / No Code Transform',
+  desc:'Get familiar with the NCT canvas, toolbar, and navigation controls to work efficiently and build transformations with confidence.',
+  sections:[['overview','Overview'],['actions','Actions Menu'],['states','Understanding Card States on the Canvas']],
+  related:['Build Your First NCT Note','Key Concepts and Terminology','Best Practices'],
+  qs:['cache','import','dot'], action:'run',
+  html:'<h2 id="overview">Overview</h2><p>Canvas controls are the toolbar buttons and options you use when working in your NCT Note. When you click a card and the right panel opens, the canvas automatically shifts to keep the selected card visible.</p>'+
+   '<h2 id="actions">Actions Menu</h2><p>This menu is your central hub for NCT-level operations.</p><div class="warn" data-hl="import">Import Config is a destructive operation. It completely replaces your existing NCT configuration. The previous configuration cannot be recovered after a page refresh. Use Export Config to back up your current state before importing.</div><p><b>Export Config</b> downloads a complete snapshot of the current NCT\'s configuration as a file.</p><p data-hl="cache"><b>Refresh All Cache</b> is available when any card in your NCT is cached. It refreshes all cached cards, regardless of their current status. Keep the page open until the refresh completes.</p><p><b>Refresh Record Count</b> updates the record count on each card without re-running transformations or refreshing cached data.</p><div class="warn">Performance Note: all the above operations are resource-intensive and may impact system performance. Use them sparingly.</div>'+
+   '<h2 id="states">Understanding Card States on the Canvas</h2><p data-hl="dot"><b>Column count and schema changes:</b> the card shows the number of selected output columns. When there are schema changes within the card, a yellow dot appears beside the column count. Hover the yellow dot to see an aggregate count of what changed.</p><p data-hl="dot"><b>Saved state:</b> if the card has been modified since its last run, a yellow dot appears on the top-right corner of the saved icon to indicate the output is out of date and needs to be rerun.</p>'
+ }
+};
+var QA={
+ left:{q:'Which join type keeps every row from my left table?',page:'join',sec:'swap',hl:'left',secName:'Swap Tables',
+  a:'<p>Use a <b>Left Join</b>. It keeps all rows from the left table.{1}</p><p>Two other join types also follow the left table:</p><ul><li><b>Left Anti Join</b> returns left table rows with no match in the right table.</li><li><b>Left Semi Join</b> returns left table rows that have at least one match.</li></ul><p>If the wrong table is on the left, use <b>Swap Tables</b>. You do not need to rebuild the card.{1}</p>'},
+ swap:{q:'What changes when I swap tables?',page:'join',sec:'swap',hl:'swap',secName:'Swap Tables',
+  a:'<p><b>Swap Tables</b> exchanges the left and right tables and updates the column references in all your join conditions automatically.{1}</p><p>What it does to the output depends on the join type:</p><ul><li>For Left, Left Anti and Left Semi joins, it changes which table\'s rows are preserved.</li><li>For Inner, Outer and Cross joins, the rows stay the same and only the column order changes.</li></ul>'},
+ add:{q:'How do I add a Join card?',page:'join',sec:'add',hl:'add',secName:'Add Join Card',
+  a:'<ol><li>Hover over the input table card and click the <b>+</b> button to its right.</li><li>Select <b>Add Join</b>. The Join Settings panel opens on the right.</li><li>Configure the join settings.</li><li>Click <b>Apply Changes</b>.{1}</li></ol><p>A Join card always has exactly two parent cards.</p>'},
+ do:{q:'Join Orders and Customers for me',page:'join',sec:'add',hl:'add',secName:'Add Join Card',action:true,
+  a:'<div class="boundary">'+ico('info',15)+'<span>I can\'t make changes in your Note. I read the docs and point you to the right page.</span></div><p>Here is how to do it yourself:</p><ol><li>Hover over the <b>Orders</b> card and click the <b>+</b> button.</li><li>Select <b>Add Join</b> and pick <b>Customers</b> as the second table.</li><li>Set the join type and condition, then click <b>Apply Changes</b>.{1}</li></ol>'},
+ cache:{q:'What does Refresh All Cache do?',page:'tour',sec:'actions',hl:'cache',secName:'Actions Menu',
+  a:'<p><b>Refresh All Cache</b> refreshes every cached card in the Note, regardless of its current status. It is available when any card is cached.{1}</p><p>Keep the page open until it completes. It is resource-intensive, so use it sparingly.</p>'},
+ import:{q:'Can I undo Import Config?',page:'tour',sec:'actions',hl:'import',secName:'Actions Menu',
+  a:'<p>No. <b>Import Config</b> completely replaces the existing NCT configuration, and the previous one cannot be recovered after a page refresh.{1}</p><p>Use <b>Export Config</b> first to back up the current state.</p>'},
+ dot:{q:'What does the yellow dot on a card mean?',page:'tour',sec:'states',hl:'dot',secName:'Understanding Card States on the Canvas',
+  a:'<p>It depends on where the dot is:{1}</p><ul><li><b>Beside the column count:</b> the card has schema changes. Hover the dot to see what changed.</li><li><b>On the saved icon:</b> the card was modified since its last run, so its output is out of date and needs a rerun.</li></ul>'},
+ fail:{q:'Why did my run fail?',article:'nct-note-run-out-of-memory',secName:'Troubleshooting',
+  a:'<p>The run stopped with <b>memory limit exceeded</b>. The query needed more memory than the Note\'s compute allows. This usually happens on a card that joins, groups, sorts or uses a window function over millions of rows.{1}</p><p><b>Fix:</b> right-click the cards that feed the failing card, usually joins, and select <b>Cache this card</b>. Then run the Note again.</p>'},
+ run:{q:'Refresh the cache for me',page:'tour',sec:'actions',hl:'cache',secName:'Actions Menu',action:true,
+  a:'<div class="boundary">'+ico('info',15)+'<span>I can\'t make changes in your Note. I read the docs and point you to the right page.</span></div><p>To do it yourself, open the <b>Actions</b> menu at the top right of the Note and choose <b>Refresh All Cache</b>. Keep the page open until it completes.{1}</p>'}
+};
+var REL_BASE='#release-notes/';
+var AREA='NCT Notes';
+var RELEASES=[
+ {d:'November 28',m:'November 2026',tag:'Enhancement',id:'rn-nct-preview-download',t:'Download the Rows You See in an NCT Preview',p:"The Preview pane now has a Download icon, so you can export a card's rows as a CSV."},
+ {d:'November 14',m:'November 2026',tag:'New Feature',id:'rn-nct-cleaner-card',t:'Clean Many Columns at Once with the NCT Cleaner Card',p:'The new Cleaner card brings your String, Number, and Row cleaning steps into one place, with no SQL and no custom columns needed.'},
+ {d:'October 24',m:'October 2026',tag:'New Feature',id:'rn-nct-auto-propagation',t:'New Columns Flow Through Your NCT Without Card-by-Card Checks',p:'Turn on Auto Propagate Columns and new or renamed columns flow through your downstream cards, checked and ready to use, up to any SQL, Union or Aggregate card.'},
+ {d:'October 24',m:'October 2026',tag:'New Feature',id:'rn-nct-column-lineage',t:'Trace Any Column Across Your NCT',p:'View column lineage shows where a column comes from and where it was renamed, changed type, or unchecked.'},
+ {d:'October 10',m:'October 2026',tag:'Enhancement',id:'rn-nct-preview-panels',t:'NCT Preview Keeps Sort and Filter Open',p:'Refine NCT Preview results without reopening the Sort and Filter panels.'}
+];
+function tagHtml(t){return '<span class="tag'+(t==='Enhancement'?' enh':'')+'">'+t+'</span>';}
+var KB_BASE='#articles/';
+var KB=[
+ {id:'nct-note-run-out-of-memory',errors:['Code: 241. DB::Exception: (total) memory limit exceeded','Memory limit exceeded'],fix:'Cache the cards that feed the failing card, then run the Note again.',type:'Troubleshooting',c:'ts',t:'NCT run fails with "memory limit exceeded"',
+  p:"An NCT or SQL Transform run fails partway through when a large join, Group By, sort or window function needs more memory than the Note's compute allows.",
+  html:'<h2>Quick summary</h2><p>An NCT or SQL Transform run that fails with <b>memory limit exceeded</b> needs more memory than the Note\'s compute allows, usually on a card that joins, groups, sorts or uses a window function over millions of rows. Right-click the cards that feed the failing card, usually joins, and select <b>Cache this card</b>. Then run the Note again.</p><h2>What you see</h2><ul><li>An NCT or SQL Transform run fails partway through, often on a card that joins, groups, sorts or uses a window function over millions of rows.</li><li>Rerunning fails the same way.</li><li><b>View Logs</b> shows an out-of-memory error such as:</li></ul><pre>Code: 241. DB::Exception: (total) memory limit exceeded</pre><h2>Fix</h2><p><b>Cache the cards that feed the failing card.</b> These are usually joins. Right-click the card and select <b>Cache this card</b>. Caching splits one large query into smaller ones. This resolves most cases.</p>'},
+ {id:'nct-find-why-run-failed',type:'Troubleshooting',c:'ts',t:'An NCT Note run failed. How do I find out why?',
+  p:"Open the Note's logs to find the error, then match it to the fix for that error.",
+  html:'<h2>Quick summary</h2><p>When an NCT Note run fails, its status indicator turns red. Right-click the Note and select <b>View Logs</b> to see the error, then use the error message to find the fix.</p><h2>What you see</h2><p>The run status indicator at the upper right of the Note turns red, which means an error stopped the Note run.</p>'},
+ {id:'nct-slow-cache-cards',type:'How-to',c:'how',t:'Speed up a slow NCT run or preview by caching cards',
+  p:'Cache parent cards, turn off row counts and simplify heavy SQL so a large NCT previews and runs quickly.',
+  html:'<h2>Quick summary</h2><p>A large NCT that is slow to preview or run usually recomputes the same upstream cards again and again. Cache the parent cards of the card you\'re working on, turn off <b>Show Row Counts</b>, and simplify heavy SQL such as a cross join followed by <code>DISTINCT</code>.</p><h2>Steps</h2><ol><li>In the NCT toolbar, click the <b>NCT Settings</b> icon and turn off <b>Show Row Counts</b>. Counting rows adds a query for every card.</li><li>Cache the parent cards of the card you\'re building or exploring. Right-click each parent card and select <b>Cache this card</b>.</li><li>For a slow run, also cache heavy cards (joins and aggregates), cards that feed several output cards, and cards near the end of a long chain. Four or five well-placed caches are usually enough.</li></ol>'},
+ {id:'nct-upsert-keeps-old-rows',type:'FAQ',c:'kq',t:'Why does my NCT output table still have rows I filtered out?',
+  p:'With Upsert load behavior, rows from earlier runs stay in the output table until you delete them or overwrite the table.',
+  html:'<h2>Answer</h2><p>This is expected when the output table\'s <b>Load Behavior</b> is <b>Upsert</b>. Upsert inserts and updates rows by the columns in <b>Match rows on</b>, but it never deletes rows from earlier runs. To keep only the current output, use one of these:</p><ul><li><b>Upsert</b> with <b>Rows missing from the new data</b> set to <b>Delete them</b>.</li><li><b>Overwrite</b>, which replaces the whole table and also removes app users\' edits.</li><li>A filter in a downstream card.</li></ul>'}
+];
+var RUN_ERROR='Code: 241. DB::Exception: (total) memory limit exceeded: would use 54.29 GiB (attempt to allocate chunk of 5.00 GiB bytes), maximum: 54.00 GiB';
+function matchError(err){ // same rule the product would use: an article matches when one of its listed error strings appears in the run error
+  var e=err.toLowerCase();
+  return KB.filter(function(a){return (a.errors||[]).some(function(x){return e.indexOf(x.toLowerCase())>-1;});})[0]||null;
+}
+var TOPIC={fail:'Why did my run fail?',left:'Join types',swap:'Swap tables',add:'Add a Join card',cache:'Refresh All Cache',import:'Import Config',dot:'Yellow dots on cards'};
+var SUMMARY={
+ join:'<p><b>In short:</b> a Join card combines two tables by matching rows on column values. It always has exactly two parent cards.</p><ul><li>Add it from the <b>+</b> button on a table card, then set the join type and conditions.</li><li>There are six join types. For Left, Left Anti and Left Semi joins, the left table decides which rows are kept.</li><li><b>Swap Tables</b> flips the two tables and rewrites the conditions for you.</li></ul>',
+ tour:'<p><b>In short:</b> this page explains the controls on the NCT canvas.</p><ul><li>The <b>Actions</b> menu holds Note-level operations: Import and Export Config, Refresh All Cache, Refresh Record Count.</li><li>Import Config replaces the whole configuration and cannot be undone after a refresh.</li><li>Yellow dots on a card flag schema changes or output that needs a rerun.</li></ul>'
+};
+
+/* ---------- state ---------- */
+var qp=new URLSearchParams(location.search);
+var S={cue:qp.get('cue')!=='0',phase:+qp.get('phase')||1,pane:qp.get('pane')||'',card:qp.get('card')||'join',
+       view:qp.get('view')||'home',from:'home',reader:null,chat:[],wide:qp.get('wide')==='1',first:qp.get('first')!=='0',fail:qp.get('fail')==='1',focus:qp.get('layout')!=='full'};
+var $=function(id){return document.getElementById(id);};
+function pageKey(){return S.card==='join'?'join':'tour';}
+function page(){return PAGES[pageKey()];}
+function seg(id,val){document.querySelectorAll('#'+id+' button').forEach(function(b){b.classList.toggle('on',b.dataset.v===String(val));});}
+
+function render(){
+  seg('segCue',S.cue?1:0); seg('segPhase',S.phase); seg('segFirst',S.first?1:0); seg('segFail',S.fail?1:0); seg('segLayout',S.focus?1:0);
+  var M=S.fail?matchError(RUN_ERROR):null;
+  $('runStatus').classList.toggle('fail',S.fail); $('runStatusT').textContent=S.fail?'Failed':'Updated';
+  $('errBar').style.display=S.fail?'flex':'none'; $('errText').textContent=RUN_ERROR;
+  $('joinMeta').innerHTML=S.fail?'Failed':'9 columns <span class="dot"></span>';
+  $('docsBadge').style.display=(S.fail&&M&&S.pane!=='docs')?'block':'none';
+  $('cueBtn').style.display=S.cue?'':'none';
+  if(!S.cue&&S.pane==='cue')S.pane='';
+  $('cueBtn').classList.toggle('open',S.pane==='cue');
+  $('docsBtn').classList.toggle('open',S.pane==='docs');
+  $('spot').style.display=(S.first&&S.pane!=='docs')?'':'none';
+  document.querySelectorAll('.card').forEach(function(c){c.classList.toggle('sel',c.dataset.card==='join'&&S.card==='join');c.classList.toggle('err',c.dataset.card==='join'&&S.fail);});
+  $('work').classList.toggle('nocard',S.card!=='join');
+  $('docsPane').classList.toggle('show',S.pane==='docs');
+  $('docsPane').classList.toggle('wide',S.wide);
+  $('cuePane').classList.toggle('show',S.pane==='cue');
+  if(S.pane==='docs')renderDocs();
+}
+
+function renderDocs(){
+  var p=page(), body=$('docsBody'), v=S.view;
+  $('ctxChip').textContent=p.ctx;
+  $('adBack').style.display=v==='home'?'none':'';
+  $('adIcon').style.display=v==='home'?'':'none';
+  $('adNew').style.display=v==='thread'?'':'none';
+  $('adOpen').style.display=(v==='reader'||v==='article')?'':'none';
+  $('adTitle').textContent=v==='reader'?PAGES[S.reader.page].title:v==='updates'?"What's new in "+AREA:v==='kb'?'Troubleshooting '+AREA:v==='article'?'Troubleshooting':'Docs';
+  if(v==='article')$('adOpen').href=KB_BASE+S.article;
+  $('composer').style.display=(v==='updates'||v==='home'||v==='kb')?'none':'';
+  $('askInput').placeholder=(v==='reader'||v==='article')?'Ask about this page':v==='thread'?'Ask a follow-up':'Ask the docs';
+
+  if(v==='home'){
+    var what=pageKey()==='join'?'the Join card':'an NCT Note';
+    var M=S.fail?matchError(RUN_ERROR):null, h='';
+    if(M){
+      h+='<button class="alertc" data-article="'+M.id+'"><span class="k"><i></i>Last run failed</span><code>'+RUN_ERROR+'</code>';
+      h+='<span class="fx"><span class="tx"><small>Matching fix in Troubleshooting</small><b>'+M.t+'</b><span class="s">'+M.fix+'</span></span><span class="go">'+ico('right',16)+'</span></span></button>';
+    }
+    var what2=pageKey()==='join'?'Join card':'NCT Note';
+    if(S.focus){
+      h+='<div class="home-h">Docs assistant</div>';
+      h+='<div class="ctxline">'+ico('pin',13)+'<b>'+what2+'</b><i></i>Answers from Meridian docs<i></i>Follow-ups welcome</div>';
+      h+='<div class="askhero"><textarea id="askHome" placeholder="For example: '+QA[p.qs[0]].q+'"></textarea><div class="bar"><span></span><button class="send" data-send="1" title="Ask">'+ico('send',15)+'</button></div></div>';
+      h+='<div class="topics">';
+      (M?['fail']:[]).concat(p.qs).slice(0,3).forEach(function(k){h+='<button class="topic" data-q="'+k+'">'+TOPIC[k]+'</button>';});
+      h+='</div>';
+      var line=function(view,icon,label,n){return '<button class="lrow" data-view="'+view+'">'+ico(icon,16)+'<b>'+label+'</b><span class="n">'+n+'</span><span class="go">'+ico('right',15)+'</span></button>';};
+      if(M){
+        h+='<div class="lead-h"><b>More fixes for '+AREA+'</b><button class="all" data-view="kb">See all '+KB.length+'</button></div><div class="hsec lead">';
+        KB.filter(function(a){return a!==M;}).slice(0,2).forEach(function(a){h+='<button class="hrow" data-article="'+a.id+'"><span class="tx"><span class="t">'+a.t+'</span></span><span class="go">'+ico('right',15)+'</span></button>';});
+        h+='</div><div class="lrows">'+line('updates','mega','What\'s new in '+AREA,RELEASES.length);
+      } else {
+        var r0=RELEASES[0];
+        h+='<div class="lead-h"><b>New in '+AREA+'</b><button class="all" data-view="updates">See all '+RELEASES.length+'</button></div><div class="hsec lead">';
+        h+='<a class="hrow" target="_blank" rel="noopener" href="'+REL_BASE+r0.id+'"><span class="tx"><span class="t">'+r0.t+'</span><span class="d2">'+r0.p+'</span><span class="m">'+r0.d+'</span></span><span class="go">'+ico('right',15)+'</span></a>';
+        h+='</div><div class="lrows">'+line('kb','tool','Troubleshooting '+AREA,KB.length);
+      }
+      h+='<button class="lrow" data-open="overview">'+ico('book',16)+'<b>'+p.title+'</b><span class="n">Docs page</span><span class="go">'+ico('right',15)+'</span></button>';
+      if(S.phase===2)h+='<div class="lrow off">'+ico('doc',16)+'<b>Guides</b><span class="soonb">Phase 2</span></div>';
+      h+='</div><div class="home-fine">The docs assistant answers only from Meridian docs. It cannot see your data or make changes.</div>';
+      body.innerHTML=h; body.scrollTop=0; return;
+    }
+    h+='<div class="home-h">Docs assistant</div>';
+    h+='<div class="here-c">'+ico('pin',13)+'You are on '+what+'</div>';
+    h+='<p class="home-sub">Answers from the Meridian docs, matched to your screen. Follow-up questions welcome.</p>';
+    h+='<div class="askhero"><textarea id="askHome" placeholder="For example: '+QA[p.qs[0]].q+'"></textarea><div class="bar"><span></span><button class="send" data-send="1" title="Ask">'+ico('send',15)+'</button></div></div>';
+    h+='<div class="topics">';
+    (M?['fail']:[]).concat(p.qs).forEach(function(k){h+='<button class="topic" data-q="'+k+'">'+TOPIC[k]+'</button>';});
+    h+='<button class="topic page" data-open="overview">'+ico('book',13)+'Read: '+p.title+'</button></div>';
+    h+='<div class="hsec"><div class="hh"><span class="hi new">'+ico('mega',15)+'</span><b>What\'s new in '+AREA+'</b><button class="all" data-view="updates">See all '+RELEASES.length+'</button></div>';
+    RELEASES.slice(0,2).forEach(function(r){h+='<a class="hrow" target="_blank" rel="noopener" href="'+REL_BASE+r.id+'"><span class="tx"><span class="t">'+r.t+'</span><span class="m">'+tagHtml(r.tag)+r.d+'</span></span><span class="go">'+ico('right',15)+'</span></a>';});
+    h+='</div>';
+    var kl=KB.slice().sort(function(x,y){return (y===M)-(x===M);}).slice(0,2);
+    h+='<div class="hsec"><div class="hh"><span class="hi fixi">'+ico('tool',15)+'</span><b>Troubleshooting '+AREA+'</b><button class="all" data-view="kb">See all '+KB.length+'</button></div>';
+    kl.forEach(function(a){h+='<button class="hrow" data-article="'+a.id+'"><span class="tx"><span class="t">'+a.t+'</span><span class="m"><span class="tag '+a.c+'">'+a.type+'</span>'+(a===M?'<span class="match">Matches your last run</span>':'')+'</span></span><span class="go">'+ico('right',15)+'</span></button>';});
+    h+='</div>';
+    if(S.phase===2)h+='<div class="hsec"><div class="hh"><span class="hi">'+ico('doc',15)+'</span><b>Guides</b><span class="soonb">Phase 2</span></div><div class="hrow" style="cursor:default"><span class="tx"><span class="m">Custom guides for this screen</span></span></div></div>';
+    h+='<div class="home-fine">The docs assistant answers only from Meridian docs. It cannot see your data or make changes.</div>';
+    body.innerHTML=h; body.scrollTop=0;
+  } else if(v==='kb'){
+    var hk='<div class="lead-p">Fixes and answers for '+AREA+', from Articles and FAQs.</div>';
+    var Mk=S.fail?matchError(RUN_ERROR):null;
+    KB.slice().sort(function(a,b){return (b===Mk)-(a===Mk);}).forEach(function(a){hk+='<a class="rel" data-article="'+a.id+'" style="cursor:pointer"><div class="top"><span class="tag '+a.c+'">'+a.type+'</span>'+(a===Mk?'<span class="match">Matches your last run</span>':'')+'</div><h4>'+a.t+'</h4><p>'+a.p+'</p></a>';});
+    body.innerHTML=hk; body.scrollTop=0;
+  } else if(v==='article'){
+    var ar=KB.filter(function(a){return a.id===S.article;})[0];
+    body.innerHTML='<div class="doc"><div class="top" style="margin-top:6px"><span class="tag '+ar.c+'">'+ar.type+'</span></div><h1 style="margin-top:10px">'+ar.t+'</h1>'+ar.html+'</div>';
+    body.scrollTop=0;
+  } else if(v==='thread'){
+    var h2='', asked={};
+    S.chat.forEach(function(m){if(m.k)asked[m.k]=1;});
+    S.chat.forEach(function(m,i){
+      if(m.u){h2+='<div class="msg-u">'+m.u+'</div>';return;}
+      if(m.pending){h2+='<div class="msg-a pending">'+ico('askdocs',15)+'<span>Searching the docs</span></div>';return;}
+      h2+='<div class="msg-a">'+m.a;
+      if(m.k){var q=QA[m.k],pg=q.article?{title:KB.filter(function(a){return a.id===q.article;})[0].t,qs:[]}:PAGES[q.page];
+        h2+='<button class="srccard" data-src="'+m.k+'"><span class="ic">'+ico(q.article?'tool':'doc',15)+'</span><span><b>'+pg.title+'</b><span class="s">'+q.secName+'</span></span><span class="go">'+ico('right',14)+'</span></button>';
+        if(q.action&&S.phase===2){
+          h2+=S.cue?'<div class="handoff"><button class="cue-btn" data-handoff="'+m.k+'">'+ico('sparkle',14)+'Continue in Agent</button><span>Agent can do this for you.</span></div>'
+                   :'<div class="handoff"><span>'+ico('sparkle',14)+'</span><span>Agent can do this for you. Agent is available with the AI addendum.</span></div>';
+        }
+        h2+='<div class="fb"><button class="ib">'+ico('up',14)+'</button><button class="ib">'+ico('down',14)+'</button></div>';
+        if(i===S.chat.length-1){
+          var fu=(q.article?page().qs:PAGES[q.page].qs).filter(function(k){return !asked[k];}).slice(0,2);
+          if(fu.length){h2+='<div class="fus">';fu.forEach(function(k){h2+='<button class="fu" data-q="'+k+'">'+QA[k].q+'</button>';});h2+='</div>';}
+        }
+      }
+      h2+='</div>';
+    });
+    body.innerHTML=h2; body.scrollTop=body.scrollHeight;
+  } else if(v==='reader'){
+    var rp=PAGES[S.reader.page];
+    $('adOpen').href=DOCS_BASE+rp.url;
+    body.innerHTML='<div class="doc"><div class="path">'+rp.path+'</div><h1>'+rp.title+'</h1><div class="pills" style="margin-bottom:6px"><button class="pill" data-sum="1">'+ico('sparkleO',12).replace('<svg','<svg style="display:inline;vertical-align:-1px;margin-right:4px"')+'Summarise this page</button></div>'+rp.html+'</div>';
+    if(S.reader.hl)body.querySelectorAll('[data-hl="'+S.reader.hl+'"]').forEach(function(el){el.classList.add('hl');});
+    var hd=body.querySelector('#'+S.reader.sec);
+    if(hd&&S.reader.hl)hd.insertAdjacentHTML('beforeend','<span class="here">Answer is here</span>');
+    body.scrollTop=(hd&&S.reader.sec!=='overview')?Math.max(0,hd.offsetTop-body.offsetTop-8):0;
+  } else {
+    var h3='',last='';
+    RELEASES.forEach(function(r){
+      if(r.m!==last){h3+='<div class="rel-month">'+r.m+'</div>';last=r.m;}
+      h3+='<a class="rel" target="_blank" rel="noopener" href="'+REL_BASE+r.id+'"><div class="top">'+tagHtml(r.tag)+'<span>'+r.d+'</span></div><h4>'+r.t+'</h4><p>'+r.p+'</p></a>';
+    });
+    h3+='<div class="foot-links" style="border:0"><a target="_blank" rel="noopener" href="'+REL_BASE.replace('#','')+'">All release notes '+ico('ext',12)+'</a></div>';
+    body.innerHTML=h3; body.scrollTop=0;
+  }
+}
+
+function answer(userText,html,k){
+  S.pane='docs'; S.first=false; S.view='thread'; S.reader=null;
+  S.chat.push({u:userText}); var slot={pending:true}; S.chat.push(slot); render();
+  setTimeout(function(){delete slot.pending; slot.a=html; if(k)slot.k=k; if(S.pane==='docs'&&S.view==='thread')render();},650);
+}
+function ask(k){var q=QA[k];answer(q.q,q.a.replace(/\{1\}/g,'<button class="cite" data-src="'+k+'">1</button>'),k);}
+function askFree(text){
+  var t=text.toLowerCase(), k=null, pk=(S.view==='reader'&&S.reader)?S.reader.page:pageKey();
+  if(/summar/.test(t)){answer(text,SUMMARY[pk]);return;}
+  if(S.fail&&/fail|error|memory|why/.test(t)){ask('fail');return;}
+  if(pk==='join'){k=/swap/.test(t)?'swap':/for me|do it|join orders/.test(t)?'do':/left|keep|all rows/.test(t)?'left':/add|create|how do i/.test(t)?'add':null;}
+  else{k=/cache/.test(t)&&/for me|do it/.test(t)?'run':/cache/.test(t)?'cache':/import|undo/.test(t)?'import':/dot|yellow/.test(t)?'dot':null;}
+  if(k){ask(k);return;}
+  answer(text,'<p>This prototype has a small set of scripted answers. Try one of the suggested questions for this screen.</p>');
+}
+function openReader(pk,sec,hl){S.pane='docs';S.first=false;S.from=S.view==='reader'?S.from:S.view;S.view='reader';S.reader={page:pk,sec:sec,hl:hl||null};render();}
+function openDocs(){S.pane='docs';S.first=false;render();var a=$('askHome');if(a)a.focus();}
+
+/* ---------- events ---------- */
+$('docsBtn').onclick=function(){if(S.pane==='docs'){S.pane='';render();}else openDocs();};
+$('spotOpen').onclick=function(e){e.stopPropagation();openDocs();};
+$('spotNo').onclick=function(e){e.stopPropagation();S.first=false;render();};
+$('cfgHelp').onclick=function(){S.view='home';S.reader=null;openDocs();};
+$('cueBtn').onclick=function(){S.pane=S.pane==='cue'?'':'cue';render();};
+$('docsClose').onclick=$('cueClose').onclick=function(){S.pane='';render();};
+$('wideBtn').onclick=function(){S.wide=!S.wide;render();};
+$('adBack').onclick=function(){
+  if(S.view==='reader'){S.view=S.from||'home';S.reader=null;}
+  else if(S.view==='article'){S.view=S.afrom||'kb';S.afrom=null;}
+  else S.view='home';
+  render();
+};
+$('adNew').onclick=function(){S.chat=[];S.view='home';render();};
+$('segCue').onclick=function(e){if(e.target.dataset.v){S.cue=e.target.dataset.v==='1';render();}};
+$('segPhase').onclick=function(e){if(e.target.dataset.v){S.phase=+e.target.dataset.v;render();}};
+$('segFail').onclick=function(e){if(e.target.dataset.v){S.fail=e.target.dataset.v==='1';if(S.view==='article'||S.view==='thread'){S.view='home';S.chat=[];}render();}};
+$('errFix').onclick=function(e){e.stopPropagation();var m=matchError(RUN_ERROR);S.pane='docs';S.first=false;S.afrom='home';S.article=m.id;S.view='article';render();};
+$('segLayout').onclick=function(e){if(e.target.dataset.v){S.focus=e.target.dataset.v==='1';render();}};
+$('segFirst').onclick=function(e){if(e.target.dataset.v){S.first=e.target.dataset.v==='1';if(S.first)S.pane='';render();}};
+$('canvas').onclick=function(e){
+  var c=e.target.closest('.card'); var next=c&&c.dataset.card==='join'?'join':'none';
+  if(next!==S.card){S.card=next;S.reader=null;S.chat=[];S.view='home';render();}
+};
+$('docsBody').onclick=function(e){
+  if(e.target.closest('[data-send]')){var hv=$('askHome').value.trim();if(hv)askFree(hv);return;}
+  var el=e.target.closest('[data-q],[data-open],[data-src],[data-handoff],[data-view],[data-sum],[data-article]'); if(!el)return;
+  if(el.dataset.article){S.afrom=S.view;S.article=el.dataset.article;S.view='article';render();return;}
+  if(el.dataset.q)ask(el.dataset.q);
+  else if(el.dataset.open)openReader(pageKey(),el.dataset.open);
+  else if(el.dataset.src){var q=QA[el.dataset.src];if(q.article){S.article=q.article;S.view='article';render();}else openReader(q.page,q.sec,q.hl);}
+  else if(el.dataset.view){S.view=el.dataset.view;render();}
+  else if(el.dataset.sum)askFree('Summarise this page');
+  else if(el.dataset.handoff){S.pane='cue';render();$('cueInput').value=QA[el.dataset.handoff].q;$('cueInput').focus();}
+};
+$('docsBody').addEventListener('keydown',function(e){
+  if(e.target.id==='askHome'&&e.key==='Enter'&&!e.shiftKey){e.preventDefault();var v=e.target.value.trim();if(v)askFree(v);}
+});
+function submit(){var v=$('askInput').value.trim();if(!v)return;$('askInput').value='';askFree(v);}
+$('askSend').onclick=submit;
+$('askInput').onkeydown=function(e){if(e.key==='Enter'&&!e.shiftKey){e.preventDefault();submit();}};
+window.addEventListener('keydown',function(e){
+  if((e.metaKey||e.ctrlKey)&&e.key.toLowerCase()==='i'){e.preventDefault();openDocs();($('askHome')||$('askInput')).focus();}
+});
+
+/* ---------- preview grid ---------- */
+(function(){
+  var cols=['order_id','customer_id','order_date','sku','quantity','customer_name','region'];
+  var rows=[['SO-104817','C-2291','2026-11-24','BV-330-CL','480','Northgate Foods','West'],
+    ['SO-104818','C-1047','2026-11-24','BV-500-OR','1,200','Harlow Retail Group','North'],
+    ['SO-104819','C-3382','2026-11-25','BV-330-CL','96',null,null],
+    ['SO-104820','C-2291','2026-11-25','SN-120-SL','720','Northgate Foods','West'],
+    ['SO-104821','C-0915','2026-11-26','BV-500-OR','240','Pine Street Market','South'],
+    ['SO-104822','C-1047','2026-11-26','SN-120-SL','1,440','Harlow Retail Group','North'],
+    ['SO-104823','C-4410','2026-11-27','BV-330-CL','60',null,null]];
+  var h='<thead><tr>'+cols.map(function(c){return '<th>'+c+'</th>';}).join('')+'</tr></thead><tbody>';
+  rows.forEach(function(r){h+='<tr>'+r.map(function(v){return v===null?'<td class="null">null</td>':'<td>'+v+'</td>';}).join('')+'</tr>';});
+  $('grid').innerHTML=h+'</tbody>';
+})();
+
+paintIcons();
+render();
+if(qp.get('article')){S.pane='docs';S.first=false;S.article=qp.get('article');S.view='article';render();}
+// deep links for review: ?pane=docs  ?q=left  ?read=swap  ?view=updates  ?first=0
+if(qp.get('q')&&QA[qp.get('q')])ask(qp.get('q'));
+if(qp.get('read')&&QA[qp.get('read')]){var rq=QA[qp.get('read')];openReader(rq.page,rq.sec,rq.hl);}
+</script>
+</body>
+</html>

@@ -2,9 +2,9 @@
 
 export const intro = {
   name: 'Vidya Patil',
-  title: 'Senior technical writer and documentation lead',
+  title: 'Documentation Lead · Product Education · AI',
   facts: ['Prague', 'Authorized to work in the Czech Republic'],
-  line: 'I write complex product guides, lead cross-functional release programs, and build prototypes and AI tools.',
+  line: 'I help people learn complex software through docs, in-product help and video, and I build the AI workflows that keep it all in step with each release.',
 };
 
 export type Tile = {
@@ -28,13 +28,13 @@ export const tiles: Tile[] = [
   {
     n: '02',
     title: 'AI',
-    text: 'What I build with AI: site changes I shipped, prototypes, Claude skills my team uses every day, release work automated from Jira, and an AI assistant I evaluated.',
+    text: 'One product change turned into docs, release notes, in-product help and video; help that finds users inside the product; and AI answers tested against the docs.',
     links: [{label: 'See the AI work', to: '/ai'}],
   },
   {
     n: '03',
     title: 'Program management',
-    text: 'One platform rollout from planning to publication, the sprint checkpoints product managers work to, and how Product and Customer Success agree before each release.',
+    text: 'How I run a release launch end to end: planning, the Customer Success briefing, the customer email, the release note and the walkthrough video.',
     links: [{label: 'See the program work', to: '/program-management'}],
   },
   {

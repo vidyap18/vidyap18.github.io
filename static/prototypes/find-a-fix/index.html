@@ -1,0 +1,159 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Find a fix in Contact support: prototype</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400&display=swap">
+<style>
+:root{--ink:#1c1d21;--ink2:#4a4c55;--ink3:#7a7d87;--rule:#e3e4e8;--soft:#f6f6f8;--plum:#5b3d66;--plum-soft:#f3eef5;--red:#b42318;--red-soft:#fdf0ef;--green:#1f7a4d;--green-soft:#eaf6ef;--amber:#8a5a00;--amber-soft:#fdf3dc}
+*{box-sizing:border-box}
+html,body{margin:0;height:100%}
+body{font:14px/1.45 Inter,system-ui,sans-serif;color:var(--ink);background:#eceef2;display:flex;flex-direction:column}
+button{font:inherit;cursor:pointer}
+.studio{flex:none;display:flex;align-items:center;gap:10px;padding:10px 16px;background:#fff;border-bottom:1px solid var(--rule);color:var(--ink2);font-size:13px}
+.studio b{color:var(--ink)}
+.studio .sp{flex:1}
+.studio .av{width:26px;height:26px;border-radius:50%;background:#d9d3e0;color:var(--plum);display:grid;place-items:center;font-size:11px;font-weight:600}
+.stage{flex:1;display:flex;align-items:center;justify-content:center;padding:18px;background:rgba(28,29,33,.38)}
+.modal{width:min(980px,100%);height:min(600px,100%);display:flex;flex-direction:column;background:#fff;border-radius:10px;box-shadow:0 24px 60px rgba(0,0,0,.25);overflow:hidden}
+.mh{display:flex;align-items:center;justify-content:space-between;padding:14px 20px;border-bottom:1px solid var(--rule)}
+.mh h1{margin:0;font-size:17px;font-weight:600}
+.mh .x{border:0;background:none;font-size:20px;color:var(--ink3)}
+.mb{flex:1;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,.92fr);min-height:0}
+.form{padding:18px 20px;overflow:auto}
+label{display:block;font-weight:600;font-size:13px;margin:0 0 6px}
+label i{color:var(--red);font-style:normal}
+input,select,textarea{width:100%;font:inherit;padding:9px 11px;border:1px solid #cfd1d8;border-radius:6px;background:#fff;color:var(--ink)}
+input:focus,textarea:focus{outline:2px solid var(--plum);outline-offset:-1px;border-color:var(--plum)}
+.field{margin-bottom:16px}
+.row{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+.tries{display:flex;flex-wrap:wrap;gap:6px;margin-top:8px;font-size:12px;color:var(--ink3);align-items:center}
+.tries button{border:1px dashed #c7b9cf;background:var(--plum-soft);color:var(--plum);border-radius:999px;padding:3px 10px;font-size:12px}
+textarea{height:84px;resize:none}
+.help{font-size:12px;color:var(--ink3);margin-top:5px}
+.panel{border-left:1px solid var(--rule);background:#fbfafc;padding:16px 18px;overflow:auto;display:flex;flex-direction:column;gap:10px}
+.eyebrow{display:flex;align-items:center;gap:6px;font:600 11px/1 Inter;letter-spacing:.06em;text-transform:uppercase;color:var(--plum)}
+.eyebrow .new{background:var(--plum);color:#fff;border-radius:3px;padding:2px 5px;font-size:9px;letter-spacing:.04em}
+.ph{margin:0;font-size:16px;font-weight:600}
+.pl{margin:0;font-size:12.5px;color:var(--ink3)}
+.card{display:block;width:100%;text-align:left;border:1px solid var(--rule);background:#fff;border-radius:8px;padding:10px 12px;transition:border-color .15s,box-shadow .15s}
+.card:hover{border-color:var(--plum);box-shadow:0 2px 10px rgba(91,61,102,.12)}
+.meta{display:flex;gap:8px;align-items:center;font-size:11px;margin-bottom:3px}
+.tag{font-weight:700;letter-spacing:.05em;text-transform:uppercase;font-size:10px}
+.tag.tr{color:var(--red)}.tag.fq{color:var(--plum)}
+.area{color:var(--ink3)}
+.match{margin-left:auto;font-size:10.5px;font-weight:600;border-radius:999px;padding:2px 7px}
+.match.strong{background:var(--green-soft);color:var(--green)}
+.match.rel{background:var(--soft);color:var(--ink3)}
+.card .t{font-weight:600;font-size:13.5px;line-height:1.35}
+.card .s{font-size:12.5px;color:var(--ink2);margin-top:2px}
+mark{background:#fff0a8;color:inherit;border-radius:2px;padding:0 1px}
+.foot{margin-top:auto;font-size:12px;color:var(--ink3);border-top:1px solid var(--rule);padding-top:10px}
+.back{border:0;background:none;color:var(--plum);font-weight:600;padding:0;font-size:12.5px;align-self:flex-start}
+.err{font:12px/1.5 'JetBrains Mono',monospace;background:var(--red-soft);color:var(--red);border-radius:6px;padding:8px 10px;white-space:pre-wrap}
+.box{background:#fff;border:1px solid var(--rule);border-radius:8px;padding:10px 12px}
+.box h3{margin:0 0 6px;font-size:12px;text-transform:uppercase;letter-spacing:.05em;color:var(--ink3)}
+.box p{margin:0 0 6px;font-size:13px}.box p:last-child{margin:0}
+.box ol{margin:0;padding-left:18px;font-size:13px}
+.ask{display:flex;flex-direction:column;gap:7px;padding-top:4px}
+.ask b{font-size:13px}
+.btn{border:1px solid var(--plum);border-radius:6px;padding:8px 12px;font-weight:600;font-size:13px}
+.btn.p{background:var(--plum);color:#fff}
+.btn.s{background:#fff;color:var(--plum)}
+.done{border:1px solid #b9e0c9;background:var(--green-soft);border-radius:8px;padding:14px;color:var(--green)}
+.done b{display:block;font-size:15px;margin-bottom:4px}
+.done p{margin:0 0 10px;color:#2d5c44;font-size:13px}
+.opened{display:none;background:var(--amber-soft);color:var(--amber);border-radius:6px;padding:7px 10px;font-size:12px}
+.mf{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:12px 20px;border-top:1px solid var(--rule);font-size:12px;color:var(--ink3)}
+.mf .acts{display:flex;gap:8px}
+.toast{position:fixed;left:50%;bottom:22px;transform:translateX(-50%);background:var(--ink);color:#fff;border-radius:8px;padding:10px 14px;font-size:13px;opacity:0;transition:opacity .2s;pointer-events:none;max-width:90%}
+.toast.on{opacity:1}
+@media (max-width:760px){.mb{grid-template-columns:1fr}.panel{border-left:0;border-top:1px solid var(--rule)}.row{grid-template-columns:1fr}.studio .crumb{display:none}}
+</style>
+</head>
+<body>
+<div class="studio"><b>Meridian Studio</b><span class="crumb">Sequence › Distribution Network Design</span><span class="sp"></span><span class="av">MR</span></div>
+<div class="stage">
+ <div class="modal" role="dialog" aria-labelledby="mt">
+  <div class="mh"><h1 id="mt">Contact support</h1><button class="x" aria-label="Close" onclick="toast('Demo: the form stays open.')">×</button></div>
+  <div class="mb">
+   <div class="form">
+    <div class="field">
+     <label for="title">Ticket title <i>*</i></label>
+     <input id="title" autocomplete="off" placeholder="Give the issue a short title">
+     <div class="tries">Try: <button data-q="note run out of memory">note run out of memory</button><button data-q="run stuck in queue">run stuck in queue</button><button data-q="required columns not mapped">required columns not mapped</button></div>
+    </div>
+    <div class="row">
+     <div class="field"><label>Support category <i>*</i></label><select><option>Choose…</option><option>Runs and compute</option><option>Data and mapping</option><option>Applications</option></select></div>
+     <div class="field"><label>Severity <i>*</i></label><select><option>Choose…</option><option>Low</option><option>Medium</option><option>High</option></select></div>
+    </div>
+    <div class="field">
+     <label for="desc">Description <i>*</i></label>
+     <textarea id="desc" placeholder="What happened? What did you expect?"></textarea>
+     <div class="help">Paste the exact error text to find a fix faster.</div>
+    </div>
+   </div>
+   <aside class="panel" id="panel" aria-live="polite"></aside>
+  </div>
+  <div class="mf"><span>Replies go to your login email.</span><span class="acts"><button class="btn s" onclick="toast('Demo: the form stays open.')">Cancel</button><button class="btn p" onclick="submitTicket()">Submit ticket</button></span></div>
+ </div>
+</div>
+<div class="toast" id="toast"></div>
+<script>
+var KB=[
+ {id:'oom',type:'tr',area:'Notes',t:'Note run fails with out of memory (OOM killed)',s:'Peak memory looks lower than the compute pool.',err:'Out of Memory\nNote run failed due to insufficient memory. Please try again after increasing the compute.',sum:['The run used more memory than its limit allows, not more than the machine has.','Right-click the Note › **Compute Settings** › **See past run usage**.','Raise **Memory (RAM)** or turn off **Reserve resource for Note run**.'],c:['Reserved memory limit','Worker memory','Input too large'],q:'oom killed memory ram out of memory insufficient compute peak',common:1},
+ {id:'queue',type:'tr',area:'Notes',t:'Run stuck in Pending, In Queue or Waiting for resources',s:'Server Statistics shows no active runs, but the run never starts.',err:'Waiting for resources',sum:['A queued run waits for an upstream Note, for compute capacity in its pool, or for a service that is briefly unavailable.','Open **Admin Settings** › **Server Statistics**.','Wait 5 to 10 minutes, then check the queue and the Note\'s **Compute Settings**.'],c:['Upstream Note still running','New machine starting','Pool busy with other runs','Settings can\'t be met','Platform issue'],q:'stuck pending queue queued waiting resources never starts slow',common:1},
+ {id:'running',type:'tr',area:'Sequences',t:'Run stays Running or Queued, or shows no logs',s:'Cancel does nothing after the work finished, or every stage says no logs.',err:'No Logs found for this stage',sum:['Studio didn\'t record the final status of finished work, or doesn\'t yet show the logs a running Note is still writing.','Open the Sequence › **Run History**.','Cancel the stuck run and reload the page. Let a running Note with no logs finish.'],c:['Final status not recorded','Logs not shown yet'],q:'running queued stuck cancel no logs stage status',common:1},
+ {id:'persist',type:'tr',area:'Notes',t:'Note fails at Persist Data and Artifacts',s:'The run fails at the save step, then succeeds when you rerun it.',err:'500, Client disconnected',sum:['The service that saves run outputs was briefly unavailable when the Note reached **Persist Data and Artifacts**.','Right-click the Note › **Run Note**.','Rerun the Note with no changes. When the error names a table or column, contact Support instead.'],c:['Save service unavailable'],q:'persist data artifacts save 500 client disconnected fails rerun'},
+ {id:'cols',type:'fq',area:'Notes',t:'Load Data says required columns aren\'t mapped',s:'Even though the mapping panel shows every column as mapped.',err:'required columns of dataset are not mapped',sum:['A Note fails at **Load Data** while the **Map Notes** window shows every column green.','The cause is **Skip column mapping for the table**: with it on, every mandatory column counts as unmapped at run time.','Open the Note › **Map** › the table\'s gear icon, and clear **Skip column mapping for the table**.'],c:['Skip column mapping is on'],q:'load data required columns not mapped mapping dataset green'},
+ {id:'loop',type:'fq',area:'Notes',t:'Can\'t save a mapping into another Note',s:'The mapping saves, but the Note connection doesn\'t update.',err:'Mappings were saved, but the note connection could not be updated.',sum:['The target Note already feeds, directly or through other Notes, into the Note you\'re mapping from.','A Sequence never contains a loop, and this check has no off switch.','Map from a Note that is not downstream of the target.'],c:['Circular dependency'],q:'mapping save connection loop circular dependency note'},
+ {id:'usage',type:'fq',area:'Run Settings',t:'Where can I see how much CPU or memory a Note run used?',s:'Run History lists each run\'s peak RAM and CPU, and worker details.',err:'',sum:['**Admin Settings** › **Run Settings** › **Run History** lists each Note run\'s **Peak RAM** and **Peak CPU**.','For a completed run on distributed workers, open **Worker Details** to compare each worker\'s peak usage with its allocation.'],c:[],q:'cpu memory ram usage peak run history how much used'},
+ {id:'nct',type:'tr',area:'NCT Notes',t:'Find out why a transform Note run failed',s:'The status indicator turns red, and View Logs points to the fix.',err:'',sum:['When an error stops a transform Note run, its run status indicator turns red.','Right-click the Note › **View Logs**.','Match the error message to a cause below.'],c:['Out of memory','Query too large','CPU is full','Type conversion failed','Run is very slow'],q:'transform nct failed failure error logs red why memory query slow'}
+];
+var panel=document.getElementById('panel'),title=document.getElementById('title'),desc=document.getElementById('desc');
+var opened=[],resolved=false,current=null;
+function esc(s){return s.replace(/[&<>"]/g,function(c){return{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]})}
+function bold(s){return esc(s).replace(/\*\*(.+?)\*\*/g,'<b>$1</b>')}
+function words(s){return (s.toLowerCase().match(/[a-z0-9]+/g)||[]).filter(function(w){return w.length>2&&['the','and','not','but','for','with','run','note','why','how','can','does','what','after','out','get','my','see','fails','failed'].indexOf(w)<0})}
+function score(k,ws){var hay=(k.t+' '+k.s+' '+k.err+' '+k.q).toLowerCase(),n=0;ws.forEach(function(w){if(hay.indexOf(w)>=0)n+=(k.t.toLowerCase().indexOf(w)>=0?2:1)});return n}
+function hl(s,ws){var out=esc(s);ws.forEach(function(w){out=out.replace(new RegExp('('+w+')','ig'),'<mark>$1</mark>')});return out}
+function card(k,ws,label){var tag=k.type==='tr'?'<span class="tag tr">Troubleshooting</span>':'<span class="tag fq">FAQ</span>';
+ return '<button class="card" data-id="'+k.id+'"><div class="meta">'+tag+'<span class="area">'+k.area+'</span>'+(label?'<span class="match '+(label==='Strong match'?'strong':'rel')+'">'+label+'</span>':'')+'</div><div class="t">'+(ws?hl(k.t,ws):esc(k.t))+'</div><div class="s">'+esc(k.s)+'</div></button>'}
+function openedNote(){return opened.length?'<div class="opened" style="display:block">You opened '+opened.length+(opened.length>1?' articles':' article')+'. If you still submit, '+(opened.length>1?'they go':'it goes')+' with your ticket, so Support sees what you tried.</div>':''}
+function render(){
+ current=null;
+ if(resolved){panel.innerHTML='<div class="eyebrow">Find a fix</div><div class="done"><b>Glad that fixed it.</b><p>No ticket was raised. In the product, this answer is recorded, so the docs team sees which articles prevent tickets.</p><button class="btn s" onclick="resetAll()">Start over</button></div>';return}
+ var q=(title.value+' '+desc.value).trim(),ws=words(q),html='<div class="eyebrow">Find a fix <span class="new">New</span></div>';
+ if(!ws.length){
+  html+='<p class="ph">Common problems on this page</p><p class="pl">Customers working in Sequences ask these most. Start typing your ticket to search every article.</p>';
+  KB.filter(function(k){return k.common}).forEach(function(k){html+=card(k)});
+ }else{
+  var res=KB.map(function(k){return {k:k,n:score(k,ws)}}).filter(function(r){return r.n>0}).sort(function(a,b){return b.n-a.n});
+  var top=res.length?res[0].n:0;
+  if(res.length){html+='<p class="ph">'+res.length+(res.length>1?' articles match':' article matches')+' your ticket</p><p class="pl">Updates as you type.</p>';
+   res.slice(0,5).forEach(function(r){html+=card(r.k,ws,(r.n>=3||(r.n>=2&&r.n===top))?'Strong match':'Related')});}
+  else{html+='<p class="ph">No article matches yet</p><p class="pl">Add the error text to the description, or submit your ticket.</p>'}
+ }
+ html+=openedNote()+'<div class="foot">Articles come from the help center, written from real support tickets.</div>';
+ panel.innerHTML=html;
+}
+function show(id){var k=KB.filter(function(x){return x.id===id})[0];current=k;if(opened.indexOf(id)<0)opened.push(id);
+ var h='<button class="back" onclick="render()">← All matches</button><div class="meta">'+(k.type==='tr'?'<span class="tag tr">Troubleshooting</span>':'<span class="tag fq">FAQ</span>')+'<span class="area">'+k.area+'</span></div><p class="ph">'+esc(k.t)+'</p><p class="pl">'+esc(k.s)+'</p>';
+ if(k.err)h+='<div class="err">'+esc(k.err)+'</div>';
+ h+='<div class="box"><h3>Quick summary</h3>'+k.sum.map(function(s){return '<p>'+bold(s)+'</p>'}).join('')+'</div>';
+ if(k.c.length)h+='<div class="box"><h3>Causes this article covers</h3><ol>'+k.c.map(function(c){return '<li>'+esc(c)+'</li>'}).join('')+'</ol></div>';
+ h+='<div class="ask"><b>Did this fix your problem?</b><button class="btn p" onclick="resolved=true;render()">Yes, close without a ticket</button><button class="btn s" onclick="render()">No, continue with my ticket</button></div>';
+ panel.innerHTML=h;panel.scrollTop=0;}
+panel.addEventListener('click',function(e){var c=e.target.closest('.card');if(c)show(c.getAttribute('data-id'))});
+title.addEventListener('input',function(){if(!current)render()});
+desc.addEventListener('input',function(){if(!current)render()});
+document.querySelectorAll('.tries button').forEach(function(b){b.addEventListener('click',function(){title.value=b.getAttribute('data-q');resolved=false;render();title.focus()})});
+function resetAll(){title.value='';desc.value='';opened=[];resolved=false;render()}
+function submitTicket(){toast(opened.length?'Demo: not sent. In the product, the ticket goes to Support with the '+opened.length+' article'+(opened.length>1?'s':'')+' you opened.':'Demo: not sent. In the product, the ticket goes to Support.')}
+var tt;function toast(m){var t=document.getElementById('toast');t.textContent=m;t.classList.add('on');clearTimeout(tt);tt=setTimeout(function(){t.classList.remove('on')},2600)}
+render();
+</script>
+</body>
+</html>

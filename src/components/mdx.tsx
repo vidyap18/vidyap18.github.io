@@ -116,16 +116,42 @@ export function Step({children}: {children: ReactNode}) {
   return <li className="vp-stepper__step">{children}</li>;
 }
 
+/* ---------- DemoBar: tells the reader a frame is live, not a screenshot ---------- */
+
+export function DemoBar({hint, href}: {hint?: ReactNode; href?: string}) {
+  return (
+    <div className="vp-demobar">
+      <span className="vp-demobar__tag">
+        <span className="vp-demobar__dot" aria-hidden="true" />
+        Interactive demo
+      </span>
+      <span className="vp-demobar__hint">
+        <svg viewBox="0 0 24 24" aria-hidden="true">
+          <path d="M9 3.5v10.2l-2.1-2.1a1.6 1.6 0 0 0-2.3 2.3l4.6 4.9c.9.9 2 1.4 3.3 1.4h2.8a4.7 4.7 0 0 0 4.7-4.7v-4.1a1.6 1.6 0 0 0-3.2 0V11a1.6 1.6 0 0 0-3.2 0v-.4a1.6 1.6 0 0 0-3.2 0V3.5a1.6 1.6 0 0 0-3.2 0Z" />
+        </svg>
+        {hint ?? 'Click inside to try it'}
+      </span>
+      {href ? (
+        <a className="vp-demobar__open" href={href} target="_blank" rel="noopener">
+          Open full size ↗
+        </a>
+      ) : null}
+    </div>
+  );
+}
+
 /* ---------- AutoHeightIframe: sizes itself to the demo inside ---------- */
 
 export function AutoHeightIframe({
   src,
   title,
+  hint,
   messageType = 'demo-height',
   initialHeight = 480,
 }: {
   src: string;
   title: string;
+  hint?: ReactNode;
   messageType?: string;
   initialHeight?: number;
 }) {
@@ -145,7 +171,7 @@ export function AutoHeightIframe({
   }, [messageType]);
   return (
     <div className="vp-demo">
-      <span className="vp-demo__label">Try it</span>
+      <DemoBar hint={hint} />
       <iframe ref={ref} src={url} title={title} loading="lazy" style={{height}} />
     </div>
   );

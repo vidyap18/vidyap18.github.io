@@ -10,7 +10,7 @@ const isProjectSite = !repo.endsWith('.github.io');
 
 const config: Config = {
   title: 'Vidya Patil',
-  tagline: 'Senior technical writer and documentation lead',
+  tagline: 'Documentation Lead · Product Education · AI',
   favicon: 'img/favicon.svg',
   future: {v4: true},
 

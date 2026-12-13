@@ -29,7 +29,7 @@ The product guide, analytics notes, predictions and release notes lived in GitBo
 - **Chose the platform and ran the plan.** I compared docs-as-code tools with engineering, chose Docusaurus, co-owned the 16-week migration plan, ran the stakeholder kickoff and got the decision approved in June 2025.
 - **Set up the contribution workflow.** One Jira ticket per change, a branch per ticket, a draft pull request with a preview link, required front matter, and a pull-request template with a checklist for each page type.
 - **Kept improving it after launch.** 37 of my own pull requests merged in the first four months, including a 161-file cleanup of legacy pages, a CI workflow that keeps a last-updated date on 2,966 pages, search keywords on 227 pages for the words readers actually type, and search analytics to see where readers come up empty.
-- **Proposed versioning per component.** A proposal and an [interactive prototype](pathname:///prototypes/doc-versioning/) so readers can find instructions for the version of an analytics note they actually run. Scheduled for build in December 2026. A generic re-creation of the proposal is in the [design sample](/samples/design/per-note-doc-versioning-proposal).
+- **Built versioning per component.** A proposal, an [interactive prototype](pathname:///prototypes/doc-versioning/), then the build: 16 analytics notes now have docs for each version, so readers find instructions for the version they actually run. A generic re-creation of the proposal is in the [design sample](/samples/design/per-note-doc-versioning-proposal).
 
 ## What Engineering built
 

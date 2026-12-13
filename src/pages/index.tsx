@@ -23,7 +23,7 @@ export default function Home(): ReactNode {
   return (
     <Layout
       title="Vidya Patil"
-      description="Senior Manager, Documentation at Lyric. Writing, AI, program management, and videos and podcasts. Prague, authorized to work in the Czech Republic.">
+      description="Documentation lead at Lyric: product education, docs, release programs and AI workflows. Prague, authorized to work in the Czech Republic.">
       <main>
         <header className={styles.hero}>
           <div className={styles.heroInner}>

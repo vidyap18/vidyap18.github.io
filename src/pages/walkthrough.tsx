@@ -1,5 +1,6 @@
 import type {ReactNode} from 'react';
 import Layout from '@theme/Layout';
+import Link from '@docusaurus/Link';
 
 // A single two-minute product walkthrough, shared by direct link. Not in the navbar.
 // The video is served from this site (static/video), so it plays without signing in. It is the
@@ -34,6 +35,9 @@ export default function Walkthrough(): ReactNode {
         </div>
 
         <p className="pg-role" style={{marginTop: '1rem'}}>The voice-over in this video is AI-generated.</p>
+        <p style={{marginTop: '1.6rem'}}>
+          <Link className="pg-link" to="/videos">See more videos and podcasts</Link>
+        </p>
       </main>
     </Layout>
   );

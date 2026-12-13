@@ -1,6 +1,6 @@
 ---
 title: "AI"
-description: "Hands-on AI work in documentation: drafting from the source, Claude skills, shipped changes to the docs site and the product, prototypes, Jira automation and an AI assistant evaluation."
+description: "How I use AI in documentation: one product change becomes docs, release notes, in-product help and video; help inside the product; AI answers tested against the docs; and versioned docs that AI can read."
 ---
 
 import SearchSplitDemo from '@site/src/components/SearchSplitDemo';
@@ -14,106 +14,20 @@ import PageNav from '@site/src/components/PageNav';
 
 <h1 className="pg-title">I build with AI, not just draft with it</h1>
 
-<p className="pg-lede">I use Claude to investigate product changes, draft documentation from pull requests and Jira tickets, and build tools I can test before shipping. Here are examples of what I’ve built, from in-product help to a workflow that turns Jira tickets into release previews I can review before sharing.</p>
-
-<section className="pg-section">
+<section className="pg-section" id="pipeline">
 <div className="pg-sectionhead">
-<h2>Help inside the product</h2>
-<p>We find the places where users get stuck and add help in the product ourselves, by raising pull requests in the product's code, instead of waiting for engineering time.</p>
+<h2>From one product change to every format</h2>
+<p>A release should not mean writing the same change four times. I set up a process where one reviewed draft feeds every place customers learn about it.</p>
 </div>
 
-<div className="pg-grid-2">
-<div className="pg-card">
-<span className="pg-tag pg-tag--accent">What I did</span>
-
-I decide where help goes and own each change that goes into the product: info tips with "Learn more" links into the docs, tooltips and doc links in the transform tool, a native pop-up for every pre-built analytics note, and removing coach marks and beacons that had outlived their use. For the pop-up, I set the brief: keep it short, and link each step to the docs pages users actually need, the inputs, outputs and parameters.
-</div>
-
-<div className="pg-card">
-<span className="pg-tag">Status, November 2026</span>
-
-**Shipped:** info tips with docs links, transform-tool tooltips, and the coach-mark removals.
-
-**In review:** the native pop-up for every pre-built analytics note, which replaces a third-party in-app help tool, and info hints on data connector tiles.
-</div>
-</div>
-
-<div className="pg-live" style={{marginTop: '1.6rem'}}>
-<div className="pg-live__bar"><span>Prototype of the pop-up · the product version is in review</span><a href="/prototypes/note-popup/" target="_blank" rel="noopener">Open full size ↗</a></div>
-<iframe src="/prototypes/note-popup/" title="Note pop-up prototype" loading="lazy" style={{height: 720}}></iframe>
-</div>
-<p className="pg-note">Try it: close the pop-up, then select ⓘ on any note.</p>
-</section>
-
-<section className="pg-section">
-<div className="pg-sectionhead">
-<h2>Start every draft from the change itself</h2>
-<p>A first draft should come from the change itself, not from a meeting about it. So my team starts from the same two things the engineer worked from.</p>
-</div>
-
-<div className="pg-split">
-<div className="pg-card">
-<span className="pg-eyebrow">How a draft starts</span>
-
-<ol className="pg-steps">
-<li><span className="pg-when">Input</span><strong>The pull request and its Jira ticket</strong><p>The pull request shows what actually changed in the code. The ticket says why, and for whom.</p></li>
-<li><span className="pg-when">Draft</span><strong>Claude writes the first version from both</strong><p>Working in the docs repository, so the draft follows our page structure and links to pages that already exist.</p></li>
-<li><span className="pg-when">Check</span><strong>The writer tests it in the product</strong><p>Then confirms the open points with the engineer, and the page goes through normal review.</p></li>
+<ol className="ai-flow">
+<li><span className="ai-flow__n">1 · Read</span><strong>The pull request and its ticket</strong><p>The code shows what changed. The Jira ticket says why, and for whom.</p></li>
+<li><span className="ai-flow__n">2 · Draft</span><strong>Claude drafts the change</strong><p>In the docs repository, so the draft follows our page structure and links to pages that exist.</p></li>
+<li><span className="ai-flow__n">3 · Review</span><strong>A writer reviews and tests it</strong><p>In the product, before anything is published. Open points go back to the engineer.</p></li>
+<li><span className="ai-flow__n">4 · Produce</span><strong>Every format, from one draft</strong><ul className="ai-flow__outs"><li>User guide update</li><li>Release note</li><li>In-product help text</li><li>Release video</li></ul></li>
 </ol>
-</div>
 
-<div>
-<span className="pg-tag pg-tag--accent">Workflow · I set it up</span>
-
-<h3>Why it works</h3>
-
-A pull request on its own explains the code but not the reason. A ticket on its own explains the reason but not what shipped. Together they give a draft that is accurate about behavior and clear about purpose, so the writer's time goes into checking and explaining, not collecting.
-
-My part was making this the way my team starts a page, and pushing engineering to link every pull request to its ticket, so the two arrive together.
-</div>
-</div>
-</section>
-
-<section className="pg-section">
-<div className="pg-sectionhead">
-<h2>Claude skills I built</h2>
-<p>Each one does the repetitive part of a job well and leaves the judgment to a person. Nothing reaches a customer that a person has not reviewed.</p>
-</div>
-
-<div className="pg-split">
-<div>
-<span className="pg-tag pg-tag--accent">Claude skill · used across the company</span>
-
-<h3>Ask the docs from Claude: docs-ui-help</h3>
-
-Our docs site sits behind a sign-in that not everyone in the company can get through, yet sales, support, product and design all need product answers from it.
-
-docs-ui-help gives Claude a searchable copy of the docs, taken from the same source files the site is built from. Anyone in the company can ask a product question in Claude, in plain words, and get an answer from the docs along with the page it came from. Asking it to refresh pulls the latest version from the docs repository.
-</div>
-
-<div className="pg-card">
-<span className="pg-eyebrow">Who uses it, and for what</span>
-
-<ul className="pg-list">
-<li><strong>Customer Success</strong> builds training material from it.</li>
-<li><strong>IT support</strong> sends colleagues with product questions to it.</li>
-<li><strong>Product and design</strong> start their AI prototypes from it, so a prototype uses the product's real terms and behavior.</li>
-<li><strong>Writers</strong> check what the docs already say, and where, before they write or ask an engineer.</li>
-</ul>
-
-<p className="pg-note">Example: "What do the docs say about scheduling production?"</p>
-</div>
-</div>
-
-<div className="pg-grid-2" style={{marginTop: '1.6rem'}}>
-<div className="pg-card">
-<span className="pg-tag">Claude skill</span>
-
-<h3>docs-compass</h3>
-
-A drafting assistant for the team. It writes a commit-ready page with front matter and the site's components, suggests links to related pages from the real content tree, flags pages the latest release notes may have made stale, scans for dead links, and compares a draft with how competitors document the same thing.
-</div>
-
+<div className="pg-grid-2" style={{marginTop: '1.8rem'}}>
 <div className="pg-card">
 <span className="pg-tag">Claude skill</span>
 
@@ -121,142 +35,82 @@ A drafting assistant for the team. It writes a commit-ready page with front matt
 
 Turns the customer release notes into the company-wide Slack post. It keeps every item, the order, and every beta or version limit, and checks its own draft against a coverage list before I see it. <a href="/writing/release-notes">See a release and its Slack post</a>.
 </div>
-</div>
-
-<div className="pg-split" style={{marginTop: '1.6rem'}}>
-<div>
-<span className="pg-tag pg-tag--accent">Claude skill · the last check before a page ships</span>
-
-<h3>Retrieval readiness</h3>
-
-Our AI assistant does not read a page the way a person does. It cuts the page into small pieces by heading and answers from whichever pieces match the question. A page can be perfectly clear to a reader and still give the assistant a piece that says "this setting" without naming it, or a fact that only exists inside a table.
-
-The skill reads a page the way the assistant will and checks seven things: unexplained abbreviations, sections that only make sense with the rest of the page, facts that live only in tables, prerequisites far from the steps that need them, limits that are only implied, a term used two ways, and two pages that contradict each other.
-
-When the assistant gives a wrong answer, the same check helps decide what to do next. If the page fails, the writer fixes it. If the page passes, the failed answer is escalated to Engineering to investigate, and we call it a retrieval problem only once they confirm the cause.
-</div>
 
 <div className="pg-card">
-<span className="pg-eyebrow">What a run returns (illustrative)</span>
+<span className="pg-tag">Claude skill</span>
 
-<div className="pg-tablewrap">
-<table className="pg-table pg-out">
-<thead><tr><th>Where</th><th>Finding</th><th>Change</th></tr></thead>
-<tbody>
-<tr><td>Step 3</td><td>"Turn it on" does not name the setting, so this piece is useless on its own</td><td>Name the setting in the step</td></tr>
-<tr><td>Limits table</td><td>The row limit exists only inside a table</td><td>Add one sentence under the heading</td></tr>
-<tr><td>Before you begin</td><td>The required role is two sections away from the steps</td><td>Move it into the procedure</td></tr>
-</tbody>
-</table>
-</div>
+<h3>docs-compass</h3>
 
-<p className="pg-note">Each finding also says why it matters and how confident the check is, and the run ends with an overall verdict.</p>
+A drafting assistant for the team. It writes a commit-ready page in the site's format, suggests links to related pages, flags pages the latest release may have made stale, and scans for dead links.
 </div>
 </div>
 </section>
 
-<section className="pg-section">
+<section className="pg-section" id="in-product">
 <div className="pg-sectionhead">
-<h2>Ship changes</h2>
-<p>Changes to the docs site and to the product itself, made with Claude Code and merged through normal review.</p>
+<h2>Help where users get stuck</h2>
+<p>Help should find the user, inside the product, without them leaving their work.</p>
 </div>
 
-<div className="pg-split">
-<div>
-<span className="pg-tag pg-tag--accent">Built</span>
-
-<h3>Search and Ask AI, split</h3>
-
-Readers typed whole questions into the keyword search, got poor matches, and decided search was broken. I designed and built the fix on the docs site: **Search by keyword ⌘K** and **Ask a question ⌘I** as a matched pair on every page. When someone types a question into keyword search anyway, the first result offers to ask it, and hands the question to the assistant. Engineering merged it into their release of the new search.
-</div>
-
-<div>
-<SearchSplitDemo />
-<p className="pg-note">Animated re-creation of the change.</p>
-</div>
-</div>
-
-<div className="pg-card" style={{marginTop: '2.4rem'}}>
-<span className="pg-tag pg-tag--accent">Built</span>
-
-<h3>Docs-site changes</h3>
-
-Search keywords added to 227 pages for the words readers actually type, a release highlights video on the docs home page, a CI workflow that keeps a last-updated date on about 3,000 pages, and search analytics so we see what people fail to find.
-</div>
-</section>
-
-<section className="pg-section">
-<div className="pg-sectionhead">
-<h2>Prototype the plan before I build it</h2>
-<p>When I propose a change to the docs, I build a working version of it with Claude first, so stakeholders can see the plan, click through it and react, before I implement it. The prototype below opens live.</p>
-</div>
-
-<div className="pg-split">
+<div className="pg-split ai-item">
 <figure className="pg-figure">
-<a className="pg-figlink" href="/prototypes/doc-versioning/" target="_blank" rel="noopener">
-<img src="/img/prototypes/versioning.png" alt="Prototype of a note page with a version picker, version-specific pages in the sidebar and new-in-version badges" loading="lazy" />
+<a className="pg-figlink" href="/prototypes/ask-docs/" target="_blank" rel="noopener">
+<img src="/img/prototypes/ask-docs.jpg" alt="Prototype of a docs assistant panel beside a transform card, answering a question about join types" loading="lazy" />
 </a>
-<figcaption>Prototype: documentation versioning per note.</figcaption>
+<figcaption>Answers are scripted from real docs pages. Names are masked.</figcaption>
 </figure>
-
 <div>
-<span className="pg-tag">Proposal and prototype</span>
+<span className="pg-tag pg-tag--accent">Prototype</span>
 
-<h3>Documentation versioning per note</h3>
+<h3>Ask the docs from the screen you're on</h3>
 
-Each analytics note in the product ships on its own version line, and site-wide versioning cannot model that. I wrote the proposal and built the prototype to show it: a version picker on every note, pages that exist only in some versions, "new in this version" badges, and versioned links and search.
-
-<p><a className="pg-link" href="/prototypes/doc-versioning/" target="_blank" rel="noopener">Open the prototype</a><a className="pg-link" href="/samples/design/per-note-doc-versioning-proposal">Read the proposal</a></p>
+A docs assistant inside the product that follows the screen the user is on and answers from the docs, with a link to the source.
 </div>
 </div>
 
-</section>
-
-<section className="pg-section">
-<div className="pg-sectionhead">
-<h2>Automate release work from Jira</h2>
-<p>Customer Success needs to know what changes for customers before each release. I built the pipeline from Jira to a preview they read every week.</p>
-</div>
-
-<div className="pg-split">
-<div>
+<div className="pg-split ai-item">
 <figure className="pg-figure">
-<img src="/img/work/release-hub.png" alt="Release Hub board with changes grouped by what customers must do" loading="lazy" />
-<figcaption>The Release Hub, shown with fictional release data. <a href="/img/work/release-hub.png" target="_blank" rel="noopener">Open full size ↗</a></figcaption>
+<a className="pg-figlink" href="/prototypes/find-a-fix/" target="_blank" rel="noopener">
+<img src="/img/prototypes/find-a-fix.jpg" alt="Prototype of a Contact support form with matching help articles listed beside the ticket title" loading="lazy" />
+</a>
+
 </figure>
+<div>
+<span className="pg-tag pg-tag--accent">Prototype</span>
 
-<ul className="pg-list" style={{marginTop: '1.4rem'}}>
-<li><strong>Ticket to preview.</strong> A Claude skill reads a Jira ticket and its dependencies, drafts the preview row, applies the four impact groups the same way every time, and re-checks the sheet's columns before writing.</li>
-<li><strong>Every day.</strong> A scheduled job logs what changed, drafts customer-ready paragraphs that stay drafts until I review them, and reminds owners when a date is missing.</li>
-<li><strong>Customer requests.</strong> Customer Success's Top Ten requests feed the Hub, so each request sits next to the release that addresses it.</li>
-</ul>
-</div>
+<h3>Find a fix before raising a ticket</h3>
 
-<div className="pg-card">
-<span className="pg-eyebrow">What the drafter does, and what a writer decides</span>
-
-<div className="pg-flow">
-<div className="pg-panel"><span className="pg-panel__label">Ticket</span><p>PLN-1042 · Require one approver before a plan goes live</p><p>Drafts still save as before. Publishing a plan without an approver is blocked.</p></div>
-<div className="pg-arrow">↓</div>
-<div className="pg-panel"><span className="pg-panel__label">Draft</span><p>Impact: Heads up. The old way still works, but the steps changed.</p><p>Customers need to know: plans now need one approver before they go live.</p><p>Customer action: choose an approver for each plan.</p></div>
-<div className="pg-arrow">↓</div>
-<div className="pg-panel pg-panel--accent"><span className="pg-panel__label">The writer decides</span><p>Heads up or immediate action? Drafts still save, but publishing without an approver is now blocked, so the old way of going live stops working: immediate action.</p><p>Add the date the approver must be set by, after checking it with the product manager.</p></div>
-</div>
-
-<p className="pg-note">Illustrative example with a fictional ticket.</p>
+Matching help articles appear as a customer types a support ticket, so many never need to raise one. Behind it: 109 troubleshooting articles and FAQs written from 1,896 real support tickets.
 </div>
 </div>
+
+<div className="pg-split ai-item">
+<figure className="pg-figure">
+<a className="pg-figlink" href="/prototypes/note-popup/" target="_blank" rel="noopener">
+<img src="/img/prototypes/note-popup.jpg" alt="Prototype of a pop-up for a pre-built analytics note with key benefits, use cases and steps linked to the docs" loading="lazy" />
+</a>
+
+</figure>
+<div>
+<span className="pg-tag pg-tag--accent">In the product's code</span>
+
+<h3>Help built into the product</h3>
+
+Info tips that link into the docs, tooltips, and a native pop-up for every pre-built analytics note, added through pull requests in the product's code.
+</div>
+</div>
+
 </section>
 
-<section className="pg-section">
+<section className="pg-section" id="assistant">
 <div className="pg-sectionhead">
-<h2>Test the assistant before customers rely on it</h2>
-<p>Our documentation assistant answers customer questions from the docs. I designed its evaluation, and a docs check that helps decide when to escalate a failed answer to Engineering.</p>
+<h2>AI answers customers can trust</h2>
+<p>Customers ask an AI assistant that answers from the docs. I test it before they rely on it, and make the docs easy for it to read.</p>
 </div>
 
 <div className="pg-split">
 <div className="pg-card">
-<span className="pg-eyebrow">Two rounds, 126 graded answers, 22 reviewers</span>
+<span className="pg-eyebrow">The assistant's evaluation · two rounds, 126 graded answers</span>
 
 <div className="pg-tablewrap">
 <table className="pg-table">
@@ -278,9 +132,69 @@ Each analytics note in the product ships on its own version line, and site-wide 
 <figcaption>The review dashboard I built: usage and answer quality per account. Numbers are blurred. <a href="/img/work/ask-ai-dashboard.png" target="_blank" rel="noopener">Open full size ↗</a></figcaption>
 </figure>
 
-<div className="pg-result">The docs check helps decide when to escalate a failed answer to Engineering: if the page behind it passes, the writer does not edit it, and Engineering investigates. It counts as a retrieval problem only once the cause is confirmed.</div>
-
 <p><a className="pg-link" href="/work/ask-ai">Read the full story</a><a className="pg-link" href="/samples/method/retrieval-ready-docs">Read the method</a></p>
+</div>
+</div>
+
+<div className="pg-grid-2" style={{marginTop: '1.8rem'}}>
+<div className="pg-card">
+<span className="pg-tag">Claude skill · the last check before a page ships</span>
+
+<h3>Retrieval readiness</h3>
+
+The assistant answers from small pieces of a page, cut by heading. A page can be clear to a person and still give it a piece that says "this setting" without naming it. The skill reads a page the way the assistant will and checks seven things, such as facts that live only in tables and a term used two ways. When the assistant answers wrongly, the same check decides the next step: if the page fails, the writer fixes it; if it passes, Engineering investigates.
+</div>
+
+<div className="pg-card">
+<span className="pg-tag">Claude skill · used across the company</span>
+
+<h3>Ask the docs from Claude</h3>
+
+Not everyone in the company can sign in to the docs site, yet sales, support, product and design all need product answers. docs-ui-help gives Claude a searchable copy of the docs, built from the same source files as the site. Customer Success builds training from it, and Product and Design start their prototypes from it.
+</div>
+</div>
+
+<div className="pg-split" style={{marginTop: '2.4rem'}}>
+<div>
+<span className="pg-tag pg-tag--accent">Built</span>
+
+<h3>Search and Ask AI, split</h3>
+
+Readers typed whole questions into the keyword search, got poor matches, and decided search was broken. I designed and built the fix: **Search by keyword ⌘K** and **Ask a question ⌘I** as a matched pair on every page, with a typed question handed to the assistant. I also made exact title matches rank first in search.
+</div>
+
+<div>
+<SearchSplitDemo />
+<p className="pg-note">Animated re-creation of the change.</p>
+</div>
+</div>
+</section>
+
+<section className="pg-section" id="versioning">
+<div className="pg-sectionhead">
+<h2>Docs for every version, from proposal to live</h2>
+<p>Each analytics note in the product ships on its own version line, and customers run different versions. Site-wide versioning cannot model that, so I proposed per-note versioning, prototyped it, and built it.</p>
+</div>
+
+<div className="pg-split">
+<figure className="pg-figure">
+<a className="pg-figlink" href="/prototypes/doc-versioning/" target="_blank" rel="noopener">
+<img src="/img/prototypes/versioning.png" alt="Prototype of a note page with a version picker, version-specific pages in the sidebar and new-in-version badges" loading="lazy" />
+</a>
+<figcaption>The prototype I built first, so stakeholders could click through the plan before I implemented it.</figcaption>
+</figure>
+
+<div>
+<span className="pg-tag pg-tag--accent">Live · proposal, prototype, then built</span>
+
+<ul className="pg-list">
+<li><strong>16 analytics notes</strong> now have their docs per version, with more than 40 earlier versions rebuilt from git history.</li>
+<li><strong>For readers:</strong> the version is in every URL, a version picker sits under the page title, and search results carry a version label.</li>
+<li><strong>For the AI assistant:</strong> every passage is tagged with its version, so answers name the version they come from and don't mix versions without saying so.</li>
+<li><strong>For writers:</strong> a pull request check fails if an author changes a note's pages without saving the earlier version first.</li>
+</ul>
+
+<p><a className="pg-link" href="/prototypes/doc-versioning/" target="_blank" rel="noopener">Open the prototype</a><a className="pg-link" href="/samples/design/per-note-doc-versioning-proposal">Read the proposal</a></p>
 </div>
 </div>
 </section>
@@ -288,7 +202,7 @@ Each analytics note in the product ships on its own version line, and site-wide 
 <section className="pg-section">
 <div className="pg-sectionhead">
 <h2>Make media with AI</h2>
-<p>A release podcast scripted with Claude and voiced with ElevenLabs, feature explainers presented by Synthesia avatars, and short clips that zoom in on the part of the screen that changed, so readers see it without hunting. <a href="/videos">Open the library</a>.</p>
+<p>A release podcast scripted with Claude and voiced with ElevenLabs, feature explainers presented by Synthesia avatars, and short clips that zoom in on the part of the screen that changed. <a href="/videos">Open the library</a>.</p>
 </div>
 
 <div className="pg-split">
@@ -300,7 +214,7 @@ Each analytics note in the product ships on its own version line, and site-wide 
 
 <h3>Zoom to the change</h3>
 
-A full-screen recording makes the reader search for the one control that changed. These clips start on the whole screen, zoom into the control, show it working, and zoom back out, so the change is the only thing on screen when it matters. This one shipped in the release notes for the development and production change.
+A full-screen recording makes the reader hunt for the one control that changed. These clips zoom into the control, show it working, and zoom back out. This one shipped in the release notes for the development and production change.
 </div>
 </div>
 </section>
