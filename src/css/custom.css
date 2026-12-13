@@ -1050,3 +1050,4 @@ html:not([data-theme='dark']) .cv { --cv-accent: #1d3b8b; --cv-soft: #f2f5fb; }
 .ai-item__text { max-width: 48rem; margin-bottom: 1.1rem; }
 .ai-item__text h3 { margin-top: 0.7rem; }
 .ai-item + .ai-item { margin-top: 2.6rem; }
+.pg-figlink--plan::after { content: 'Open the full plan ↗'; }

@@ -1,6 +1,6 @@
 ---
 title: "A docs platform we could evolve"
-description: Moving four documentation spaces from GitBook to Docusaurus, with a new information architecture, a pull-request workflow anyone can contribute through, and search analytics.
+description: Moving four documentation spaces from GitBook to Docusaurus, with a new information architecture, a pull-request workflow anyone can contribute through.
 sidebar_position: 1
 sidebar_label: Docs platform
 ---
@@ -28,7 +28,7 @@ The product guide, analytics notes, predictions and release notes lived in GitBo
 - **Designed the information architecture.** An eight-section outline for the product guide, mapped page by page to existing content. Then an entry point by role (data scientist, supply chain engineer, planner, admin), which I prototyped as a standalone site first. Product leadership adopted the role-based approach.
 - **Chose the platform and ran the plan.** I compared docs-as-code tools with engineering, chose Docusaurus, co-owned the 16-week migration plan, ran the stakeholder kickoff and got the decision approved in June 2025.
 - **Set up the contribution workflow.** One Jira ticket per change, a branch per ticket, a draft pull request with a preview link, required front matter, and a pull-request template with a checklist for each page type.
-- **Kept improving it after launch.** 37 of my own pull requests merged in the first four months, including a 161-file cleanup of legacy pages, a CI workflow that keeps a last-updated date on 2,966 pages, search keywords on 227 pages for the words readers actually type, and search analytics to see where readers come up empty.
+- **Kept improving it after launch.** 37 of my own pull requests merged in the first four months, including a 161-file cleanup of legacy pages, a CI workflow that keeps a last-updated date on 2,966 pages, and search keywords on 227 pages for the words readers actually type.
 - **Built versioning per component.** A proposal, an [interactive prototype](pathname:///prototypes/doc-versioning/), then the build: 16 analytics notes now have docs for each version, so readers find instructions for the version they actually run. A generic re-creation of the proposal is in the [design sample](/samples/design/per-note-doc-versioning-proposal).
 
 ## What Engineering built

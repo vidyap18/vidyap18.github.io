@@ -36,8 +36,8 @@ export default function Home(): ReactNode {
             <h1 className={styles.name}>{intro.name}</h1>
             <p className={styles.line}>{intro.line}</p>
             <div className={styles.actions}>
-              <Link className={styles.primary} to="/work">
-                See case studies
+              <Link className={styles.primary} to="/ai">
+                See my AI work
               </Link>
               <a className={styles.secondary} href="/Vidya_Patil_CV.pdf" download>
                 Download CV (PDF)

@@ -1,0 +1,292 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Documentation strategy: 60-day plan</title>
+
+<link rel="preconnect" href="https://api.fontshare.com" crossorigin>
+<link rel="preconnect" href="https://cdn.fontshare.com" crossorigin>
+<link href="https://api.fontshare.com/v2/css?f%5B%5D=general-sans@1&display=swap" rel="stylesheet">
+<style>
+:root {
+  --brand-black: #000000; --brand-white: #FFFFFF; --brand-plum: #795288; --accent-plum: #795288;
+  --plum-0: #F4EEF6; --plum-1: #E7DBEB; --plum-4: #9970A9;
+  --green-bg: #DBF8E0; --green-text: #0D723B; --yellow-bg: #FFF7E3; --yellow-text: #9C771C;
+  --surface-canvas: #FAFAFA; --surface-hover: #F5F5F5;
+  --text-primary: #1A1A1A; --text-secondary: #6B6B6B; --text-on-brand: #FFFFFF;
+  --border-default: #E0E0E0;
+  --font-family: 'General Sans', 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif;
+  --space-xs: 4px; --space-sm: 8px; --space-md: 12px; --space-lg: 16px; --space-xl: 24px; --space-2xl: 32px; --space-3xl: 48px;
+}
+* { box-sizing: border-box; margin: 0; padding: 0; }
+body { font-family: var(--font-family); font-size: 14px; line-height: 1.5; color: var(--text-primary); background: var(--brand-white); }
+a { color: var(--accent-plum); text-decoration: none; border-bottom: 1px solid var(--plum-1); }
+a:hover { border-bottom-color: var(--accent-plum); }
+.content-wrapper { max-width: 1200px; margin: 0 auto; padding: 0 var(--space-2xl); }
+.section { padding: var(--space-xl) 0 var(--space-3xl); animation: fadeUp 0.5s ease-out both; }
+@keyframes fadeUp { from { opacity: 0; transform: translateY(10px); } to { opacity: 1; transform: none; } }
+@media (prefers-reduced-motion: reduce) { .section { animation: none; } }
+
+.hero-section { position: relative; overflow: hidden; background: var(--brand-black); color: var(--text-on-brand); padding: var(--space-2xl) 0 var(--space-3xl); }
+.hero-section::after { content: ''; position: absolute; top: -70px; right: -60px; width: 230px; height: 230px; background-image: url('data:image/svg+xml,%3Csvg%20width%3D%22150%22%20height%3D%22150%22%20viewBox%3D%220%200%20150%20150%22%20fill%3D%22none%22%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%3E%20%3Cpath%20fill-rule%3D%22evenodd%22%20clip-rule%3D%22evenodd%22%20d%3D%22M75%2032L16%20117.818H134L75%2032ZM124.727%20116.88H25.2728L75%20106.708L124.727%20116.88ZM23.2723%20116.331L75%20105.75L126.728%20116.331L75%2098.6962L23.2723%20116.331ZM75%2090.6992L23.6272%20115.218L75%2097.7045L126.373%20115.218L75%2090.6992ZM24.076%20113.964L75%2089.6591L125.924%20113.964L75%2082.7149L24.076%20113.964ZM75%2074.7415L24.6042%20112.538L75%2081.6136L125.396%20112.538L75%2074.7415ZM25.1981%20110.92L75%2073.5682L124.802%20110.92L75%2066.777L25.1981%20110.92ZM75%2058.8199L25.8458%20109.091L75%2065.5227L124.154%20109.091L75%2058.8199ZM26.5373%20107.041L75%2057.4773L123.463%20107.041L75%2050.8687L26.5373%20107.041ZM75%2041.5985L25.762%20106.503L75%2049.4318L124.238%20106.503L75%2041.5985ZM28.15%20101.802L75%2040.0455L121.85%20101.802L75%2033.6568L28.15%20101.802Z%22%20fill%3D%22white%22%2F%3E%20%3C%2Fsvg%3E'); background-size: contain; background-repeat: no-repeat; opacity: 0.05; pointer-events: none; transform: rotate(14deg); }
+.hero-logo { width: 84px; display: block; }
+.hero-logo svg { width: 100%; height: auto; display: block; }
+.hero-section h1 { font-size: 44px; font-weight: 700; line-height: 1.12; margin-top: var(--space-md); max-width: 860px; text-wrap: balance; }
+.hero-section p { font-size: 18px; line-height: 1.5; color: #C8C8C8; margin-top: var(--space-lg); max-width: 780px; }
+.hero-meta { font-size: 12px; color: var(--plum-4); font-weight: 600; letter-spacing: 0.08em; text-transform: uppercase; margin-top: var(--space-2xl); }
+
+.bar { display: flex; justify-content: space-between; align-items: center; gap: var(--space-lg); flex-wrap: wrap; }
+.hint { font-size: 12px; color: var(--text-secondary); }
+#toggle-all { font: inherit; font-size: 12px; font-weight: 600; color: var(--brand-plum); background: var(--brand-white); border: 1px solid var(--plum-1); border-radius: 1px; padding: var(--space-sm) var(--space-md); cursor: pointer; }
+#toggle-all:hover { background: var(--plum-0); }
+#toggle-all:focus-visible, summary:focus-visible { outline: 2px solid var(--brand-plum); outline-offset: 2px; }
+
+.pillar { margin-top: var(--space-2xl); }
+.pillar-head { display: flex; align-items: baseline; gap: var(--space-md); flex-wrap: wrap; margin-bottom: var(--space-md); }
+.pillar-head h2 { font-size: 18px; font-weight: 700; line-height: 1.4; color: var(--brand-plum); }
+.pillar-head span { color: var(--text-secondary); }
+
+.item { border: 1px solid var(--border-default); border-radius: 1px; background: var(--brand-white); }
+.item + .item { margin-top: var(--space-sm); }
+.item[open] { border-color: var(--plum-4); }
+summary { list-style: none; cursor: pointer; display: grid; grid-template-columns: 16px minmax(0, 1fr) 150px 96px 230px; gap: var(--space-lg); align-items: start; padding: var(--space-lg); }
+summary::-webkit-details-marker { display: none; }
+summary:hover { background: var(--surface-canvas); }
+.chev { width: 8px; height: 8px; margin-top: 6px; border-right: 2px solid var(--brand-plum); border-bottom: 2px solid var(--brand-plum); transform: rotate(-45deg); transition: transform 0.15s ease-out; }
+.item[open] .chev { transform: rotate(45deg); }
+.title { display: block; font-size: 16px; font-weight: 600; line-height: 1.4; }
+.desc { display: block; color: var(--text-secondary); margin-top: 2px; }
+summary .when { font-weight: 600; }
+.links { display: flex; flex-wrap: wrap; gap: var(--space-xs) var(--space-md); font-size: 13px; }
+.badge { display: inline-block; font-size: 11px; font-weight: 600; line-height: 1.2; padding: var(--space-xs) var(--space-sm); border-radius: 1px; white-space: nowrap; }
+.badge--live { background: var(--green-bg); color: var(--green-text); }
+.badge--proto { background: var(--plum-0); color: var(--brand-plum); }
+.badge--plan { background: var(--yellow-bg); color: var(--yellow-text); }
+.badge--none { background: var(--surface-hover); color: var(--text-secondary); }
+
+.sub { border-top: 1px solid var(--border-default); background: var(--surface-canvas); padding: var(--space-lg) var(--space-lg) var(--space-lg) var(--space-3xl); }
+.sub-head { font-size: 11px; font-weight: 600; letter-spacing: 0.08em; text-transform: uppercase; color: var(--text-secondary); line-height: 1.2; margin-bottom: var(--space-sm); }
+.sub table { width: 100%; border-collapse: collapse; }
+.sub td { padding: var(--space-sm) var(--space-lg) var(--space-sm) 0; border-bottom: 1px solid var(--border-default); vertical-align: top; }
+.sub tr:last-child td { border-bottom: none; }
+.sub td.when { width: 250px; font-weight: 600; }
+.sub td.mark { width: 110px; padding-right: 0; }
+.sub tr.done td:first-child { color: var(--text-secondary); }
+.fine { font-size: 12px; color: var(--text-secondary); margin-top: var(--space-xl); }
+
+@media (max-width: 900px) {
+  summary { grid-template-columns: 16px minmax(0, 1fr); }
+  summary .when, summary .status, summary .links { grid-column: 2; }
+  .sub { padding-left: var(--space-lg); }
+  .sub td.when { width: 40%; }
+  .hero-section h1 { font-size: 26px; }
+}
+
+.outcomes { margin: var(--space-xl) 0 var(--space-2xl); }
+.outcomes-head { font-size: 24px; font-weight: 700; line-height: 1.3; margin-bottom: var(--space-lg); }
+.outcome-grid, .closing { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: var(--space-lg); }
+.outcome { background: var(--brand-white); border: 1px solid var(--border-default); border-top: 3px solid var(--brand-plum); border-radius: 1px; padding: var(--space-xl); }
+.outcome b { display: block; font-size: 16px; font-weight: 600; line-height: 1.4; margin-top: var(--space-md); }
+.outcome span { display: block; color: var(--text-secondary); margin-top: 2px; }
+.closing { margin-top: var(--space-3xl); }
+.close-card { border: 1px solid var(--border-default); border-top: 3px solid var(--brand-plum); border-radius: 1px; padding: var(--space-lg); }
+.close-card h3 { font-size: 16px; font-weight: 600; line-height: 1.4; }
+.close-card p { color: var(--text-secondary); margin-top: var(--space-xs); }
+
+.why-head { font-size: 12px; font-weight: 600; letter-spacing: 0.08em; text-transform: uppercase; color: #A3A3A3; margin-top: var(--space-3xl); }
+.why-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: var(--space-lg); margin-top: var(--space-md); }
+.why { border: 1px solid #333333; border-radius: 1px; padding: var(--space-xl); }
+.why .num { font-size: 12px; font-weight: 600; line-height: 1.2; color: var(--plum-4); }
+.why b { display: block; font-size: 20px; font-weight: 600; line-height: 1.4; margin-top: var(--space-md); }
+.why span { display: block; color: #A3A3A3; margin-top: var(--space-xs); }
+.outcome .value { display: inline-block; font-size: 20px; font-weight: 700; line-height: 1.3; color: var(--brand-plum); }
+@media (max-width: 640px) { .hero-section h1 { font-size: 30px; } }
+
+/* fewer tiles: hero = open columns, outcomes = rows, closing = open columns */
+.outcomes .outcome-grid { display: block; border-top: 1px solid var(--border-default); }
+.outcome { display: grid; grid-template-columns: 300px minmax(0, 1fr); gap: var(--space-xl); align-items: baseline; background: none; border: none; border-bottom: 1px solid var(--border-default); padding: var(--space-lg) 0; }
+.outcome .what { color: var(--text-secondary); }
+.outcome .what b { display: inline; font-size: 14px; font-weight: 600; color: var(--text-primary); margin: 0; }
+.closing { gap: var(--space-2xl); }
+.close-card { border: none; border-top: 3px solid var(--brand-plum); padding: var(--space-lg) 0 0; }
+@media (max-width: 640px) { .outcome { grid-template-columns: 1fr; gap: var(--space-xs); } }
+
+/* What users get: one plum band, three columns with icons */
+.outcomes .outcome-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 0; background: var(--plum-0); border-top: none; border-radius: 1px; }
+.outcome { display: block; background: none; border: none; border-left: 1px solid var(--plum-1); padding: var(--space-xl) var(--space-2xl); }
+.outcome:first-child { border-left: none; }
+.outcome .ico { display: flex; align-items: center; justify-content: center; width: 40px; height: 40px; background: var(--brand-plum); color: var(--text-on-brand); border-radius: 1px; }
+.outcome .ico svg { width: 22px; height: 22px; }
+.outcome .value { display: block; font-size: 22px; line-height: 1.25; color: var(--text-primary); margin-top: var(--space-lg); }
+.outcome .what { margin-top: var(--space-sm); }
+.outcome .what b { color: var(--brand-plum); }
+@media (max-width: 860px) { .outcome { border-left: none; border-top: 1px solid var(--plum-1); } .outcome:first-child { border-top: none; } }
+
+</style>
+</head>
+<body>
+<div class="report-container">
+<section class="hero-section"><div class="content-wrapper">
+  
+  <div class="hero-meta">Documentation strategy · 60-day plan · Dec 2 to Jan 30</div>
+  <h1>Every Meridian user has an expert at their side.</h1>
+  <p>In an agentic world, documentation is no longer pages to read. It is what Meridian's agents know, the help built into the product, and a system that gets sharper every week.</p>
+  <div class="why-head">What documentation becomes</div>
+  <div class="why-grid"><div class="why"><div class="num">01</div><b>The knowledge behind every agent</b><span>Ask AI, Meridian&#x27;s agents and customers&#x27; own AI assistants all answer from it.</span></div><div class="why"><div class="num">02</div><b>Part of the product</b><span>Help shows up in the user&#x27;s flow of work, not on a separate site they have to search.</span></div><div class="why"><div class="num">03</div><b>A system that sharpens itself</b><span>It senses where users struggle, fixes the gap, and proves the fix worked.</span></div></div>
+</div></section>
+<section class="section"><div class="content-wrapper">
+  <div class="outcomes"><div class="outcomes-head">What users get by Jan 30</div><div class="outcome-grid"><div class="outcome"><span class="ico" aria-hidden="true"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+<path d="M6 6L9 9M15 15L18 18M15 9L18 6M6 18L9 15M21 12C21 16.9706 16.9706 21 12 21C7.02944 21 3 16.9706 3 12C3 7.02944 7.02944 3 12 3C16.9706 3 21 7.02944 21 12ZM16 12C16 14.2091 14.2091 16 12 16C9.79086 16 8 14.2091 8 12C8 9.79086 9.79086 8 12 8C14.2091 8 16 9.79086 16 12Z" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"/>
+</svg>
+</span><div class="value">Fewer support tickets</div><div class="what"><b>Help finds the user.</b> Inside the product, wherever they get stuck, without leaving their work.</div></div><div class="outcome"><span class="ico" aria-hidden="true"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+<path d="M18 10.0541H12.8286L13.6571 4L6 13.9459H11.1714L10.3429 20L18 10.0541Z" stroke="currentColor"/>
+</svg>
+</span><div class="value">Faster time to a solution</div><div class="what"><b>A guide made for them.</b> For the problem they want to solve, and for every app they build.</div></div><div class="outcome"><span class="ico" aria-hidden="true"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+<path d="M20.25 5.5L12 2.75L3.75 5.5V11.9123C3.75 16.8848 8 19.25 12 21.4079C16 19.25 20.25 16.8848 20.25 11.9123V5.5Z" stroke="currentColor" stroke-linecap="square"/>
+</svg>
+</span><div class="value">Answers they can trust</div><div class="what"><b>Gaps fixed in days.</b> We spot where users and agents struggle, fix it, and prove the fix worked.</div></div></div></div>
+  <div class="bar"><span class="hint">Select an item to see its milestones.</span><button type="button" id="toggle-all">Expand all</button></div>
+  <div class="pillar"><div class="pillar-head"><h2>1. Help inside the product</h2><span>Users get the answer where they are stuck</span></div><details class="item">
+<summary>
+  <span class="chev" aria-hidden="true"></span>
+  <span class="main"><span class="title">Map where help should appear</span><span class="desc">Users get help in the right place. We list every screen where they get stuck and decide what to show there. Everything else in this section builds on this map.</span></span>
+  <span class="when">Dec 9, proposed</span>
+  <span class="status"><span class="badge badge--none">Not started</span></span>
+  <span class="links"></span>
+</summary>
+<div class="sub"><div class="sub-head">Milestones</div><table><tbody><tr class=""><td>List every place users get stuck, and what they want there</td><td class="when">Dec 9, proposed</td><td class="mark"></td></tr><tr class=""><td>Prototype of help inside the product</td><td class="when">Proposed</td><td class="mark"></td></tr><tr class=""><td>Review with Design and agree the design rules</td><td class="when">After the prototype</td><td class="mark"></td></tr></tbody></table></div>
+</details><details class="item">
+<summary>
+  <span class="chev" aria-hidden="true"></span>
+  <span class="main"><span class="title">Best-practice guides</span><span class="desc">Users avoid errors before they happen. Clear limits, such as how many cards one NCT should hold or how large a download can be.</span></span>
+  <span class="when">Dec 31, proposed</span>
+  <span class="status"><span class="badge badge--none">Not started</span></span>
+  <span class="links"></span>
+</summary>
+<div class="sub"><div class="sub-head">Milestones</div><table><tbody><tr class=""><td>Collect the limits from PMs and engineering</td><td class="when">Date to set</td><td class="mark"></td></tr><tr class=""><td>Write each rule as a number and a reason</td><td class="when">Date to set</td><td class="mark"></td></tr><tr class=""><td>First set published</td><td class="when">Dec 31, proposed</td><td class="mark"></td></tr><tr class=""><td>Warn users inside the builder before they hit a limit</td><td class="when">After January, proposed</td><td class="mark"></td></tr></tbody></table></div>
+</details><details class="item">
+<summary>
+  <span class="chev" aria-hidden="true"></span>
+  <span class="main"><span class="title">Troubleshooting articles</span><span class="desc">Users find a fix for the most common problems. 109 articles, written from 1,896 real support tickets.</span></span>
+  <span class="when">Dec 19</span>
+  <span class="status"><span class="badge badge--plan">In progress</span></span>
+  <span class="links"></span>
+</summary>
+<div class="sub"><div class="sub-head">Milestones</div><table><tbody><tr class="done"><td>Articles written and checked against the product</td><td class="when">Nov 24</td><td class="mark"><span class="badge badge--live">Done</span></td></tr><tr class="done"><td>Ask AI test: it found the right article 96% of the time</td><td class="when">Dec 1</td><td class="mark"><span class="badge badge--live">Done</span></td></tr><tr class=""><td>Expert review of the articles</td><td class="when">Dec 7 to 11</td><td class="mark"></td></tr><tr class=""><td>109 articles live on the docs site and in Ask AI</td><td class="when">Dec 19</td><td class="mark"></td></tr><tr class=""><td>Remaining articles live; old FAQ pages retired</td><td class="when">Jan to Feb</td><td class="mark"></td></tr></tbody></table></div>
+</details><details class="item">
+<summary>
+  <span class="chev" aria-hidden="true"></span>
+  <span class="main"><span class="title">Help before raising a ticket</span><span class="desc">Users see matching articles in the Contact Support form, so many never need to raise a ticket.</span></span>
+  <span class="when">Dec 19</span>
+  <span class="status"><span class="badge badge--plan">In progress</span></span>
+  <span class="links"><a href="/prototypes/find-a-fix/" target="_blank" rel="noopener">Prototype</a></span>
+</summary>
+<div class="sub"><div class="sub-head">Milestones</div><table><tbody><tr class="done"><td>Prototype and requirements</td><td class="when">Dec 1</td><td class="mark"><span class="badge badge--live">Done</span></td></tr><tr class=""><td>Design sign-off</td><td class="when">Dec 7 to 11</td><td class="mark"></td></tr><tr class=""><td>Built into the Contact Support form and tested</td><td class="when">Dec 14 to 18</td><td class="mark"></td></tr><tr class=""><td>Live for pilot customers</td><td class="when">Dec 19</td><td class="mark"></td></tr><tr class=""><td>Search added; live for all customers</td><td class="when">Jan to Feb</td><td class="mark"></td></tr></tbody></table></div>
+</details><details class="item">
+<summary>
+  <span class="chev" aria-hidden="true"></span>
+  <span class="main"><span class="title">Fix links on error messages</span><span class="desc">When a run fails, the error links to why it happened and how to fix it.</span></span>
+  <span class="when">Jan to Feb</span>
+  <span class="status"><span class="badge badge--plan">In progress</span></span>
+  <span class="links"></span>
+</summary>
+<div class="sub"><div class="sub-head">Milestones</div><table><tbody><tr class="done"><td>Prototype</td><td class="when">Nov 30</td><td class="mark"><span class="badge badge--live">Done</span></td></tr><tr class="done"><td>37 error messages matched to an article</td><td class="when">Dec 1</td><td class="mark"><span class="badge badge--live">Done</span></td></tr><tr class=""><td>Links live on those 37 error messages</td><td class="when">Jan to Feb</td><td class="mark"></td></tr></tbody></table></div>
+</details><details class="item">
+<summary>
+  <span class="chev" aria-hidden="true"></span>
+  <span class="main"><span class="title">Did the article help?</span><span class="desc">We know which articles prevent tickets and which do not. A ticket raised after reading an article counts as a miss, and we fix that article.</span></span>
+  <span class="when">Dec 19</span>
+  <span class="status"><span class="badge badge--plan">In progress</span></span>
+  <span class="links"></span>
+</summary>
+<div class="sub"><div class="sub-head">Milestones</div><table><tbody><tr class="going"><td>Access to product usage tracking</td><td class="when"></td><td class="mark"><span class="badge badge--plan">In progress</span></td></tr><tr class=""><td>Support marks each ticket: answered by an article, or not</td><td class="when">Dec 14 to 18</td><td class="mark"></td></tr><tr class=""><td>First chart of articles read against tickets raised</td><td class="when">Dec 19</td><td class="mark"></td></tr><tr class=""><td>Misses feed back into the gap list</td><td class="when">Jan to Feb</td><td class="mark"></td></tr></tbody></table></div>
+</details></div><div class="pillar"><div class="pillar-head"><h2>2. AI documentation workflow</h2><span>We find the gap, fix it and prove the fix</span></div><details class="item">
+<summary>
+  <span class="chev" aria-hidden="true"></span>
+  <span class="main"><span class="title">Gap Tracker</span><span class="desc">We find where users struggle before they tell us. It reads Ask AI questions, support tickets and Slack, and suggests a fix for each gap. 143 gaps found so far.</span></span>
+  <span class="when">Jan 29</span>
+  <span class="status"><span class="badge badge--live">Live</span></span>
+  <span class="links"></span>
+</summary>
+<div class="sub"><div class="sub-head">Milestones</div><table><tbody><tr class="done"><td>Live with real data</td><td class="when">Nov 30</td><td class="mark"><span class="badge badge--live">Done</span></td></tr><tr class=""><td>First fix raised straight from the tool</td><td class="when">Dec 5</td><td class="mark"></td></tr><tr class=""><td>One place for all gaps; the old tracker is retired</td><td class="when">Dec 19</td><td class="mark"></td></tr><tr class=""><td>Runs on its own, with no manual steps</td><td class="when">Jan 29</td><td class="mark"></td></tr></tbody></table></div>
+</details><details class="item">
+<summary>
+  <span class="chev" aria-hidden="true"></span>
+  <span class="main"><span class="title">PM sign-off</span><span class="desc">PMs confirm fixes for their own product area in a few clicks, so wrong content does not reach users.</span></span>
+  <span class="when">Dec 31</span>
+  <span class="status"><span class="badge badge--plan">In progress</span></span>
+  <span class="links"></span>
+</summary>
+<div class="sub"><div class="sub-head">Milestones</div><table><tbody><tr class=""><td>One owner PM named for each of the 14 product areas</td><td class="when">Dec 10</td><td class="mark"></td></tr><tr class=""><td>PMs can answer open questions and confirm a fix</td><td class="when">Dec 15</td><td class="mark"></td></tr><tr class=""><td>PMs can approve the final change</td><td class="when">Dec 18</td><td class="mark"></td></tr><tr class=""><td>Automatic reminders after 7 days</td><td class="when">Dec 23</td><td class="mark"></td></tr><tr class=""><td>Walkthrough with all PMs</td><td class="when">Dec 28 to 31</td><td class="mark"></td></tr></tbody></table></div>
+</details><details class="item">
+<summary>
+  <span class="chev" aria-hidden="true"></span>
+  <span class="main"><span class="title">Proof that a fix worked</span><span class="desc">Every fix is tested. We ask Ask AI the same customer question again and compare the answer before and after.</span></span>
+  <span class="when">Dec 31</span>
+  <span class="status"><span class="badge badge--plan">In progress</span></span>
+  <span class="links"></span>
+</summary>
+<div class="sub"><div class="sub-head">Milestones</div><table><tbody><tr class=""><td>Each Ask AI answer gets a score out of 4</td><td class="when">Dec 5</td><td class="mark"></td></tr><tr class=""><td>Weekly check of the scores by people</td><td class="when">Dec 16</td><td class="mark"></td></tr><tr class=""><td>Scoring rules tuned where people disagree</td><td class="when">Dec 22</td><td class="mark"></td></tr><tr class=""><td>Before and after score on every fix</td><td class="when">Dec 29</td><td class="mark"></td></tr><tr class=""><td>Quality trend for each product area</td><td class="when">Dec 31</td><td class="mark"></td></tr></tbody></table></div>
+</details><details class="item">
+<summary>
+  <span class="chev" aria-hidden="true"></span>
+  <span class="main"><span class="title">Automated weekly digests for Customer Success and product managers</span><span class="desc">A scheduled digest tells Customer Success and product managers each week where their users are stuck, and what we fixed.</span></span>
+  <span class="when">Jan 16, proposed</span>
+  <span class="status"><span class="badge badge--plan">In progress</span></span>
+  <span class="links"></span>
+</summary>
+<div class="sub"><div class="sub-head">Milestones</div><table><tbody><tr class="done"><td>Four draft formats shared</td><td class="when">Nov 30</td><td class="mark"><span class="badge badge--live">Done</span></td></tr><tr class=""><td>Pick one format</td><td class="when">Date to set</td><td class="mark"></td></tr><tr class=""><td>First scheduled digest sent automatically</td><td class="when">Jan 16, proposed</td><td class="mark"></td></tr></tbody></table></div>
+</details></div><div class="pillar"><div class="pillar-head"><h2>3. Custom use case guides</h2><span>Users get a guide for their own problem</span></div><details class="item">
+<summary>
+  <span class="chev" aria-hidden="true"></span>
+  <span class="main"><span class="title">Use case guides</span><span class="desc">A user picks a use case or describes their problem, and gets the steps to build the solution in Meridian with their own data.</span></span>
+  <span class="when">Dec 19, proposed</span>
+  <span class="status"><span class="badge badge--plan">In progress</span></span>
+  <span class="links"></span>
+</summary>
+<div class="sub"><div class="sub-head">Milestones</div><table><tbody><tr class="going"><td>Example guides and a prototype</td><td class="when"></td><td class="mark"><span class="badge badge--plan">In progress</span></td></tr><tr class="going"><td>Guides rewritten to work with any customer&#x27;s data</td><td class="when"></td><td class="mark"><span class="badge badge--plan">In progress</span></td></tr><tr class=""><td>Live on the docs site</td><td class="when">Dec 19, proposed</td><td class="mark"></td></tr><tr class=""><td>Available inside the product</td><td class="when">January, proposed</td><td class="mark"></td></tr></tbody></table></div>
+</details></div><div class="pillar"><div class="pillar-head"><h2>4. Documentation for what customers build</h2><span>Every customer app comes with its own guide</span></div><details class="item">
+<summary>
+  <span class="chev" aria-hidden="true"></span>
+  <span class="main"><span class="title">Customer app guides</span><span class="desc">Every app a customer builds gets its own guide inside Meridian. It explains what the app does and how it is built, and updates each time the app is published.</span></span>
+  <span class="when">Jan 30, proposed</span>
+  <span class="status"><span class="badge badge--plan">In progress</span></span>
+  <span class="links"></span>
+</summary>
+<div class="sub"><div class="sub-head">Milestones</div><table><tbody><tr class="going"><td>Plan and an example guide</td><td class="when"></td><td class="mark"><span class="badge badge--plan">In progress</span></td></tr><tr class=""><td>Engineering confirms what is possible</td><td class="when">Dec 9, proposed</td><td class="mark"></td></tr><tr class=""><td>Guides for 3 to 5 real customer apps, reviewed</td><td class="when">Dec 18, proposed</td><td class="mark"></td></tr><tr class=""><td>Built into the product</td><td class="when">Jan 22, proposed</td><td class="mark"></td></tr><tr class=""><td>Pilot with one customer</td><td class="when">Jan 30, proposed</td><td class="mark"></td></tr></tbody></table></div>
+</details></div><div class="pillar"><div class="pillar-head"><h2>Alongside and next</h2><span>Work that runs beside this plan, and what comes after it</span></div><details class="item">
+<summary>
+  <span class="chev" aria-hidden="true"></span>
+  <span class="main"><span class="title">Release documentation</span><span class="desc">Docs and release notes for every product release. This work continues alongside everything above.</span></span>
+  <span class="when">Every release</span>
+  <span class="status"><span class="badge badge--plan">In progress</span></span>
+  <span class="links"></span>
+</summary>
+<div class="sub"><div class="sub-head">Milestones</div><table><tbody><tr class="going"><td>Dec 5 release: docs and release notes</td><td class="when">Dec 5</td><td class="mark"><span class="badge badge--plan">In progress</span></td></tr><tr class=""><td>Dec 19 release: docs and release notes</td><td class="when">Dec 19</td><td class="mark"></td></tr><tr class=""><td>Each release after that</td><td class="when">Ongoing</td><td class="mark"></td></tr></tbody></table></div>
+</details><details class="item">
+<summary>
+  <span class="chev" aria-hidden="true"></span>
+  <span class="main"><span class="title">Explainer videos</span><span class="desc">Short animated videos that explain a concept step by step, in the style of 3Blue1Brown. We start this once the four areas above are delivered.</span></span>
+  <span class="when">After this plan</span>
+  <span class="status"><span class="badge badge--none">Not started</span></span>
+  <span class="links"></span>
+</summary>
+<div class="sub"><div class="sub-head">Milestones</div><table><tbody><tr class=""><td>List of concepts worth a video</td><td class="when">After this plan</td><td class="mark"></td></tr><tr class=""><td>First video as a prototype</td><td class="when">After this plan</td><td class="mark"></td></tr><tr class=""><td>A way to turn our docs into videos automatically</td><td class="when">After this plan</td><td class="mark"></td></tr></tbody></table></div>
+</details></div>
+  <div class="closing"><div class="close-card"><h3>How quality holds</h3><p>The docs team tests every fix in the product before it ships. PMs review only what we could not test. One problem gets one article, so the docs stay short.</p></div><div class="close-card"><h3>Our big bet</h3><p>Docs that test themselves. After each release, an agent follows every article and flags the ones that no longer work. Prototype by Jan 30.</p></div></div>
+</div></section>
+</div>
+<script>
+(function () {
+  var btn = document.getElementById('toggle-all');
+  var items = document.querySelectorAll('details.item');
+  btn.addEventListener('click', function () {
+    var open = btn.textContent === 'Expand all';
+    items.forEach(function (d) { d.open = open; });
+    btn.textContent = open ? 'Collapse all' : 'Expand all';
+  });
+})();
+</script>
+</body>
+</html>

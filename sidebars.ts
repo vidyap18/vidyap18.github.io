@@ -11,7 +11,7 @@ const sidebars: SidebarsConfig = {
     {
       type: 'category',
       label: 'User guides',
-      collapsed: false,
+      collapsed: true,
       link: {type: 'doc', id: 'samples/user-guides'},
       items: [
         {type: 'doc', id: 'samples/scenarios/index', label: 'About the scenario guides'},
@@ -32,7 +32,7 @@ const sidebars: SidebarsConfig = {
     {
       type: 'category',
       label: 'API documentation',
-      collapsed: false,
+      collapsed: true,
       link: {type: 'doc', id: 'samples/api/index'},
       items: [
         'samples/api/tutorial-first-query',

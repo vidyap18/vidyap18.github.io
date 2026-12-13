@@ -1,6 +1,6 @@
 ---
 title: "Program management"
-description: "One platform rollout end to end, the platform roadmap process and dashboard, sprint checkpoints for product managers, Product and Customer Success alignment before each release, and the Customer Success Top Ten."
+description: "A 60-day documentation plan, how I lead the team, one platform rollout end to end, the move to a docs-as-code site, the platform roadmap process and dashboard, sprint checkpoints for product managers, Product and Customer Success alignment before each release, and the Customer Success Top Ten."
 ---
 
 import PageNav from '@site/src/components/PageNav';
@@ -15,6 +15,55 @@ import RoadmapDemo from '@site/src/components/RoadmapDemo';
 <h1 className="pg-title">I run the release program around the docs</h1>
 
 <p className="pg-lede">What ships, what is coming next, who signs off, and what customers hear before it lands. This page is about the decisions I drove, the handoffs I set up, and the people I coordinated.</p>
+
+<section className="pg-section" id="plan">
+<div className="pg-sectionhead">
+<h2>A 60-day plan for documentation</h2>
+<p>Where documentation goes next, and in what order. I wrote this plan in December 2026.</p>
+</div>
+
+<div className="pg-split">
+<figure className="pg-figure">
+<a className="pg-figlink pg-figlink--plan" href="/prototypes/docs-strategy/" target="_blank" rel="noopener">
+<img src="/img/prototypes/docs-strategy.jpg" alt="Documentation strategy page: a vision, what users get, and workstreams with dates and status" loading="lazy" />
+</a>
+<figcaption>Product and people names are masked.</figcaption>
+</figure>
+
+<div>
+<ul className="pg-list">
+<li><strong>Starts from what users get:</strong> fewer support tickets, faster time to a solution, and answers they can trust.</li>
+<li><strong>Four workstreams:</strong> help inside the product, an AI documentation workflow, use case guides, and guides for the apps customers build.</li>
+<li><strong>Every item has a date and milestones,</strong> and says what waits until the four are delivered.</li>
+</ul>
+</div>
+</div>
+</section>
+
+<section className="pg-section" id="team">
+<div className="pg-sectionhead">
+<h2>Leading the team</h2>
+<p>I built the documentation team and set how it works.</p>
+</div>
+
+<div className="pg-grid-3">
+<div className="pg-card">
+<h3>Hiring and onboarding</h3>
+
+I hired the writers and built a 30-day onboarding plan, so new writers know what to learn and deliver.
+</div>
+<div className="pg-card">
+<h3>Who checks what</h3>
+
+Writers test the instructions in the product, subject-matter experts check technical accuracy, and product managers sign off.
+</div>
+<div className="pg-card">
+<h3>Shared standards</h3>
+
+Page templates, an image guide and a terminology reference, so every writer's pages read as one set of docs.
+</div>
+</div>
+</section>
 
 <section className="pg-section">
 <div className="pg-sectionhead">
@@ -52,6 +101,31 @@ import RoadmapDemo from '@site/src/components/RoadmapDemo';
 </div>
 
 <p className="pg-note">Re-created from the real rollout: customers, colleagues and internal dates other than the two rollout dates are left out. See the re-created <a href="/samples/release-comms/customer-briefing-build-and-live">customer briefing</a> and <a href="/samples/release-comms/internal-briefing-cs-build-and-live">Customer Success briefing</a>.</p>
+</section>
+
+<section className="pg-section" id="platform">
+<div className="pg-sectionhead">
+<h2>Moving the docs platform</h2>
+<p>I led the move of four documentation spaces from GitBook to a docs-as-code site. It gave the company full control of its documentation: separate docs for each product version, our own search, automatic quality checks, and a source the AI assistant answers from.</p>
+</div>
+
+<div className="pg-split">
+<figure className="pg-figure">
+<a className="pg-figlink" href="/prototypes/role-navigation/" target="_blank" rel="noopener">
+<img src="/img/prototypes/role-based-ia.png" alt="Prototype of documentation navigation organized by role" loading="lazy" />
+</a>
+<figcaption>The navigation-by-role prototype I built before the new structure was agreed.</figcaption>
+</figure>
+
+<div>
+<ul className="pg-list">
+<li><strong>Designed the structure.</strong> A new outline for the product guide and an entry point for each role, prototyped first. Product leadership adopted it.</li>
+<li><strong>Chose the platform and ran the plan.</strong> I compared tools with engineering, chose Docusaurus, and ran the 16-week migration and the stakeholder kickoff.</li>
+<li><strong>Set up review before publishing.</strong> Every change gets a pull request and a preview link, with a checklist for each page type.</li>
+<li><strong>Kept improving it.</strong> Automatic last-updated dates, search keywords on 227 pages, and docs for each version of an analytics note.</li>
+</ul>
+</div>
+</div>
 </section>
 
 <section className="pg-section">

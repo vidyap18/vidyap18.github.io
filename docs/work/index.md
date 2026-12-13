@@ -19,7 +19,7 @@ hide_table_of_contents: true
 
 ### <a href="/work/docs-as-code">A docs platform we could evolve</a>
 
-Moving four documentation spaces from GitBook to Docusaurus gave us control over how readers find content and how we build and publish it. I led the audit of 321 pages and the new information architecture, prototyped navigation around user roles, which product leadership adopted, and set up a pull-request workflow with preview links. In the first five months, 14 people outside the writing team merged documentation changes. I also added search analytics to see where readers came up empty, and proposed, prototyped and built versioning docs for individual analytics components, so readers can find instructions for the version they actually run.
+Moving four documentation spaces from GitBook to Docusaurus gave us control over how readers find content and how we build and publish it. I led the audit of 321 pages and the new information architecture, prototyped navigation around user roles, which product leadership adopted, and set up a pull-request workflow with preview links. In the first five months, 14 people outside the writing team merged documentation changes. I also proposed, prototyped and built versioning docs for individual analytics components, so readers can find instructions for the version they actually run.
 
 <p className="wk-links"><a className="pg-link" href="/work/docs-as-code">Read the case study</a><a className="pg-link" href="/work/prototypes">See the prototypes</a></p>
 </div>

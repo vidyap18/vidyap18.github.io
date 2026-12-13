@@ -90,7 +90,6 @@ const config: Config = {
             {label: 'API Documentation', to: '/samples/api'},
           ],
         },
-        {to: '/work', label: 'Case Studies', position: 'left'},
         {to: '/ai', label: 'AI', position: 'left'},
         {to: '/program-management', label: 'Program Management', position: 'left'},
         {to: '/videos', label: 'Videos & Podcasts', position: 'left'},
@@ -105,7 +104,6 @@ const config: Config = {
         {
           title: 'Work',
           items: [
-            {label: 'Case Studies', to: '/work'},
             {label: 'AI', to: '/ai'},
             {label: 'Program Management', to: '/program-management'},
           ],
