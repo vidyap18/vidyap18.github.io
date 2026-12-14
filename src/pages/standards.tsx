@@ -5,10 +5,11 @@ import Link from '@docusaurus/Link';
 // A page for standards, governance and AI-guardrails roles, shared by direct link. Not in the navbar.
 // Everything in "What I've done" is from published portfolio pages; the approach section is my view.
 
-type Proof = {title: string; role: string; did: ReactNode; links: {label: string; to: string}[]};
+type Proof = {id: string; title: string; role: string; did: ReactNode; links: {label: string; to: string}[]};
 
 const proofs: Proof[] = [
   {
+    id: 'ai-rules',
     title: 'Rules for AI, with clear decision rights',
     role: 'Rule-writing quality criteria, finding contradictions and ambiguity, and human oversight of AI.',
     did: (
@@ -25,6 +26,7 @@ const proofs: Proof[] = [
     ],
   },
   {
+    id: 'versions',
     title: 'A lifecycle with provenance and change control',
     role: 'A rule lifecycle from draft to retirement, with versions, sources and effective dates.',
     did: (
@@ -41,6 +43,7 @@ const proofs: Proof[] = [
     ],
   },
   {
+    id: 'release',
     title: 'A taxonomy with decision rules, and an approval workflow',
     role: 'Classifying requirements, governance workflows, decision rights and human-in-the-loop review.',
     did: (
@@ -56,6 +59,7 @@ const proofs: Proof[] = [
     ],
   },
   {
+    id: 'metadata',
     title: 'Required metadata, kept true across many owners',
     role: 'Metadata requirements, governance across many owners, and measures that show it works.',
     did: (
@@ -71,13 +75,15 @@ const proofs: Proof[] = [
     ],
   },
   {
+    id: 'consumers',
     title: 'One source, many consumers',
     role: 'One rules capability serving several consumers, including AI agents.',
     did: (
       <>
         One reviewed draft, made from a Jira ticket and its code changes, feeds the user guide, the release note, in-product
         help and the release video. The same docs answer the AI assistant, a Claude skill used across the company, and a
-        docs assistant inside the product that I prototyped.
+        docs assistant inside the product that I prototyped. It all runs on the docs-as-code platform I moved our docs to,
+        with required metadata, preview reviews and a checklist for each page type.
       </>
     ),
     links: [
@@ -157,7 +163,7 @@ export default function Standards(): ReactNode {
           </div>
           <div className="sg-map">
             {proofs.map((p) => (
-              <article key={p.title} className="sg-row">
+              <article key={p.title} id={p.id} className="sg-row">
                 <div className="sg-row__head">
                   <h3>{p.title}</h3>
                   <p className="sg-role"><span>The role asks for</span>{p.role}</p>

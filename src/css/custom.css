@@ -1077,3 +1077,5 @@ html:not([data-theme='dark']) .cv { --cv-accent: #1d3b8b; --cv-soft: #f2f5fb; }
 .sg-close p { color: var(--vp-ink-2); }
 @media (max-width: 996px) { .sg-row, .sg-two { grid-template-columns: 1fr; gap: 0.8rem; } .sg-flow { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
 @media (max-width: 560px) { .sg-flow { grid-template-columns: 1fr; } }
+.sg .pg-section, .sg-row { scroll-margin-top: 84px; }
+.sg-row:target { border-color: var(--vp-accent); box-shadow: 0 0 0 3px var(--vp-accent-soft), var(--vp-shadow); }
