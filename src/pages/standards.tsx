@@ -10,14 +10,14 @@ type Proof = {id: string; title: string; role: string; did: ReactNode; links: {l
 const proofs: Proof[] = [
   {
     id: 'ai-rules',
-    title: 'Rules for AI, with clear decision rights',
-    role: 'Rule-writing quality criteria, finding contradictions and ambiguity, and human oversight of AI.',
+    title: 'Checks for AI answers',
+    role: 'Clear quality criteria, and people overseeing what AI does.',
     did: (
       <>
-        A Claude skill applies seven rules to every page before it ships, catching conflicting guidance, a term used two
-        ways and facts that lose meaning out of context. When the AI assistant answers wrongly, the rules decide who acts:
-        if the page fails, the writer fixes it; if it passes, Engineering investigates. I evaluated the assistant in two
-        rounds; in the second, 16 reviewers from customer-facing teams graded 87 answers.
+        I built a Claude skill that runs seven checks before a page is published, flagging conflicting guidance,
+        inconsistent terms and facts that lose meaning outside a table. I defined when writers should fix the
+        documentation and when Engineering should investigate an incorrect AI answer. I also designed two rounds of AI
+        evaluation; in the second, 16 reviewers from customer-facing teams graded 87 answers.
       </>
     ),
     links: [
@@ -27,14 +27,14 @@ const proofs: Proof[] = [
   },
   {
     id: 'versions',
-    title: 'A lifecycle with provenance and change control',
-    role: 'A rule lifecycle from draft to retirement, with versions, sources and effective dates.',
+    title: 'Version control for documentation',
+    role: 'Content that stays accurate as it changes, with a clear history.',
     did: (
       <>
-        I proposed, prototyped and built versioned documentation for 16 analytics components: current, earlier and
-        deprecated versions, more than 40 of them rebuilt from Git history, each with the source it came from recorded. A
-        pull request check blocks any change that would alter a published version, and every passage is tagged by version
-        so AI answers name the release they cover.
+        I proposed, prototyped and built versioned documentation for 16 analytics components, rebuilding more than 40
+        earlier versions from Git history. I established how current and previous versions are maintained and tracked.
+        A check blocks any change that would alter a published version, and the AI assistant names the version its
+        answer comes from.
       </>
     ),
     links: [
@@ -44,13 +44,14 @@ const proofs: Proof[] = [
   },
   {
     id: 'release',
-    title: 'A taxonomy with decision rules, and an approval workflow',
-    role: 'Classifying requirements, governance workflows, decision rights and human-in-the-loop review.',
+    title: 'Release categories and approvals',
+    role: 'Consistent decisions, and an approval workflow people trust.',
     did: (
       <>
-        I defined the Release Hub's four customer-impact categories, with written rules for borderline cases. AI drafts
-        each entry from Jira, a writer decides its impact, and product managers confirm within two days. Customer Success
-        sees customer-facing changes about a week before each release.
+        I grouped product changes into four categories based on how they affect customers, with clear guidance for
+        borderline cases. I built an AI drafting tool that requires a writer's review before publication, and product
+        managers confirm each entry within two days. Customer Success sees customer-facing changes about a week before
+        each release.
       </>
     ),
     links: [
@@ -60,13 +61,13 @@ const proofs: Proof[] = [
   },
   {
     id: 'metadata',
-    title: 'Required metadata, kept true across many owners',
-    role: 'Metadata requirements, governance across many owners, and measures that show it works.',
+    title: 'A consistent product roadmap',
+    role: 'Standards that many owners follow, and a way to see when they don\'t.',
     did: (
       <>
-        The platform roadmap runs on four Jira fields that every product manager must set. Every weekday morning an
-        automated check compares the dashboard with Jira and flags each mismatch. About 190 epics carry plain-language
-        updates that leadership reads in its weekly report.
+        I defined four mandatory Jira fields to keep the product roadmap consistent. Every weekday morning an automated
+        check compares the dashboard with Jira and flags each difference. About 190 epics carry plain-language updates
+        that leadership reads in its weekly report.
       </>
     ),
     links: [
@@ -76,14 +77,14 @@ const proofs: Proof[] = [
   },
   {
     id: 'consumers',
-    title: 'One source, many consumers',
-    role: 'One rules capability serving several consumers, including AI agents.',
+    title: 'One source, many uses',
+    role: 'One trusted source that many tools and teams can use.',
     did: (
       <>
-        One reviewed draft, made from a Jira ticket and its code changes, feeds the user guide, the release note, in-product
-        help and the release video. The same docs answer the AI assistant, a Claude skill used across the company, and a
-        docs assistant inside the product that I prototyped. It all runs on the docs-as-code platform I moved our docs to,
-        with required metadata, preview reviews and a checklist for each page type.
+        One reviewed draft, made from a Jira ticket and its code changes, feeds the user guide, the release note,
+        in-product help and the release video. The same docs answer the AI assistant, a Claude skill used across the
+        company, and a docs assistant inside the product that I prototyped. It all runs on the docs-as-code platform I
+        moved our docs to, with preview reviews and a checklist for each page type.
       </>
     ),
     links: [
@@ -96,7 +97,7 @@ const proofs: Proof[] = [
 const lifecycle = [
   ['Intake', 'Start with the standards that cause the most rework, exceptions or review time.'],
   ['Classify', 'Separate rules, recommendations, guidance and context. Only rules and recommendations become checks.'],
-  ['Decompose', 'One testable statement per rule, with its scope, severity, what it applies to and its source.'],
+  ['Break down', 'One testable statement per rule, with where it applies, how serious it is and where it came from.'],
   ['AI drafts', 'AI proposes rules and flags conflicts, duplicates and ambiguity across standards.'],
   ['Validate', 'Owners and subject-matter experts approve or reject each draft, and every decision is recorded.'],
   ['Publish', 'Versioned, with effective dates. Every tool that checks content reads the same rule set.'],
@@ -105,9 +106,9 @@ const lifecycle = [
 ];
 
 const principles = [
-  ['Software where it can, people where it must', 'A rule says whether software can check it, or a reviewer has to judge it.'],
+  ['Automate what software can check', 'Each rule says whether software checks it or a reviewer has to judge it.'],
   ['AI drafts, accountable people decide', 'Nothing AI proposes is authoritative until its owner approves it.'],
-  ['Every rule traces to a sentence', 'Each rule keeps its source document, section, version and approver.'],
+  ['Every rule traces back to its source', 'Each rule keeps its source document, section, version and approver.'],
   ['One rule set, many consumers', 'No consumer-specific logic in the core, so the next tool can use the same rules.'],
 ];
 
@@ -117,7 +118,7 @@ const measures = [
   'Rules reused across brands and markets',
   'Conflicts caught before publishing',
   'Exceptions after publishing',
-  'Manual interpretation removed from review',
+  'Less manual checking in review',
 ];
 
 export default function Standards(): ReactNode {
@@ -158,7 +159,7 @@ export default function Standards(): ReactNode {
 
         <section className="pg-section" id="evidence">
           <div className="pg-sectionhead">
-            <h2>What I've done, mapped to the role</h2>
+            <h2>What I've done</h2>
             <p>From my work leading product documentation at Lyric, an AI supply chain planning platform.</p>
           </div>
           <div className="sg-map">
@@ -166,7 +167,7 @@ export default function Standards(): ReactNode {
               <article key={p.title} id={p.id} className="sg-row">
                 <div className="sg-row__head">
                   <h3>{p.title}</h3>
-                  <p className="sg-role"><span>The role asks for</span>{p.role}</p>
+                  <p className="sg-role"><span>Why it matters</span>{p.role}</p>
                 </div>
                 <div className="sg-row__did">
                   <p>{p.did}</p>
