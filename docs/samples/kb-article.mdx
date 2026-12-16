@@ -1,95 +1,26 @@
 ---
 title: "Knowledge base article"
-description: "A real troubleshooting article from a knowledge base written from support tickets: the error text users see, each cause with a check and a fix, and the metadata that search and the AI assistant match on."
+description: "A real troubleshooting article from a knowledge base written from support tickets, shown as it is published on the docs site, with the metadata search and the AI assistant match on."
 slug: /writing/knowledge-base-article
+hide_table_of_contents: true
 ---
 
 <span className="vp-eyebrow">Writing · Knowledge base</span>
 
-A troubleshooting article from the knowledge base we write from real support tickets. One problem per article, the exact error text users see, and each cause with a check and a fix, so a customer or a support agent can solve it without raising a ticket. Below is the article as published, with the product name and support address masked.
+A troubleshooting article from the knowledge base we write from real support tickets, shown exactly as it is published on the docs site. Only the product and company names are masked. One problem per article: the exact error users see, then each cause with who checks it and how to fix it, most common first, and what to send Support if it still fails.
 
 <div className="kb-meta">
 <span className="kb-meta__label">Behind the article: what search and the AI assistant match on</span>
 <dl>
-<dt>Questions it answers</dt><dd>Note run OOM killed · Run fails with Out of Memory but peak memory is low · How much memory does my Note need?</dd>
-<dt>Error text it matches</dt><dd><code>Out of Memory</code> · <code>The latest run ran out of memory.</code> · <code>Out of Disk Space</code></dd>
-<dt>Applies to</dt><dd>Science, Blue and Green Notes</dd>
-<dt>Type and area</dt><dd>Troubleshooting · Notes</dd>
+<dt>Questions it answers</dt><dd>User can sign in but sees nothing · SSO group not mapped · New SSO user gets a permission error · User logs in with Okta but can't get in</dd>
+<dt>Error text it matches</dt><dd><code>Access Denied</code> · <code>Uh-oh! It seems like you don’t have the permission to access the studio.</code></dd>
+<dt>Applies to</dt><dd>Okta, Microsoft Entra ID, Google and OIDC</dd>
+<dt>Type and area</dt><dd>Troubleshooting · Self Service SSO</dd>
 <dt>Last reviewed</dt><dd>24 November 2026</dd>
 </dl>
 </div>
 
-<div className="kb-article">
-
-<span className="kb-article__type">Troubleshooting · Notes</span>
-
-<p className="kb-article__title">Note run fails with out of memory (OOM killed)</p>
-
-<p className="kb-article__sub">Peak memory looks lower than the compute pool.</p>
-
-## Quick summary
-
-The run used more memory than its limit allows, not more than the machine has.
-
-Right-click the Note › **Compute Settings** › **See past run usage**\
-Keep **Reserve resource for Note run** on and raise **Memory (RAM)** above the run's peak.
-
-## What you see
-
-**Expected:** The compute pool is much larger than the run's peak memory, so the run looks like it fits.
-
-```text
-Out of Memory
-Note run failed due to insufficient memory. Please try again after increasing the compute
-The latest run ran out of memory.
-```
-
-- The Science, Blue or Green Note run fails, even after hours in **Run Engine**.
-- The logs end without a traceback.
-- The same Note succeeds on a bigger machine.
-
-## Causes
-
-### Reserved memory limit
-
-- With **Reserve resource for Note run** on in **Compute Settings**, the reserved memory is the hard maximum.
-- With the reservation on, **Compute Settings** reads: The Note execution will queue until the reserved resources are available.
-- With it off, **Compute Settings** reads: Running without reserved compute may slow down the Note execution or cause it to fail if other Notes consume the available resources.
-
-**Check:** Check **Peak RAM** for the run in **Admin Settings** › **Run Settings** › **Run History**.
-
-**Fix:**
-
-1. Keep **Reserve resource for Note run** on and raise **Memory (RAM)** above the peak in **See past run usage**.
-2. Email Meridian Support for a larger pool when you need more memory than the slider allows.
-
-The slider stops a little below the size of one machine in the compute pool.
-
-### Worker memory in a distributed run
-
-In a distributed run, each worker has its own memory limit. The run fails when one task needs more memory than a worker has.
-
-**Check:** The Note uses distributed runs.
-
-**Fix:**
-
-1. In **Compute Settings**, give the **Workers** more memory than the peak a single task needs.
-2. Run Scenarios one after another when you can't give the workers that much memory.
-
-### Out of disk space
-
-**Check:** The status reads Out of Disk Space with Note run failed because the allocated disk space was exhausted. Please increase storage and try again. The run used up its disk, not its memory.
-
-**Fix:** When **Compute Settings** shows **Storage (Disk)**, raise it. The field shows only after the Note's author turns on **Additional Storage** and releases a new version. When you don't see it, email Meridian Support.
-
-### Input too large
-
-**Check:** The run still fails after you raise **Memory (RAM)** or move to a larger pool.
-
-**Fix:** Reduce the input: fewer Scenarios, intersections, columns or history.
-
-## Still failing?
-
-Email Meridian Support with the Note link, the execution log and a screenshot of **See past run usage**. For transform Notes, see the separate article on transform runs that hit the memory limit.
-
+<div className="pg-live kb-live">
+<div className="vp-demobar"><span className="vp-demobar__tag">As published on the docs site</span><span className="vp-demobar__hint">Scroll inside the page, or use On this page and Jump to fix</span><a className="vp-demobar__open" href="/prototypes/kb-article/" target="_blank" rel="noopener">Open full size ↗</a></div>
+<iframe src="/prototypes/kb-article/" title="Troubleshooting article: User signs in with SSO but has no access, as published" loading="lazy" style={{height: 900}}></iframe>
 </div>

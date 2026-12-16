@@ -24,7 +24,7 @@ Real pages, masked. The scenario guides carry four try-it demos readers can use 
 
 ## Knowledge base article
 
-- [Note run fails with out of memory](/writing/knowledge-base-article): a real troubleshooting article written from support tickets, with each cause, its check and its fix, and the metadata search and the AI assistant match on.
+- [User signs in with SSO but has no access](/writing/knowledge-base-article): a real troubleshooting article written from support tickets, shown as published on the docs site, with each cause, who checks it and how to fix it.
 
 ## API documentation
 

@@ -1091,12 +1091,7 @@ html:not([data-theme='dark']) .cv { --cv-accent: #1d3b8b; --cv-soft: #f2f5fb; }
 .kb-meta dt { font-weight: 600; color: var(--vp-ink-2); }
 .kb-meta dd { margin: 0; color: var(--vp-ink-2); }
 @media (max-width: 640px) { .kb-meta dl { grid-template-columns: 1fr; } .kb-meta dd { margin-bottom: 0.4rem; } }
-.kb-article { padding: 1.6rem 1.8rem 1.2rem; border: 1px solid var(--vp-rule); border-radius: 14px; background: var(--vp-card); box-shadow: var(--vp-shadow); }
-.kb-article__type { font: 600 0.72rem/1 var(--vp-mono); letter-spacing: 0.06em; text-transform: uppercase; color: #b42318; }
-[data-theme='dark'] .kb-article__type { color: #ff8a80; }
-.kb-article p.kb-article__title { margin: 0.5rem 0 0.2rem; font-family: var(--vp-display); font-size: 1.5rem; line-height: 1.25; font-weight: 700; color: var(--vp-ink); }
-.kb-article p.kb-article__sub { margin: 0 0 0.6rem; color: var(--vp-ink-3); }
-.kb-article h2 { margin-top: 1.8rem; }
-.kb-article h3 { margin-top: 1.4rem; }
-@media (max-width: 640px) { .kb-article { padding: 1.1rem 1rem; } }
-.kb-article pre code { white-space: pre-wrap; word-break: break-word; }
+.kb-live { margin-top: 1.4rem; }
+/* The knowledge base sample embeds a full docs page: give it the whole column so it shows the desktop layout. */
+.theme-doc-markdown:has(.kb-live) { max-width: none; }
+.theme-doc-markdown:has(.kb-live) > p, .theme-doc-markdown:has(.kb-live) > .kb-meta { max-width: 52rem; }
