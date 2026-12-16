@@ -1079,8 +1079,10 @@ html:not([data-theme='dark']) .cv { --cv-accent: #1d3b8b; --cv-soft: #f2f5fb; }
 @media (max-width: 560px) { .sg-flow { grid-template-columns: 1fr; } }
 .sg .pg-section, .sg-row { scroll-margin-top: 84px; }
 .sg-row:target { border-color: var(--vp-accent); box-shadow: 0 0 0 3px var(--vp-accent-soft), var(--vp-shadow); }
-.cv .cv-group a.cv-more { order: 3; margin-left: 0.6rem; font-size: 0.85em; font-weight: 500; letter-spacing: 0; text-transform: none; color: var(--cv-accent); white-space: nowrap; }
+.cv .cv-group a.cv-more { flex: none; font-size: 0.82rem; font-weight: 700; letter-spacing: 0; text-transform: none; color: #1f4fd8; text-decoration: underline; text-underline-offset: 2px; white-space: nowrap; }
 .cv .cv-group a.cv-more::after { content: ' ↗'; }
+[data-theme='dark'] .cv .cv-group a.cv-more { color: #8fb0ff; }
+@media print { .cv .cv-group a.cv-more { font-size: 8.5pt; color: #1f4fd8; } }
 
 /* ---------- Knowledge base article sample ---------- */
 .kb-meta { margin: 1.4rem 0 1.8rem; padding: 1rem 1.2rem; border: 1px solid var(--vp-rule); border-radius: 12px; background: var(--vp-paper-2); }
