@@ -87,6 +87,7 @@ const config: Config = {
           items: [
             {label: 'User Guides', to: '/writing/user-guides'},
             {label: 'Release Notes', to: '/writing/release-notes'},
+            {label: 'Knowledge Base Article', to: '/writing/knowledge-base-article'},
             {label: 'API Documentation', to: '/samples/api'},
           ],
         },
@@ -113,6 +114,7 @@ const config: Config = {
           items: [
             {label: 'User Guides', to: '/writing/user-guides'},
             {label: 'Release Notes', to: '/writing/release-notes'},
+            {label: 'Knowledge Base Article', to: '/writing/knowledge-base-article'},
             {label: 'API Documentation', to: '/samples/api'},
           ],
         },

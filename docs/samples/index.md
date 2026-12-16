@@ -1,6 +1,6 @@
 ---
 title: "Writing samples"
-description: "Writing samples in three groups: user guides with try-it demos, release notes, and API documentation."
+description: "Writing samples: user guides with try-it demos, release notes, a knowledge base article, and API documentation."
 sidebar_position: 0
 slug: /samples
 ---
@@ -21,6 +21,10 @@ Real pages, masked. The scenario guides carry four try-it demos readers can use 
 ## Release notes
 
 - [Interactive release notes](/writing/release-notes): one real release in the layout it was published in, with highlights, filters, expandable entries and a live preview.
+
+## Knowledge base article
+
+- [Note run fails with out of memory](/writing/knowledge-base-article): a real troubleshooting article written from support tickets, with each cause, its check and its fix, and the metadata search and the AI assistant match on.
 
 ## API documentation
 

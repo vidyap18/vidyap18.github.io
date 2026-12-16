@@ -29,6 +29,7 @@ const sidebars: SidebarsConfig = {
       link: {type: 'doc', id: 'samples/release-notes'},
       items: [],
     },
+    {type: 'doc', id: 'samples/kb-article', label: 'Knowledge base article'},
     {
       type: 'category',
       label: 'API documentation',
