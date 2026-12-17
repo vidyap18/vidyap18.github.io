@@ -3,7 +3,7 @@ import Layout from '@theme/Layout';
 import Link from '@docusaurus/Link';
 
 // A page for standards, governance and AI-guardrails roles, shared by direct link. Not in the navbar.
-// Everything in "What I've done" is from published portfolio pages; the approach section is my view.
+// Everything in "What I've done" is from published portfolio pages.
 
 type Proof = {id: string; title: string; role: string; did: ReactNode; links: {label: string; to: string}[]};
 
@@ -95,38 +95,11 @@ const proofs: Proof[] = [
   },
 ];
 
-const lifecycle = [
-  ['Intake', 'Start with the standards that cause the most rework, exceptions or review time.'],
-  ['Classify', 'Separate rules, recommendations, guidance and context. Only rules and recommendations become checks.'],
-  ['Break down', 'One testable statement per rule, with where it applies, how serious it is and where it came from.'],
-  ['AI drafts', 'AI proposes rules and flags conflicts, duplicates and ambiguity across standards.'],
-  ['Validate', 'Owners and subject-matter experts approve or reject each draft, and every decision is recorded.'],
-  ['Publish', 'Versioned, with effective dates. Every tool that checks content reads the same rule set.'],
-  ['Monitor', 'Exceptions and overrides go back to the rule owner, so rules improve instead of being worked around.'],
-  ['Retire', 'Superseded rules are deprecated with a reason, never silently deleted.'],
-];
-
-const principles = [
-  ['Automate what software can check', 'Each rule says whether software checks it or a reviewer has to judge it.'],
-  ['AI drafts, accountable people decide', 'Nothing AI proposes is authoritative until its owner approves it.'],
-  ['Every rule traces back to its source', 'Each rule keeps its source document, section, version and approver.'],
-  ['One rule set, many consumers', 'No consumer-specific logic in the core, so the next tool can use the same rules.'],
-];
-
-const measures = [
-  'Priority standards covered',
-  'Drafts validated and approved',
-  'Rules reused across brands and markets',
-  'Conflicts caught before publishing',
-  'Exceptions after publishing',
-  'Less manual checking in review',
-];
-
 export default function Standards(): ReactNode {
   return (
     <Layout
       title="Standards and guardrails"
-      description="How I turn written standards into rules that people, systems and AI apply the same way: rules and guardrails for AI agents, a working prototype, evidence from my work, and my approach to digitizing standards.">
+      description="How I turn written standards into rules that people, systems and AI apply the same way: rules and guardrails for AI agents, a working prototype and evidence from my work.">
       <main className="pg sg">
         <span className="pg-eyebrow">Standards &amp; guardrails</span>
         <h1 className="pg-title">I turn written standards into rules that people, systems and AI apply the same way</h1>
@@ -242,40 +215,6 @@ export default function Standards(): ReactNode {
                 <li><strong>Roadmap and backlog.</strong> A 60-day plan of four workstreams, each with goals, milestones and dates, and what waits until they're delivered.</li>
                 <li><strong>Requirements.</strong> Epics, user stories and acceptance criteria for engineering, for in-product help, the Release Hub and a docs assistant inside the product.</li>
                 <li><strong>Prototypes before builds.</strong> I build a working version of a plan first, so owners react to the same thing before engineering starts.</li>
-              </ul>
-            </div>
-          </div>
-        </section>
-
-        <section className="pg-section" id="approach">
-          <div className="pg-sectionhead">
-            <h2>How I'd approach digitizing standards</h2>
-            <p>The lifecycle I'd set up, the principles behind it, and what I'd measure.</p>
-          </div>
-          <ol className="sg-flow">
-            {lifecycle.map(([t, d], i) => (
-              <li key={t}>
-                <span className="sg-flow__n">{String(i + 1).padStart(2, '0')}</span>
-                <strong>{t}</strong>
-                <p>{d}</p>
-              </li>
-            ))}
-          </ol>
-          <div className="sg-two">
-            <div className="pg-card">
-              <span className="pg-eyebrow">Principles</span>
-              <ul className="sg-plain">
-                {principles.map(([t, d]) => (
-                  <li key={t}><strong>{t}.</strong> {d}</li>
-                ))}
-              </ul>
-            </div>
-            <div className="pg-card">
-              <span className="pg-eyebrow">What I'd measure</span>
-              <ul className="sg-measures">
-                {measures.map((m) => (
-                  <li key={m}>{m}</li>
-                ))}
               </ul>
             </div>
           </div>
