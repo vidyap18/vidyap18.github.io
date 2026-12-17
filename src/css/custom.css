@@ -1095,3 +1095,15 @@ html:not([data-theme='dark']) .cv { --cv-accent: #1d3b8b; --cv-soft: #f2f5fb; }
 /* The knowledge base sample embeds a full docs page: give it the whole column so it shows the desktop layout. */
 .theme-doc-markdown:has(.kb-live) { max-width: none; }
 .theme-doc-markdown:has(.kb-live) > p, .theme-doc-markdown:has(.kb-live) > .kb-meta { max-width: 52rem; }
+.sg-agent { display: grid; gap: 0.9rem; align-content: start; }
+.sg-tree { display: grid; grid-template-columns: auto 1fr; gap: 0.45rem 0.9rem; margin: 0.7rem 0 0; }
+.sg-tree dt { font: 600 0.8rem/1.5 var(--vp-mono); color: var(--vp-accent); }
+.sg-tree dd { margin: 0; font-size: 0.9rem; line-height: 1.5; color: var(--vp-ink-2); }
+.pg .sg-agent p.sg-ex { margin: 0.65rem 0 0; font-size: 0.92rem; line-height: 1.5; color: var(--vp-ink); }
+.sg-ex em { color: var(--vp-ink-3); font-style: normal; }
+.sg-ex__k { display: inline-block; margin-right: 0.5rem; padding: 0.12rem 0.5rem; border-radius: 999px; font: 600 0.68rem/1.4 var(--vp-mono); letter-spacing: 0.04em; text-transform: uppercase; background: var(--vp-accent-soft); color: var(--vp-accent); }
+.sg-ex__k--never { background: #fdf0ef; color: #b42318; }
+.sg-ex__k--ask { background: #fdf3dc; color: #8a5a00; }
+[data-theme='dark'] .sg-ex__k--never { background: #3a1a18; color: #ff9b8f; }
+[data-theme='dark'] .sg-ex__k--ask { background: #3a2c10; color: #f5c56b; }
+.pg .sg-agent p.sg-note { margin: 0; font-size: 0.82rem; color: var(--vp-ink-3); }

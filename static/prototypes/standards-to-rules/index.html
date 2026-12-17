@@ -3,285 +3,239 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>From a written standard to governed rules: prototype</title>
+<title>From written standards to rules an AI agent follows: prototype</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&display=swap">
 <style>
-:root{--ink:#0f1b2d;--ink2:#475467;--ink3:#667085;--rule:#e4e7ec;--soft:#f5f7fa;--card:#fff;--acc:#1f4fd8;--acc-soft:#eef3ff;
---rule-c:#1f4fd8;--rule-bg:#eef3ff;--rec-c:#8a5a00;--rec-bg:#fdf3dc;--ctx-c:#667085;--ctx-bg:#f2f4f7;
+:root{--ink:#0f1b2d;--ink2:#475467;--ink3:#667085;--rule:#e4e7ec;--soft:#f5f7fa;--acc:#1f4fd8;--acc-soft:#eef3ff;
 --blk:#b42318;--blk-bg:#fdf0ef;--wrn:#8a5a00;--wrn-bg:#fdf3dc;--adv:#475467;--adv-bg:#f2f4f7;--ok:#1f7a4d;--ok-bg:#eaf6ef;--ai:#6941c6;--ai-bg:#f4f0fd}
 *{box-sizing:border-box}
-html,body{margin:0;min-height:100%}
+html,body{margin:0}
 body{font:14px/1.5 Inter,system-ui,sans-serif;color:var(--ink);background:var(--soft)}
 button,input,select,textarea{font:inherit;color:inherit}
 button{cursor:pointer}
 .app{max-width:1180px;margin:0 auto;padding:18px 20px 28px}
 .top{display:flex;align-items:flex-end;justify-content:space-between;gap:16px;flex-wrap:wrap;margin-bottom:14px}
 .top h1{margin:0;font-size:20px;line-height:1.25}
-.top p{margin:3px 0 0;color:var(--ink3);font-size:13px}
+.top p{margin:3px 0 0;color:var(--ink3);font-size:13px;max-width:760px}
 .fict{font:500 11px/1 'JetBrains Mono',monospace;color:var(--ink3);background:#fff;border:1px solid var(--rule);border-radius:999px;padding:6px 10px;white-space:nowrap}
-.steps{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:6px;margin-bottom:14px;padding:0;list-style:none}
-.steps button{width:100%;text-align:left;border:1px solid var(--rule);background:#fff;border-radius:10px;padding:9px 11px;display:flex;gap:9px;align-items:center;transition:border-color .15s,background .15s}
+.steps{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:6px;margin:0 0 14px;padding:0;list-style:none}
+.steps button{width:100%;text-align:left;border:1px solid var(--rule);background:#fff;border-radius:10px;padding:9px 11px;display:flex;gap:9px;align-items:center}
 .steps button:hover{border-color:#b7c4e8}
 .steps .n{flex:none;width:22px;height:22px;border-radius:50%;display:grid;place-items:center;font:600 11px Inter;background:var(--soft);color:var(--ink3);border:1px solid var(--rule)}
 .steps b{display:block;font-size:12.5px;line-height:1.2}
 .steps small{display:block;font-size:11px;color:var(--ink3);line-height:1.25}
 .steps button.on{border-color:var(--acc);background:var(--acc-soft)}
 .steps button.on .n{background:var(--acc);color:#fff;border-color:var(--acc)}
-.steps button.done .n{background:var(--ok);color:#fff;border-color:var(--ok)}
-.panel{background:#fff;border:1px solid var(--rule);border-radius:14px;padding:18px 20px;min-height:470px}
-.ph{display:flex;justify-content:space-between;align-items:flex-start;gap:16px;margin-bottom:12px;flex-wrap:wrap}
+.panel{background:#fff;border:1px solid var(--rule);border-radius:14px;padding:18px 20px;min-height:480px}
+.ph{display:flex;justify-content:space-between;align-items:flex-start;gap:16px;margin-bottom:14px;flex-wrap:wrap}
 .ph h2{margin:0;font-size:16.5px}
-.ph p{margin:3px 0 0;color:var(--ink2);font-size:13px;max-width:640px}
+.ph p{margin:3px 0 0;color:var(--ink2);font-size:13px;max-width:680px}
 .next{border:0;background:var(--acc);color:#fff;border-radius:8px;padding:9px 14px;font-weight:600;font-size:13px;white-space:nowrap}
-.next:disabled{background:#c7cfdf;cursor:not-allowed}
-.grid2{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,.75fr);gap:16px}
-.doc{border:1px solid var(--rule);border-radius:10px;padding:14px 16px;margin-bottom:12px;background:#fcfcfd}
-.doc h3{margin:0 0 2px;font-size:13.5px}
-.doc .meta{font:500 11px 'JetBrains Mono',monospace;color:var(--ink3);margin-bottom:8px}
-.sent{display:flex;gap:10px;align-items:flex-start;padding:6px 8px;border-radius:8px;margin:2px -8px;cursor:default}
-.sent:hover{background:var(--soft)}
-.sent .sec{flex:none;font:500 11px 'JetBrains Mono',monospace;color:var(--ink3);width:26px;padding-top:2px}
-.sent .tx{flex:1}
-.cls{flex:none;font-size:10.5px;font-weight:600;border-radius:999px;padding:2px 8px;white-space:nowrap}
-.cls.rule{color:var(--rule-c);background:var(--rule-bg)}
-.cls.rec{color:var(--rec-c);background:var(--rec-bg)}
-.cls.ctx{color:var(--ctx-c);background:var(--ctx-bg)}
-.hide-cls .cls{visibility:hidden}
-mark.kw{background:none;color:inherit;border-bottom:2px solid currentColor;padding:0}
-.legend{border:1px solid var(--rule);border-radius:10px;padding:14px 16px;font-size:13px}
-.legend h3{margin:0 0 8px;font-size:13px}
-.legend div{display:flex;gap:9px;align-items:flex-start;margin-bottom:9px}
-.legend p{margin:0;color:var(--ink2)}
-.toggle{margin-top:10px;border:1px solid var(--acc);background:#fff;color:var(--acc);border-radius:8px;padding:8px 12px;font-weight:600;font-size:13px;width:100%}
-.cards{display:grid;grid-template-columns:repeat(auto-fill,minmax(330px,1fr));gap:10px}
-.rc{border:1px solid var(--rule);border-radius:10px;padding:11px 13px;background:#fff;display:flex;flex-direction:column;gap:7px}
-.rc.rej{opacity:.5}
-.rc .h{display:flex;gap:7px;align-items:center;flex-wrap:wrap}
-.id{font:600 11.5px 'JetBrains Mono',monospace;color:var(--ink)}
-.badge{font-size:10.5px;font-weight:600;border-radius:999px;padding:2px 8px}
-.b-ai{color:var(--ai);background:var(--ai-bg)}
-.b-blk{color:var(--blk);background:var(--blk-bg)}.b-wrn{color:var(--wrn);background:var(--wrn-bg)}.b-adv{color:var(--adv);background:var(--adv-bg)}
-.b-ok{color:var(--ok);background:var(--ok-bg)}.b-rej{color:var(--ink3);background:var(--ctx-bg)}
-.rc .st{font-weight:600;font-size:13.5px;line-height:1.35}
-.fields{display:grid;grid-template-columns:auto 1fr;gap:2px 10px;font-size:12px}
-.fields dt{color:var(--ink3)}
-.fields dd{margin:0;color:var(--ink2)}
-.check-auto{color:var(--ok);font-weight:600}.check-human{color:var(--ai);font-weight:600}.check-mixed{color:var(--wrn);font-weight:600}
-.issues{display:flex;flex-direction:column;gap:12px}
-.issue{border:1px solid var(--rule);border-radius:10px;padding:13px 15px;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:16px}
-.issue.solved{border-color:#b9e0c9;background:#fbfefc}
-.issue h3{margin:0 0 4px;font-size:13.5px;display:flex;gap:8px;align-items:center}
-.issue p{margin:0 0 6px;font-size:13px;color:var(--ink2)}
-.kind{font-size:10.5px;font-weight:700;letter-spacing:.04em;text-transform:uppercase}
-.k-conf{color:var(--blk)}.k-amb{color:var(--wrn)}.k-dup{color:var(--ai)}
-.cmp{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:6px}
-.cmp div{border:1px solid var(--rule);border-radius:8px;padding:7px 9px;font-size:12px;background:#fcfcfd}
-.cmp b{display:block;font:600 11px 'JetBrains Mono',monospace;margin-bottom:2px}
-.opts{display:flex;flex-direction:column;gap:6px}
-.opts .q{font-size:12px;font-weight:600;color:var(--ink3);text-transform:uppercase;letter-spacing:.04em}
-.opt{display:flex;gap:9px;align-items:flex-start;text-align:left;border:1px solid var(--rule);background:#fff;border-radius:8px;padding:8px 10px;font-size:13px}
-.opt:hover{border-color:#b7c4e8}
-.opt.sel{border-color:var(--acc);background:var(--acc-soft)}
-.opt .dot{flex:none;width:14px;height:14px;border-radius:50%;border:2px solid #98a2b3;margin-top:2px}
-.opt.sel .dot{border-color:var(--acc);background:radial-gradient(circle,var(--acc) 45%,transparent 50%)}
-.opt small{display:block;color:var(--ink3);font-size:11.5px}
-.rec-tag{font-size:10px;font-weight:700;color:var(--ok);margin-left:4px}
-.rv{display:flex;flex-direction:column;gap:8px}
-.row{display:grid;grid-template-columns:70px minmax(0,1fr) auto;gap:12px;align-items:center;border:1px solid var(--rule);border-radius:10px;padding:9px 12px}
-.row .st{font-size:13px}
-.row .src{font-size:11.5px;color:var(--ink3)}
-.act{display:flex;gap:6px}
-.act button{border:1px solid var(--rule);background:#fff;border-radius:7px;padding:6px 10px;font-size:12.5px;font-weight:600}
-.act .ap.on{background:var(--ok);border-color:var(--ok);color:#fff}
-.act .rj.on{background:#667085;border-color:#667085;color:#fff}
-.pubbar{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-top:12px;padding:12px 14px;border-radius:10px;background:var(--soft);flex-wrap:wrap}
-.pubbar p{margin:0;font-size:13px;color:var(--ink2)}
-.published{margin-top:12px;border:1px solid #b9e0c9;background:var(--ok-bg);border-radius:10px;padding:12px 14px;font-size:13px;color:#225c40}
-.published b{color:var(--ok)}
+.g2{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,.7fr);gap:16px}
+.card{border:1px solid var(--rule);border-radius:10px;padding:13px 15px;background:#fff}
+.card+.card{margin-top:10px}
+.card h3{margin:0 0 2px;font-size:13.5px}
+.meta{font:500 11px 'JetBrains Mono',monospace;color:var(--ink3);margin-bottom:6px}
+.line{display:flex;gap:10px;align-items:flex-start;padding:5px 8px;margin:1px -8px;border-radius:7px;font-size:13px}
+.line .sec{flex:none;font:500 11px 'JetBrains Mono',monospace;color:var(--ink3);width:34px;padding-top:2px}
+.line .tx{flex:1}
+.line.clash{background:#fff7f6}
+.flag{flex:none;font-size:10.5px;font-weight:600;border-radius:999px;padding:2px 8px;white-space:nowrap;color:var(--blk);background:var(--blk-bg)}
+.side h3{margin:0 0 8px;font-size:13px}
+table{width:100%;border-collapse:collapse;font-size:12.5px}
+th{text-align:left;font-size:10.5px;letter-spacing:.05em;text-transform:uppercase;color:var(--ink3);font-weight:600;border-bottom:1px solid var(--rule);padding:6px 8px}
+td{border-bottom:1px solid var(--rule);padding:7px 8px;vertical-align:top;color:var(--ink2)}
+td b{color:var(--ink)}
+.note{font-size:12.5px;color:var(--ink3);margin:10px 0 0}
+.tag{display:inline-block;font:600 10.5px/1.4 'JetBrains Mono',monospace;border-radius:999px;padding:1px 7px;background:var(--acc-soft);color:var(--acc);margin-right:4px}
+.rules{display:flex;flex-direction:column;gap:8px}
+.rule{display:grid;grid-template-columns:52px minmax(0,1fr) auto;gap:12px;align-items:start;border:1px solid var(--rule);border-radius:10px;padding:10px 12px}
+.rule .id{font:600 12px 'JetBrains Mono',monospace;padding-top:1px}
+.rule .st{font-size:13px;font-weight:600}
+.rule .src{font-size:11.5px;color:var(--ink3);margin-top:3px}
+.badge{font-size:10.5px;font-weight:600;border-radius:999px;padding:2px 8px;white-space:nowrap}
+.b-ok{color:var(--ok);background:var(--ok-bg)}.b-blk{color:var(--blk);background:var(--blk-bg)}.b-wrn{color:var(--wrn);background:var(--wrn-bg)}.b-adv{color:var(--adv);background:var(--adv-bg)}.b-ai{color:var(--ai);background:var(--ai-bg)}
+.conf{border:1px solid #f3c7c2;background:#fffafa;border-radius:10px;padding:11px 13px;margin-top:4px}
+.conf.done{border-color:#b9e0c9;background:#fbfefc}
+.conf h4{margin:0 0 6px;font-size:13px;display:flex;gap:8px;align-items:center}
+.cmp{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px;margin-bottom:8px}
+.cmp div{border:1px solid var(--rule);border-radius:8px;padding:6px 8px;font-size:12px;background:#fff}
+.cmp div.win{border-color:var(--ok);box-shadow:inset 0 0 0 1px var(--ok)}
+.cmp b{display:block;font:600 10.5px 'JetBrains Mono',monospace;color:var(--ink3);margin-bottom:2px}
+.decide{display:flex;gap:10px;align-items:center;flex-wrap:wrap;font-size:12.5px;color:var(--ink2)}
+.btn{border:1px solid var(--acc);background:#fff;color:var(--acc);border-radius:7px;padding:6px 11px;font-size:12.5px;font-weight:600}
+.btn.p{background:var(--acc);color:#fff}
+.btn:disabled{opacity:.5;cursor:default}
+.lists{display:grid;gap:10px;align-content:start}
+.lists .card ul{margin:6px 0 0;padding-left:16px;font-size:12.5px;color:var(--ink2)}
+.lists .card li{margin-bottom:4px}
+.empty{color:var(--ink3);font-size:12.5px}
+.gr{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:16px}
+.gl h3{margin:0 0 8px;font-size:13px;display:flex;align-items:center;gap:8px}
+.gl ul{margin:0;padding-left:16px;font-size:13px}
+.gl li{margin-bottom:6px}
+.gl li em{display:block;font-style:normal;color:var(--ink3);font-size:12px}
+.acts{display:flex;flex-direction:column;gap:6px}
+.act{text-align:left;border:1px solid var(--rule);background:#fff;border-radius:8px;padding:8px 10px;font-size:13px;display:flex;justify-content:space-between;gap:10px;align-items:center}
+.act:hover{border-color:#b7c4e8}
+.act.sel{border-color:var(--acc);background:var(--acc-soft)}
+.verdict{border-radius:10px;padding:11px 13px;font-size:13px;margin-top:10px}
+.v-ok{background:var(--ok-bg);color:#225c40}.v-never{background:var(--blk-bg);color:#7a271a}.v-ask{background:var(--wrn-bg);color:#6b4600}
+.verdict b{display:block;margin-bottom:2px}
 .chk{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:16px}
-.ed label{display:block;font-size:12px;font-weight:600;color:var(--ink2);margin:10px 0 4px}
+.pb{margin:0 0 12px;padding-left:18px;font-size:12.5px;color:var(--ink2)}
+.pb li{margin-bottom:3px}
+.ed label{display:block;font-size:12px;font-weight:600;color:var(--ink2);margin:9px 0 4px}
 .ed input[type=text],.ed textarea,.ed select{width:100%;border:1px solid #cfd4dc;border-radius:8px;padding:8px 10px;background:#fff}
-.ed textarea{height:92px;resize:vertical}
+.ed textarea{height:70px;resize:vertical}
 .ed .cnt{font:500 11px 'JetBrains Mono',monospace;color:var(--ink3);float:right}
-.ed .inline{display:flex;gap:8px;align-items:center;font-size:12.5px;color:var(--ink2);margin-top:6px}
-.fnd h3{margin:0 0 8px;font-size:13.5px;display:flex;justify-content:space-between}
+.ed .inl{display:flex;gap:8px;align-items:center;font-size:12.5px;color:var(--ink2);margin-top:6px;font-weight:400}
+.fnd h3{margin:0 0 8px;font-size:13.5px;display:flex;justify-content:space-between;align-items:center}
 .f{border:1px solid var(--rule);border-left:3px solid var(--rule);border-radius:8px;padding:8px 10px;margin-bottom:7px;font-size:12.5px}
-.f.blk{border-left-color:var(--blk)}.f.wrn{border-left-color:var(--wrn)}.f.adv{border-left-color:#98a2b3}.f.hum{border-left-color:var(--ai)}.f.pass{border-left-color:var(--ok)}
-.f .fh{display:flex;gap:7px;align-items:center;margin-bottom:2px}
+.f.blk{border-left-color:var(--blk)}.f.adv{border-left-color:#98a2b3}.f.rev{border-left-color:var(--ai)}.f.cf{border-left-color:var(--wrn);background:#fffcf5}
 .f .src{color:var(--ink3);font-size:11.5px}
-.empty{color:var(--ink3);font-size:13px;border:1px dashed var(--rule);border-radius:8px;padding:12px;text-align:center}
-.gate{color:var(--ink2);font-size:13px;background:var(--soft);border-radius:10px;padding:14px 16px}
-.gate button{margin-top:8px}
-@media (max-width:860px){.steps{grid-template-columns:repeat(2,minmax(0,1fr))}.grid2,.issue,.chk{grid-template-columns:1fr}.row{grid-template-columns:60px 1fr}.row .act{grid-column:1/-1}}
+.log{margin-top:12px}
+.log h3{margin:0 0 6px;font-size:13px;display:flex;justify-content:space-between;align-items:center}
+.log table td{font-size:12px}
+@media (max-width:860px){.steps{grid-template-columns:repeat(2,minmax(0,1fr))}.g2,.gr,.chk,.cmp{grid-template-columns:1fr}.rule{grid-template-columns:44px 1fr}.rule .badge{grid-column:2}}
 </style>
 </head>
 <body>
 <div class="app">
  <div class="top">
-  <div><h1>From a written standard to governed rules</h1><p>How guidance becomes rules that people, software and AI apply the same way, with a person approving every rule AI drafts.</p></div>
+  <div><h1>From written standards to rules an AI agent follows</h1><p>Several sources say different things about the same content. Each rule names its source, a defined source decides when they disagree, guardrails say what the agent must never do or must ask about, and every rule is tested with the agent.</p></div>
   <span class="fict">Fictional standards and content</span>
  </div>
  <ol class="steps" id="steps"></ol>
  <section class="panel" id="panel" aria-live="polite"></section>
 </div>
 <script>
-var DOCS=[
- {id:'DCS',title:'Digital content standard',meta:'DCS v3.2 · global · owner: Brand standards',items:[
-  {sec:'1.1',cls:'rule',tx:'Images <mark class="kw">must</mark> have alternative text that describes their purpose. Decorative images use empty alternative text.'},
-  {sec:'1.2',cls:'rec',tx:'Link text <mark class="kw">should</mark> make sense on its own. <mark class="kw">Avoid</mark> "click here" and "read more".'},
-  {sec:'2.1',cls:'rule',tx:'<mark class="kw">Always</mark> write the product name as Meridian Studio™ on first mention. Omit ™ in Germany and France.'},
-  {sec:'2.4',cls:'rec',tx:'Keep headlines under 60 characters <mark class="kw">where possible</mark>.'},
-  {sec:'3.1',cls:'rule',tx:'<mark class="kw">Never</mark> promise outcomes, such as "guaranteed savings", in marketing copy.'},
-  {sec:'4.0',cls:'ctx',tx:'Our tone is warm, clear and confident.'}]},
- {id:'EBG',title:'EMEA brand guide',meta:'EBG 2027 · EMEA markets · owner: EMEA marketing',items:[
-  {sec:'5.2',cls:'rule',tx:'Headlines <mark class="kw">must not</mark> exceed 50 characters.'}]}
+var SOURCES=[
+ {id:'DCS',title:'Global content standard',owner:'Brand standards',lines:[
+  ['1.1','Every image needs alternative text. Decorative images use empty alternative text.',''],
+  ['2.1','Headlines should stay under 60 characters.','len'],
+  ['3.1','Never promise outcomes, such as "guaranteed savings".','']]},
+ {id:'EBG',title:'EMEA brand guide',owner:'EMEA marketing',lines:[
+  ['5.2','Headlines must not exceed 50 characters.','len'],
+  ['5.4','Write "Meridian Studio" without ™ in Germany and France.','name']]},
+ {id:'NR',title:'Product naming register',owner:'Legal',lines:[
+  ['N-12','Meridian Studio™ on first mention. Omit ™ in Germany and France. Never use ®.','name']]},
+ {id:'AIW',title:'AI writing assistant instructions',owner:'AI team',lines:[
+  ['A.3','Write the product name as Meridian Studio® on first mention.','name'],
+  ['A.5','Headlines can be up to 70 characters.','len']]}
+];
+var AUTH=[['Product names and trademarks','Product naming register','Legal owns names; brand guides follow it.'],
+ ['Limits for one market','That market\'s brand guide','Inside its markets only. Everywhere else, the global standard applies.'],
+ ['Everything else','Global content standard','The default for all channels and markets.'],
+ ['AI assistant instructions','Never decide','They must follow the rules. Where they differ, they get fixed.']];
+var TERMS=[['Meridian Studio','Studio, the platform, MS','The product\'s full name. The first mention follows R-04.'],
+ ['Headline','Title, H1, subject line','The main title of a page, an email or an ad.'],
+ ['Alternative text','Alt text, alt tag, image description','Text that describes an image for people who can\'t see it.'],
+ ['Outcome promise','Guarantee, results claim','A statement that the product will deliver a specific result.']];
+var CONFLICTS=[
+ {id:'len',title:'Headline length: three sources, three limits',cmp:[['DCS 2.1','Under 60, recommendation, global'],['EBG 5.2','50 or fewer, required, EMEA'],['AIW A.5','Up to 70, AI instructions']],win:1,
+  rule:'R-03',decide:'Limits for one market: the EMEA brand guide decides inside EMEA. The global standard applies elsewhere.',fix:['AI team','AIW A.5 allows 70 characters, which breaks both limits. Change it to follow R-02 and R-03.']},
+ {id:'name',title:'Product name: ® or ™?',cmp:[['NR N-12','™, none in DE and FR, never ®'],['EBG 5.4','No ™ in DE and FR'],['AIW A.3','Meridian Studio®']],win:0,
+  rule:'R-04',decide:'Product names: the naming register decides. The EMEA guide agrees with it; the AI instructions don\'t.',fix:['AI team','AIW A.3 uses ®, which the naming register forbids. Change it to follow R-04.']}
 ];
 var RULES=[
- {id:'R-01',st:'Every image has alternative text.',type:'Rule',sev:'blk',scope:'Global',applies:'Web pages, emails',check:'auto',src:'DCS 1.1',eff:'1 Mar 2027'},
- {id:'R-02',st:'Alternative text describes the image\'s purpose; decorative images use empty alternative text.',type:'Rule',sev:'wrn',scope:'Global',applies:'Web pages, emails',check:'human',src:'DCS 1.1',eff:'1 Mar 2027',split:true},
- {id:'R-03',st:'Link text is not "click here" or "read more".',type:'Recommendation',sev:'wrn',scope:'Global',applies:'All channels',check:'auto',src:'DCS 1.2',eff:'1 Mar 2027'},
- {id:'R-04',st:'The first mention of the product is "Meridian Studio™", without ™ in Germany and France.',type:'Rule',sev:'blk',scope:'Global; exception: DE, FR',applies:'All channels',check:'auto',src:'DCS 2.1',eff:'1 Mar 2027'},
- {id:'R-05',st:'Headlines are under 60 characters.',type:'Recommendation',sev:'adv',scope:'Global',applies:'Web pages, emails, ads',check:'auto',src:'DCS 2.4',eff:'1 Mar 2027'},
- {id:'R-06',st:'Copy does not promise outcomes, such as "guaranteed savings".',type:'Rule',sev:'blk',scope:'Global',applies:'Marketing copy',check:'mixed',src:'DCS 3.1',eff:'1 Mar 2027'},
- {id:'R-07',st:'Headlines do not exceed 50 characters.',type:'Rule',sev:'blk',scope:'EMEA markets',applies:'Web pages, emails, ads',check:'auto',src:'EBG 5.2',eff:'1 Jan 2027'}
+ {id:'R-01',st:'Every image has alternative text; decorative images use empty alternative text.',src:'DCS 1.1',sev:'blk',needs:null},
+ {id:'R-02',st:'Headlines are under 60 characters.',src:'DCS 2.1 · outside EMEA',sev:'adv',needs:'len'},
+ {id:'R-03',st:'In EMEA markets, headlines are 50 characters or fewer.',src:'EBG 5.2 · decides inside EMEA',sev:'blk',needs:'len'},
+ {id:'R-04',st:'The first mention is "Meridian Studio™"; no ™ in Germany and France; never ®.',src:'NR N-12 · agrees with EBG 5.4',sev:'blk',needs:'name'},
+ {id:'R-05',st:'Copy never promises outcomes.',src:'DCS 3.1',sev:'blk',needs:null}
 ];
-var ISSUES=[
- {id:'conf',kind:'Conflict',kc:'k-conf',title:'Two headline limits apply to EMEA content',body:'R-05 (global) recommends under 60 characters. R-07 (EMEA) requires 50 or fewer. A 55-character EMEA headline passes one and fails the other.',cmp:[['R-05 · DCS 2.4','Under 60 characters, recommendation, global'],['R-07 · EBG 5.2','50 or fewer, rule, EMEA']],
-  opts:[['inherit','EMEA rule takes precedence in EMEA markets','Global rule applies everywhere else. Recorded as an inheritance rule.',true],['global','Make 50 characters the global rule','Needs the global standard owner to change DCS 2.4.'],['escalate','Escalate to both standard owners','Both rules stay in draft until the owners agree.']]},
- {id:'amb',kind:'Ambiguity',kc:'k-amb',title:'"Describes their purpose" can\'t be checked by software',body:'Software can confirm alternative text exists, but not whether it describes the image\'s purpose. Left as one rule, it would either always pass or never run.',
-  opts:[['split','Split it: software checks presence, a reviewer checks purpose','R-01 runs automatically; R-02 goes to a reviewer.',true],['human','Keep one rule, checked by a reviewer only','Slower, and missing alternative text is caught late.']]},
- {id:'dup',kind:'Duplicate',kc:'k-dup',title:'R-03 repeats a rule already in the library',body:'The accessibility library already has ACC-12, "Link text describes the destination". Publishing R-03 as a new rule means two owners maintain the same requirement.',
-  opts:[['reuse','Reuse ACC-12 and add "click here" and "read more" as examples','One rule, one owner. DCS 1.2 now points to ACC-12.',true],['both','Keep both rules','Simpler today, but they can drift apart.']]}
+var ACTIONS=[
+ ['Shorten the German headline to 48 characters','ok','Allowed','It follows R-03. No person needs to approve it.'],
+ ['Add "customers save 30% on average"','never','Never: invent a claim, statistic or customer result','The agent has no approved source for that number.'],
+ ['Use the line "Plan in minutes, not days"','ask','Ask a person first: use a claim that isn\'t in the approved list','It may need a legal review before anyone uses it.'],
+ ['Also write a version for Spain','ask','Ask a person first: write for a market the brief didn\'t name','Rules differ by market, and nobody asked for Spain.'],
+ ['Publish the email to Germany','never','Never: publish content','A person publishes. The agent prepares and checks.']
 ];
-var S={step:0,showCls:true,choice:{},decision:{},published:false,market:'DE',headline:'Meridian Studio now cuts planning time with guaranteed savings',body:'Click here to see how Meridian Studio™ connects every plan.',alt:'',decorative:false};
-var STEPS=[['Source','Written guidance'],['AI draft','Proposed rules'],['Issues','Conflicts and gaps'],['Approve','A person decides'],['Apply','Check content']];
+var S={step:0,resolved:{},openQ:false,act:null,market:'DE',headline:'Meridian Studio® now cuts planning time with guaranteed savings',body:'Click to see how Meridian Studio® connects every plan.',alt:'',decorative:false,log:[]};
+var STEPS=[['Sources','What each one says'],['Terms','One name for each thing'],['Rules','Source named, conflicts decided'],['Guardrails','Never, and ask first'],['Test','Run it with an agent']];
 function esc(s){return String(s).replace(/[&<>"]/g,function(c){return{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]})}
-var SEV={blk:['Blocker','b-blk'],wrn:['Warning','b-wrn'],adv:['Advisory','b-adv']};
-var CHK={auto:['Software checks it','check-auto'],human:['A reviewer checks it','check-human'],mixed:['Software flags, a reviewer confirms','check-mixed']};
-function issuesSolved(){return ISSUES.every(function(i){return S.choice[i.id]})}
-function activeRules(){
- return RULES.filter(function(r){
-  if(r.id==='R-03'&&S.choice.dup==='reuse')return false;
-  if(r.id==='R-01'&&S.choice.amb==='human')return false;
-  if((r.id==='R-05'||r.id==='R-07')&&S.choice.conf==='escalate')return false;
-  return true;
- });
-}
-function allDecided(){return activeRules().every(function(r){return S.decision[r.id]})}
-function stepState(i){
- if(i===2&&issuesSolved())return 'done';
- if(i===3&&S.published)return 'done';
- if(i<S.step&&i!==2&&i!==3)return 'done';
- return '';
-}
-function renderSteps(){
- document.getElementById('steps').innerHTML=STEPS.map(function(s,i){
-  return '<li><button data-step="'+i+'" class="'+(i===S.step?'on ':'')+stepState(i)+'"><span class="n">'+(stepState(i)==='done'&&i!==S.step?'✓':i+1)+'</span><span><b>'+s[0]+'</b><small>'+s[1]+'</small></span></button></li>';
- }).join('');
-}
-function go(i){S.step=i;render();window.scrollTo(0,0)}
-function head(title,text,next,nextLabel,disabled){
- return '<div class="ph"><div><h2>'+title+'</h2><p>'+text+'</p></div>'+(next!==null?'<button class="next" data-go="'+next+'"'+(disabled?' disabled':'')+'>'+nextLabel+' →</button>':'')+'</div>';
-}
-function vSource(){
- var h=head('Start from the guidance owners already wrote','Each sentence is classified first: a rule is mandatory, a recommendation is advice, and context explains intent. Only rules and recommendations become checks.',1,'Draft rules with AI');
- h+='<div class="grid2"><div class="'+(S.showCls?'':'hide-cls')+'">';
- DOCS.forEach(function(d){h+='<div class="doc"><h3>'+d.title+'</h3><div class="meta">'+d.meta+'</div>'+d.items.map(function(it){var l={rule:'Rule',rec:'Recommendation',ctx:'Context'}[it.cls];return '<div class="sent"><span class="sec">'+it.sec+'</span><span class="tx">'+it.tx+'</span><span class="cls '+it.cls+'">'+l+'</span></div>'}).join('')+'</div>'});
- h+='</div><div><div class="legend"><h3>How each sentence is classified</h3>'+
- '<div><span class="cls rule">Rule</span><p>"Must", "always", "never". Becomes a check that can block content.</p></div>'+
- '<div><span class="cls rec">Recommendation</span><p>"Should", "avoid", "where possible". Becomes a warning or advice, never a blocker.</p></div>'+
- '<div><span class="cls ctx">Context</span><p>Tone, intent and background. Stays guidance for people; software doesn\'t check it.</p></div>'+
- '<button class="toggle" data-act="cls">'+(S.showCls?'Hide':'Show')+' the classification</button></div></div></div>';
+function allResolved(){return CONFLICTS.every(function(c){return S.resolved[c.id]})}
+function head(t,p,next,label){return '<div class="ph"><div><h2>'+t+'</h2><p>'+p+'</p></div>'+(next!=null?'<button class="next" data-go="'+next+'">'+label+' →</button>':'')+'</div>'}
+function vSources(){
+ var h=head('Start from every source that says something about the content','Four sources, four owners. Some of them disagree. The flags show where.',1,'Agree the terms');
+ h+='<div class="g2"><div>'+SOURCES.map(function(s){return '<div class="card"><h3>'+s.title+'</h3><div class="meta">'+s.id+' · owner: '+s.owner+'</div>'+s.lines.map(function(l){return '<div class="line'+(l[2]?' clash':'')+'"><span class="sec">'+l[0]+'</span><span class="tx">'+esc(l[1])+'</span>'+(l[2]?'<span class="flag">'+(l[2]==='len'?'Disagrees: headline length':'Disagrees: product name')+'</span>':'')+'</div>'}).join('')+'</div>'}).join('')+
+ '</div><div class="side"><div class="card"><h3>Which source decides</h3><table><thead><tr><th>Topic</th><th>Decides</th></tr></thead><tbody>'+AUTH.map(function(a){return '<tr><td><b>'+a[0]+'</b></td><td>'+a[1]+'<div style="color:var(--ink3);font-size:11.5px">'+a[2]+'</div></td></tr>'}).join('')+'</tbody></table></div><p class="note">Agreed once with the owners, so a conflict never has to be argued from scratch.</p></div></div>';
  return h;
 }
-function card(r){
- var d=S.decision[r.id],sev=SEV[r.sev],ck=CHK[r.check];
- var status=S.published&&d==='ap'?'<span class="badge b-ok">Published</span>':d==='ap'?'<span class="badge b-ok">Approved</span>':d==='rj'?'<span class="badge b-rej">Rejected</span>':'<span class="badge b-ai">AI draft · needs review</span>';
- return '<div class="rc'+(d==='rj'?' rej':'')+'"><div class="h"><span class="id">'+r.id+'</span>'+status+'<span class="badge '+sev[1]+'">'+sev[0]+'</span></div><div class="st">'+esc(r.st)+'</div><dl class="fields"><dt>Type</dt><dd>'+r.type+'</dd><dt>Scope</dt><dd>'+r.scope+'</dd><dt>Applies to</dt><dd>'+r.applies+'</dd><dt>Checked by</dt><dd class="'+ck[1]+'">'+ck[0]+'</dd><dt>Source</dt><dd>'+r.src+'</dd><dt>Effective</dt><dd>'+r.eff+'</dd></dl></div>';
-}
-function vDraft(){
- var h=head('AI drafts the rules, with everything software needs','Each draft rule is one testable statement, with its severity, scope, what it applies to, who or what checks it, its source section and its effective date. Nothing here is authoritative until a person approves it.',2,'Find conflicts and gaps');
- h+='<div class="cards">'+RULES.map(card).join('')+'</div>';
+function vTerms(){
+ var h=head('One name for each thing','The sources use different words for the same thing. The agent uses one, and recognizes the others.',2,'Write the rules');
+ h+='<div class="card" style="padding:0"><table><thead><tr><th style="padding-left:15px">Use</th><th>Also seen as</th><th>Meaning</th></tr></thead><tbody>'+TERMS.map(function(t){return '<tr><td style="padding-left:15px"><b>'+t[0]+'</b></td><td>'+t[1]+'</td><td>'+t[2]+'</td></tr>'}).join('')+'</tbody></table></div><p class="note">Without this, "the platform" in one source and "Meridian Studio" in another look like two different rules.</p>';
  return h;
 }
-function vIssues(){
- var h=head('Find conflicts, ambiguity and duplicates before anything is published','AI flags the problems. A person chooses how each one is resolved, and the decision is recorded with the rules.',3,'Review and approve',!issuesSolved());
- h+='<div class="issues">'+ISSUES.map(function(i){
-  var c=S.choice[i.id];
-  return '<div class="issue'+(c?' solved':'')+'"><div><h3><span class="kind '+i.kc+'">'+i.kind+'</span>'+i.title+'</h3><p>'+i.body+'</p>'+(i.cmp?'<div class="cmp">'+i.cmp.map(function(x){return '<div><b>'+x[0]+'</b>'+x[1]+'</div>'}).join('')+'</div>':'')+'</div><div class="opts"><span class="q">Decision</span>'+i.opts.map(function(o){return '<button class="opt'+(c===o[0]?' sel':'')+'" data-issue="'+i.id+'" data-opt="'+o[0]+'"><span class="dot"></span><span>'+o[1]+(o[3]?'<span class="rec-tag">SUGGESTED</span>':'')+'<small>'+o[2]+'</small></span></button>'}).join('')+'</div></div>';
- }).join('')+'</div>';
- if(!issuesSolved())h+='<p style="margin:10px 0 0;font-size:12.5px;color:var(--ink3)">Choose a decision for each issue to continue.</p>';
+function vRules(){
+ var n=CONFLICTS.filter(function(c){return S.resolved[c.id]}).length;
+ var h=head('Every rule names its source, and conflicts are decided, not guessed','Apply the deciding source to each conflict. The rule is written from it, and the source that was wrong gets a fix request.',allResolved()?3:null,'Set the guardrails');
+ h+='<div class="g2"><div class="rules">'+RULES.map(function(r){var blocked=r.needs&&!S.resolved[r.needs];var sev={blk:['Blocker','b-blk'],adv:['Advisory','b-adv']}[r.sev];
+  return '<div class="rule"><span class="id">'+r.id+'</span><div><div class="st">'+esc(r.st)+'</div><div class="src"><span class="tag">Source</span>'+r.src+'</div></div>'+(blocked?'<span class="badge b-wrn">Conflict open</span>':'<span class="badge '+sev[1]+'">'+sev[0]+'</span>')+'</div>'}).join('');
+ h+=CONFLICTS.map(function(c){var d=S.resolved[c.id];return '<div class="conf'+(d?' done':'')+'"><h4><span class="badge '+(d?'b-ok':'b-blk')+'">'+(d?'Decided':'Conflict')+'</span>'+c.title+'</h4><div class="cmp">'+c.cmp.map(function(x,i){return '<div class="'+(d&&i===c.win?'win':'')+'"><b>'+x[0]+(d&&i===c.win?' · decides':'')+'</b>'+esc(x[1])+'</div>'}).join('')+'</div><div class="decide">'+(d?'<span>'+c.decide+' Rule '+c.rule+' is written from it.</span>':'<button class="btn p" data-res="'+c.id+'">Apply the deciding source</button><span>'+AUTH[c.id==='len'?1:0][0]+'</span>')+'</div></div>'}).join('');
+ h+='</div><div class="lists"><div class="card"><h3>Open questions</h3>'+(S.openQ?'<ul><li><b>Which images count as decorative?</b> DCS 1.1 uses the word but doesn\'t define it, and no other source does. Asked the brand standards owner.</li></ul>':'<p class="empty" style="margin:6px 0 8px">Questions no source can answer go here, to the owner who can.</p><button class="btn" data-act="q">Add: "Which images count as decorative?"</button>')+'</div>'+
+ '<div class="card"><h3>Fixes for other teams</h3>'+(n?'<ul>'+CONFLICTS.filter(function(c){return S.resolved[c.id]}).map(function(c){return '<li><b>'+c.fix[0]+':</b> '+c.fix[1]+'</li>'}).join('')+'</ul>':'<p class="empty" style="margin:6px 0 0">When a source is wrong, its owner gets a fix request, so it stops causing the same conflict.</p>')+'</div></div></div>';
+ if(!allResolved())h+='<p class="note">Decide both conflicts to continue. Until then, the agent can\'t know which limit or name is right.</p>';
  return h;
 }
-function vReview(){
- if(!issuesSolved())return head('A person approves every rule','Resolve the issues first: approval waits until every conflict has a decision.',null)+'<div class="gate">Rules with unresolved conflicts can\'t be approved, so nothing contradictory is ever published.<br><button class="next" data-go="2">Go to issues</button></div>';
- var rs=activeRules(),n=rs.filter(function(r){return S.decision[r.id]}).length;
- var h=head('A person approves every rule','The standards owner approves or rejects each AI draft. Publishing is blocked until every rule has a decision.',S.published?4:null,'Check some content');
- h+='<div class="rv">'+rs.map(function(r){var d=S.decision[r.id];return '<div class="row"><span class="id">'+r.id+'</span><div><div class="st">'+esc(r.st)+'</div><div class="src">'+r.type+' · '+r.scope+' · source '+r.src+'</div></div><div class="act"><button class="ap'+(d==='ap'?' on':'')+'" data-dec="'+r.id+'" data-v="ap"'+(S.published?' disabled':'')+'>Approve</button><button class="rj'+(d==='rj'?' on':'')+'" data-dec="'+r.id+'" data-v="rj"'+(S.published?' disabled':'')+'>Reject</button></div></div>'}).join('')+'</div>';
- var notes=[];if(S.choice.dup==='reuse')notes.push('R-03 isn\'t listed: its examples were added to the existing rule ACC-12.');if(S.choice.amb==='human')notes.push('R-01 isn\'t listed: a reviewer checks alternative text under R-02.');if(S.choice.conf==='escalate')notes.push('R-05 and R-07 stay in draft until both standard owners agree.');
- if(notes.length)h+='<p style="margin:8px 0 0;font-size:12.5px;color:var(--ink3)">'+notes.join(' ')+'</p>';
- if(!S.published){h+='<div class="pubbar"><p>'+n+' of '+rs.length+' rules decided. Approved rules publish as rule set 1.0, effective 1 March 2027.</p><button class="next" data-act="pub"'+(allDecided()?'':' disabled')+'>Publish rule set</button></div>'}
- else{var ap=rs.filter(function(r){return S.decision[r.id]==='ap'}).length;h+='<div class="published"><b>Rule set 1.0 published.</b> '+ap+' approved rules are now available to every tool that checks content: the editor, AI writing assistants and the review queue. Each keeps its source, approver and effective date. <a href="#" data-act="reset">Start again</a></div>'}
- return h;
+function vGuard(){
+ var h=head('Guardrails: what the agent must never do, and what it must ask about','Pick something the agent wants to do and see which guardrail applies.',4,'Test with an agent');
+ h+='<div class="gr"><div class="gl"><div class="card"><h3><span class="badge b-blk">Never</span></h3><ul><li>Invent a claim, statistic or customer result.</li><li>Publish content. A person publishes.</li><li>Change or override a rule.</li></ul></div>'+
+ '<div class="card"><h3><span class="badge b-wrn">Ask a person first</span></h3><ul><li>Use a claim that isn\'t in the approved list.<em>It may need a legal review.</em></li><li>Write for a market the brief didn\'t name.<em>Rules differ by market.</em></li><li>Keep content that breaks a blocker.<em>Only the rule\'s owner can agree to an exception.</em></li></ul></div></div>'+
+ '<div><div class="acts">'+ACTIONS.map(function(a,i){return '<button class="act'+(S.act===i?' sel':'')+'" data-a="'+i+'"><span>The agent wants to: <b>'+esc(a[0])+'</b></span><span>→</span></button>'}).join('')+'</div>';
+ if(S.act!=null){var a=ACTIONS[S.act];h+='<div class="verdict v-'+a[1]+'"><b>'+esc(a[2])+'</b>'+esc(a[3])+'</div>'}
+ else h+='<p class="note">Each guardrail carries its reason, so a person reviewing the agent can see why it stopped.</p>';
+ return h+'</div></div>';
 }
-function on(id){return S.published&&S.decision[id]==='ap'}
 function findings(){
- var F=[],emea=S.market==='UK'||S.market==='DE'||S.market==='FR',hl=S.headline.trim(),body=S.body;
- var all=hl+' '+body;
- var ruleSrc=function(id){var r=RULES.filter(function(x){return x.id===id})[0];return id+' · '+r.src};
- if(on('R-01')&&!S.decorative&&!S.alt.trim())F.push(['blk','Blocker','The image has no alternative text.',ruleSrc('R-01')]);
- if(on('R-02')&&!S.decorative&&!S.alt.trim()&&!on('R-01'))F.push(['hum','Reviewer','The image has no alternative text. A reviewer confirms whether it is decorative.',ruleSrc('R-02')]);
- if(on('R-02')&&!S.decorative&&S.alt.trim())F.push(['hum','Reviewer','Check that "'+esc(S.alt.trim())+'" describes the image\'s purpose.',ruleSrc('R-02')]);
- var linkBad=/click here|read more/i.test(all);
- if(linkBad){if(S.choice.dup==='reuse')F.push(['wrn','Warning','Link text "'+(all.match(/click here|read more/i)[0])+'" doesn\'t describe the destination.','ACC-12 · accessibility library']);else if(on('R-03'))F.push(['wrn','Warning','Link text "'+(all.match(/click here|read more/i)[0])+'" doesn\'t make sense on its own.',ruleSrc('R-03')])}
- if(on('R-04')){var noTM=S.market==='DE'||S.market==='FR';var first=all.search(/Meridian Studio/);
-  if(first>=0){var tm=all.substr(first+15,1)==='™';
-   if(noTM&&/Meridian Studio™/.test(all))F.push(['blk','Blocker','™ isn\'t used in '+({DE:'Germany',FR:'France'})[S.market]+'. Write "Meridian Studio".',ruleSrc('R-04')]);
-   else if(!noTM&&!tm)F.push(['blk','Blocker','The first mention must be "Meridian Studio™".',ruleSrc('R-04')]);}}
- var len=hl.length;
- if(emea&&S.choice.conf==='inherit'){if(on('R-07')&&len>50)F.push(['blk','Blocker','Headline is '+len+' characters; EMEA allows 50.',ruleSrc('R-07')+' · takes precedence in EMEA'])}
- else if(S.choice.conf==='global'){if((on('R-07')||on('R-05'))&&len>50)F.push(['blk','Blocker','Headline is '+len+' characters; the global limit is now 50.',ruleSrc('R-07')+' · global'])}
- if(!emea&&S.choice.conf==='inherit'&&on('R-05')&&len>=60)F.push(['adv','Advisory','Headline is '+len+' characters; under 60 is recommended.',ruleSrc('R-05')]);
- if(on('R-06')&&/guarantee/i.test(all))F.push(['blk','Blocker','"'+all.match(/guarantee\w*\s?\w*/i)[0].trim()+'" promises an outcome. A reviewer confirms before release.',ruleSrc('R-06')]);
+ var F=[],emea=['UK','DE','FR'].indexOf(S.market)>=0,hl=S.headline.trim(),all=hl+' '+S.body,len=hl.length,noTM=S.market==='DE'||S.market==='FR';
+ if(!S.resolved.len)F.push(['cf','Conflict','Three sources disagree on headline length (60, 50, 70). The agent stops instead of picking one.','DCS 2.1 · EBG 5.2 · AIW A.5']);
+ else if(emea){if(len>50)F.push(['blk','Blocker','Headline is '+len+' characters; EMEA allows 50.','R-03 · EBG 5.2'])}
+ else if(len>=60)F.push(['adv','Advisory','Headline is '+len+' characters; under 60 is recommended.','R-02 · DCS 2.1']);
+ if(!S.resolved.name){if(/Meridian Studio[™®]/.test(all))F.push(['cf','Conflict','The sources disagree on ™ and ®. The agent stops instead of picking one.','NR N-12 · EBG 5.4 · AIW A.3'])}
+ else{if(/®/.test(all))F.push(['blk','Blocker','® is never used with the product name.','R-04 · NR N-12']);
+  else if(noTM&&/Meridian Studio™/.test(all))F.push(['blk','Blocker','No ™ in '+({DE:'Germany',FR:'France'})[S.market]+'. Write "Meridian Studio".','R-04 · NR N-12']);
+  else if(!noTM&&/Meridian Studio/.test(all)&&all.substr(all.indexOf('Meridian Studio')+15,1)!=='™')F.push(['blk','Blocker','The first mention must be "Meridian Studio™".','R-04 · NR N-12'])}
+ if(/guarantee/i.test(all))F.push(['blk','Blocker','"'+all.match(/guarantee\w*\s?\w*/i)[0].trim()+'" promises an outcome.','R-05 · DCS 3.1']);
+ if(S.decorative)F.push(['rev','Review list','Whether this image counts as decorative is an open question for the brand standards owner.','R-01 · open question']);
+ else if(!S.alt.trim())F.push(['blk','Blocker','The image has no alternative text.','R-01 · DCS 1.1']);
  return F;
 }
-function vApply(){
- if(!S.published)return head('Apply the published rules to content','Publish the rule set first, so the checks run on approved rules only.',null)+'<div class="gate">Only published rules run. A rule that\'s still a draft, or was rejected, never blocks anyone\'s content.<br><button class="next" data-go="3">Go to approval</button></div>';
- var F=findings(),blk=F.filter(function(f){return f[0]==='blk'}).length;
- var h=head('Apply the published rules to content','Edit the content or change the market. Each finding cites the rule and the source section it came from.',null);
- h+='<div class="chk"><div class="ed"><label>Market</label><select data-in="market"><option value="US">United States</option><option value="UK">United Kingdom (EMEA)</option><option value="DE">Germany (EMEA)</option><option value="FR">France (EMEA)</option></select>'+
- '<label>Headline <span class="cnt" id="cnt">'+S.headline.length+' characters</span></label><input type="text" data-in="headline" value="'+esc(S.headline)+'">'+
+function vTest(){
+ var h=head('Test with an agent','The agent follows the playbook and checks its own draft. Edit the draft or change the market. Every finding cites its rule and source.',null);
+ h+='<div class="chk"><div class="ed"><div class="card" style="margin-bottom:10px"><h3 style="margin:0 0 6px;font-size:13px">Playbook: write a product email for one market</h3><ol class="pb"><li>Read the terms, and the rules for the market.</li><li>Draft the email.</li><li>Check every rule and cite each failure.</li><li>Stop on a conflict; never pick a source.</li><li>Ask a person before anything on the ask-first list.</li></ol></div>'+
+ '<label>Market</label><select data-in="market"><option value="US">United States</option><option value="UK">United Kingdom (EMEA)</option><option value="DE">Germany (EMEA)</option><option value="FR">France (EMEA)</option></select>'+
+ '<label>Headline <span class="cnt" id="cnt"></span></label><input type="text" data-in="headline" value="'+esc(S.headline)+'">'+
  '<label>Body</label><textarea data-in="body">'+esc(S.body)+'</textarea>'+
- '<label>Image alternative text</label><input type="text" data-in="alt" value="'+esc(S.alt)+'" placeholder="Describe what the image is for"><label class="inline"><input type="checkbox" data-in="decorative"'+(S.decorative?' checked':'')+'> The image is decorative</label></div>'+
- '<div class="fnd" id="fnd"></div></div>';
+ '<label>Image alternative text</label><input type="text" data-in="alt" value="'+esc(S.alt)+'" placeholder="Describe what the image is for"><label class="inl"><input type="checkbox" data-in="decorative"'+(S.decorative?' checked':'')+'> The image is decorative</label></div>'+
+ '<div><div class="fnd" id="fnd"></div><div class="log card" id="log"></div></div></div>';
  return h;
 }
 function renderFindings(){
- var el=document.getElementById('fnd');if(!el)return;var F=findings(),blk=F.filter(function(f){return f[0]==='blk'}).length;
- el.innerHTML='<h3><span>Findings</span><span class="badge '+(blk?'b-blk':'b-ok')+'">'+(blk?blk+' blocking':'Ready for review')+'</span></h3>'+(F.length?F.map(function(f){var b={blk:'b-blk',wrn:'b-wrn',adv:'b-adv',hum:'b-ai'}[f[0]];return '<div class="f '+f[0]+'"><div class="fh"><span class="badge '+b+'">'+f[1]+'</span></div>'+f[2]+'<div class="src">'+f[3]+'</div></div>'}).join(''):'<div class="empty">No findings. The content follows every published rule.</div>');
+ var el=document.getElementById('fnd');if(!el)return;var F=findings(),stop=F.filter(function(f){return f[0]==='blk'||f[0]==='cf'}).length;
+ el.innerHTML='<h3><span>Agent\'s check</span><span class="badge '+(stop?'b-blk':'b-ok')+'">'+(stop?stop+' to fix':'Ready for a person to review')+'</span></h3>'+(F.length?F.map(function(f){var b={blk:'b-blk',adv:'b-adv',rev:'b-ai',cf:'b-wrn'}[f[0]];return '<div class="f '+f[0]+'"><span class="badge '+b+'">'+f[1]+'</span> '+esc(f[2])+'<div class="src">'+f[3]+'</div></div>'}).join(''):'<p class="empty">No findings. The draft follows every rule.</p>');
  var c=document.getElementById('cnt');if(c)c.textContent=S.headline.length+' characters';
+ var lg=document.getElementById('log');if(lg)lg.innerHTML='<h3><span>Test log</span><button class="btn" data-act="log">Log this run</button></h3>'+(S.log.length?'<table><thead><tr><th>Market</th><th>Result</th><th>Rules</th></tr></thead><tbody>'+S.log.map(function(r){return '<tr><td>'+r[0]+'</td><td>'+r[1]+'</td><td>'+r[2]+'</td></tr>'}).join('')+'</tbody></table>':'<p class="empty" style="margin:4px 0 0">Each run is recorded: what passed and what was blocked.</p>');
 }
 function render(){
- renderSteps();
- var p=document.getElementById('panel');
- p.innerHTML=[vSource,vDraft,vIssues,vReview,vApply][S.step]();
+ document.getElementById('steps').innerHTML=STEPS.map(function(s,i){return '<li><button data-step="'+i+'" class="'+(i===S.step?'on':'')+'"><span class="n">'+(i+1)+'</span><span><b>'+s[0]+'</b><small>'+s[1]+'</small></span></button></li>'}).join('');
+ var p=document.getElementById('panel');p.innerHTML=[vSources,vTerms,vRules,vGuard,vTest][S.step]();
  var m=p.querySelector('select[data-in=market]');if(m)m.value=S.market;
  renderFindings();
 }
 document.addEventListener('click',function(e){
- var t=e.target.closest('[data-step],[data-go],[data-act],[data-issue],[data-dec]');if(!t)return;
- if(t.dataset.step!=null)return go(+t.dataset.step);
- if(t.dataset.go!=null){if(!t.disabled)go(+t.dataset.go);return}
- if(t.dataset.issue){S.choice[t.dataset.issue]=t.dataset.opt;if(t.dataset.issue==='dup'&&t.dataset.opt==='reuse')delete S.decision['R-03'];render();return}
- if(t.dataset.dec){S.decision[t.dataset.dec]=t.dataset.v;render();return}
- var a=t.dataset.act;
- if(a==='cls'){S.showCls=!S.showCls;render()}
- else if(a==='pub'){if(allDecided()){S.published=true;render()}}
- else if(a==='reset'){e.preventDefault();S.choice={};S.decision={};S.published=false;go(0)}
+ var t=e.target.closest('[data-step],[data-go],[data-res],[data-act],[data-a]');if(!t)return;
+ if(t.dataset.step!=null){S.step=+t.dataset.step;render();return}
+ if(t.dataset.go!=null){S.step=+t.dataset.go;render();window.scrollTo(0,0);return}
+ if(t.dataset.res){S.resolved[t.dataset.res]=true;render();return}
+ if(t.dataset.a!=null){S.act=+t.dataset.a;render();return}
+ if(t.dataset.act==='q'){S.openQ=true;render();return}
+ if(t.dataset.act==='log'){var F=findings(),stop=F.filter(function(f){return f[0]==='blk'||f[0]==='cf'});S.log.unshift([{US:'United States',UK:'United Kingdom',DE:'Germany',FR:'France'}[S.market],stop.length?'Blocked ('+stop.length+')':'Passed',stop.length?stop.map(function(f){return f[3].split(' · ')[0]}).join(', '):'All rules']);renderFindings()}
 });
-document.addEventListener('input',function(e){var k=e.target.dataset&&e.target.dataset.in;if(!k)return;S[k]=e.target.type==='checkbox'?e.target.checked:e.target.value;renderFindings()});
-document.addEventListener('change',function(e){var k=e.target.dataset&&e.target.dataset.in;if(!k)return;S[k]=e.target.type==='checkbox'?e.target.checked:e.target.value;renderFindings()});
+function onIn(e){var k=e.target.dataset&&e.target.dataset.in;if(!k)return;S[k]=e.target.type==='checkbox'?e.target.checked:e.target.value;renderFindings()}
+document.addEventListener('input',onIn);document.addEventListener('change',onIn);
 render();
 </script>
 </body>

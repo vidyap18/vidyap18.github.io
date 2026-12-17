@@ -21,8 +21,8 @@ const proofs: Proof[] = [
       </>
     ),
     links: [
+      {label: 'Rules and guardrails for AI agents', to: '#agents'},
       {label: 'The checks and the evaluation', to: '/ai#assistant'},
-      {label: 'Full story', to: '/work/ask-ai'},
     ],
   },
   {
@@ -84,12 +84,13 @@ const proofs: Proof[] = [
         One reviewed draft, made from a Jira ticket and its code changes, feeds the user guide, the release note,
         in-product help and the release video. The same docs answer the AI assistant, a Claude skill used across the
         company, and a docs assistant inside the product that I prototyped. It all runs on the docs-as-code platform I
-        moved our docs to, with preview reviews and a checklist for each page type.
+        moved our docs to, with preview reviews and a checklist for each page type. The same system now holds the
+        rules and guardrails our AI agents follow.
       </>
     ),
     links: [
       {label: 'One change, every format', to: '/ai#pipeline'},
-      {label: 'Help inside the product', to: '/ai#in-product'},
+      {label: 'Rules for AI agents', to: '#agents'},
     ],
   },
 ];
@@ -125,33 +126,69 @@ export default function Standards(): ReactNode {
   return (
     <Layout
       title="Standards and guardrails"
-      description="How I turn written standards into rules that people, systems and AI apply the same way: a working prototype, evidence from my work, and my approach to digitizing standards.">
+      description="How I turn written standards into rules that people, systems and AI apply the same way: rules and guardrails for AI agents, a working prototype, evidence from my work, and my approach to digitizing standards.">
       <main className="pg sg">
         <span className="pg-eyebrow">Standards &amp; guardrails</span>
         <h1 className="pg-title">I turn written standards into rules that people, systems and AI apply the same way</h1>
 
+        <section className="pg-section" id="agents">
+          <div className="pg-sectionhead">
+            <h2>Rules and guardrails for AI agents</h2>
+            <p>I run the content system that tells the AI agents building in our product what is true, what to do and what never to do.</p>
+          </div>
+          <div className="pg-split">
+            <div>
+              <ul className="pg-list">
+                <li><strong>One source of truth for every agent.</strong> Our product agent, and Claude through our product connector, follow the same rules and playbooks. New agents and connectors use the same source.</li>
+                <li><strong>Every rule names its source.</strong> Help docs, agent skills, the connector and the code are checked against each other. Where they disagree, the code decides, and anything the code can't answer goes to a review list.</li>
+                <li><strong>Guardrails a person can read.</strong> What an agent must never do, and what it must ask a person to approve first, each with the reason.</li>
+                <li><strong>Tested with a real agent.</strong> Each playbook is run through the connector, and a test log records what passed and what didn't.</li>
+              </ul>
+            </div>
+            <div className="sg-agent">
+              <div className="pg-card">
+                <span className="pg-eyebrow">How each product area is organized</span>
+                <dl className="sg-tree">
+                  <dt>index</dt><dd>What the area covers, the terms to use, and which help docs to read</dd>
+                  <dt>rules</dt><dd>Exact facts and limits, each with its source</dd>
+                  <dt>playbooks</dt><dd>Step-by-step instructions for one job, including how to check the result</dd>
+                  <dt>guardrails</dt><dd>What an agent must never do, or must ask a person first</dd>
+                  <dt>review</dt><dd>Open questions, help docs fixes, fixes for other teams, and the test log</dd>
+                </dl>
+              </div>
+              <div className="pg-card">
+                <span className="pg-eyebrow">Excerpts</span>
+                <p className="sg-ex"><span className="sg-ex__k">Rule</span>Never guess a parameter name. Read the declared parameters first: a guessed name is skipped, not stored. <em>Source: connector</em></p>
+                <p className="sg-ex"><span className="sg-ex__k sg-ex__k--never">Never</span>Retry after a permission error.</p>
+                <p className="sg-ex"><span className="sg-ex__k sg-ex__k--ask">Ask first</span>Commit a scenario to its parent. <em>It overwrites the parent's tables, which other people may use.</em></p>
+              </div>
+              <p className="sg-note">The agent docs are internal; these excerpts are lightly edited.</p>
+            </div>
+          </div>
+        </section>
+
         <section className="pg-section" id="try">
           <div className="pg-sectionhead">
-            <h2>Try it: from a written standard to governed rules</h2>
-            <p>A fictional content standard, taken through the whole lifecycle in five steps.</p>
+            <h2>Try the same method on content standards</h2>
+            <p>A fictional example of the method from my agent docs, applied to brand and content standards.</p>
           </div>
           <div className="pg-split">
             <figure className="pg-figure">
               <a className="pg-figlink" href="/prototypes/standards-to-rules/" target="_blank" rel="noopener">
                 <img
                   src="/img/prototypes/standards-to-rules.jpg"
-                  alt="Prototype: a conflict between a global and a regional headline rule, with decision options"
+                  alt="Prototype: rules that each name their source, with a headline-length conflict decided by the agreed source"
                   loading="lazy"
                 />
               </a>
             </figure>
             <div>
               <ol className="sg-steps">
-                <li><strong>Classify</strong> each sentence as a rule, a recommendation or context.</li>
-                <li><strong>AI drafts</strong> structured rules, each with severity, scope, source and effective date.</li>
-                <li><strong>Resolve</strong> a conflict, an ambiguity and a duplicate before anything is approved.</li>
-                <li><strong>A person approves</strong> every rule; publishing waits until all are decided.</li>
-                <li><strong>Check content</strong> by market. Every finding cites its rule and source section.</li>
+                <li><strong>Sources:</strong> four standards with four owners, and an agreed list of which source decides each topic.</li>
+                <li><strong>Terms:</strong> one name for each thing, so the same rule isn't written twice.</li>
+                <li><strong>Rules:</strong> each names its source. Conflicts are decided by the agreed source, the wrong source gets a fix request, and open questions go to a review list.</li>
+                <li><strong>Guardrails:</strong> what the agent must never do, and what it must ask a person first, each with the reason.</li>
+                <li><strong>Test:</strong> the agent checks its own draft by market, stops on an open conflict, and every run is logged.</li>
               </ol>
             </div>
           </div>
