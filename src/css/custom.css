@@ -1095,6 +1095,11 @@ html:not([data-theme='dark']) .cv { --cv-accent: #1d3b8b; --cv-soft: #f2f5fb; }
 /* The knowledge base sample embeds a full docs page: give it the whole column so it shows the desktop layout. */
 .theme-doc-markdown:has(.kb-live) { max-width: none; }
 .theme-doc-markdown:has(.kb-live) > p, .theme-doc-markdown:has(.kb-live) > .kb-meta { max-width: 52rem; }
+
+.ai-flow.kb-flow { grid-template-columns: repeat(5, minmax(0, 1fr)); margin-bottom: 2rem; }
+@media (max-width: 1100px) { .ai-flow.kb-flow { grid-template-columns: 1fr; } .ai-flow.kb-flow > li + li::before { content: '↓'; left: 50%; top: -0.85rem; transform: translateX(-50%); } }
+.theme-doc-markdown:has(.kb-live) > h2, .theme-doc-markdown:has(.kb-live) > .kb-flow { max-width: none; }
+#lifecycle, #sample { scroll-margin-top: 5rem; }
 .sg-agent { display: grid; gap: 0.9rem; align-content: start; }
 .sg-tree { display: grid; grid-template-columns: auto 1fr; gap: 0.45rem 0.9rem; margin: 0.7rem 0 0; }
 .sg-tree dt { font: 600 0.8rem/1.5 var(--vp-mono); color: var(--vp-accent); }

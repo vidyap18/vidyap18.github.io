@@ -41,11 +41,11 @@ Documentation and knowledge management leader with 20+ years in enterprise softw
 
 I lead the documentation team for an enterprise supply chain planning platform. Our content serves the customers who use the product, the Customer Success and Support teams who help them, and the AI assistant that answers their questions. The docs site has about 3,000 pages, and the product ships every two weeks.
 
-<p className="cv-group">Knowledge base and self-service <a className="cv-more" href="https://vidyap18.github.io/program-management#plan">See details</a></p>
+<p className="cv-group">Knowledge base and self-service <a className="cv-more" href="https://vidyap18.github.io/writing/knowledge-base-article#lifecycle">See details</a></p>
 
 - **Led a troubleshooting knowledge base built from support tickets.** One problem per article, written from what customers actually raised.
 - **Designed the quality loop.** Writers test each fix in the product, experts check accuracy, and a ticket raised after reading an article flags it for repair.
-- **Designed help at the moment of a ticket.** Matching articles appear in the Contact support form as customers type, so many never need to raise one.
+- **Designed help at the moment of a ticket.** A prototype that suggests relevant knowledge articles as customers type into the support form.
 - **Bringing the knowledge base into Freshdesk.** Support agents and customers will find the same answers in the support desk.
 - **Retired content that no longer helped.** Removed outdated in-product tips and cleaned up legacy pages, so readers stop finding wrong answers.
 
@@ -58,7 +58,7 @@ I lead the documentation team for an enterprise supply chain planning platform. 
 <p className="cv-group">Change and adoption <a className="cv-more" href="https://vidyap18.github.io/program-management#rollout">See details</a></p>
 
 - **Ran the communication for a two-stage platform rollout.** Internal briefing, Customer Success briefing, customer email, FAQ, release note and walkthrough video, each ready before its date.
-- **Gave Customer Success a week's notice of each release.** A preview shows which changes need customers to act. Customer Success leadership called it "incredible".
+- **Established release previews and pre-release briefings.** Customer Success can prepare customers before changes ship.
 - **Added help inside the product.** Guided tours, tooltips and pop-ups that open the right docs page at the point of need.
 
 <p className="cv-group">Leading the team <a className="cv-more" href="https://vidyap18.github.io/program-management#team">See details</a></p>
