@@ -28,7 +28,7 @@ export const tiles: Tile[] = [
   {
     n: '02',
     title: 'AI',
-    text: 'One product change turned into docs, release notes, in-product help and video; help that finds users inside the product; and AI answers tested against the docs.',
+    text: 'One product change turned into docs, release notes, in-product help and video; help that finds users inside the product; rules and guardrails that AI agents follow; and AI answers tested against the docs.',
     links: [{label: 'See the AI work', to: '/ai'}],
   },
   {

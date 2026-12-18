@@ -1,6 +1,6 @@
 ---
 title: "AI"
-description: "How I use AI in documentation: one product change becomes docs, release notes, in-product help and video; help inside the product; AI answers tested against the docs; and versioned docs that AI can read."
+description: "How I use AI in documentation: rules and guardrails for AI agents; one product change becomes docs, release notes, in-product help and video; help inside the product; AI answers tested against the docs; and versioned docs that AI can read."
 ---
 
 import SearchSplitDemo from '@site/src/components/SearchSplitDemo';
@@ -97,6 +97,44 @@ Matching help articles appear as a customer types a support ticket, so many neve
 <h3>Help built into the product</h3>
 
 Info tips that link into the docs, tooltips, and a native pop-up for every pre-built analytics note, added through pull requests in the product's code.
+</div>
+</div>
+
+</section>
+
+<section className="pg-section" id="agents">
+<div className="pg-sectionhead">
+<h2>Rules and guardrails for AI agents</h2>
+<p>I run the content system that tells the AI agents building in our product what is true, what to do and what never to do.</p>
+</div>
+
+<div className="pg-split">
+<div>
+<ul className="pg-list">
+<li><strong>One source of truth for every agent.</strong> Our product agent, and Claude through our product connector, follow the same rules and playbooks. New agents and connectors use the same source.</li>
+<li><strong>Every rule names its source.</strong> Help docs, agent skills, the connector and the code are checked against each other. Where they disagree, the code decides, and anything the code can't answer goes to a review list.</li>
+<li><strong>Guardrails a person can read.</strong> What an agent must never do, and what it must ask a person to approve first, each with the reason.</li>
+<li><strong>Tested with a real agent.</strong> Each playbook is run through the connector, and a test log records what passed and what didn't.</li>
+</ul>
+</div>
+<div className="sg-agent">
+<div className="pg-card">
+<span className="pg-eyebrow">How each product area is organized</span>
+<dl className="sg-tree">
+<dt>index</dt><dd>What the area covers, the terms to use, and which help docs to read</dd>
+<dt>rules</dt><dd>Exact facts and limits, each with its source</dd>
+<dt>playbooks</dt><dd>Step-by-step instructions for one job, including how to check the result</dd>
+<dt>guardrails</dt><dd>What an agent must never do, or must ask a person first</dd>
+<dt>review</dt><dd>Open questions, help docs fixes, fixes for other teams, and the test log</dd>
+</dl>
+</div>
+<div className="pg-card">
+<span className="pg-eyebrow">Excerpts</span>
+<p className="sg-ex"><span className="sg-ex__k">Rule</span>Never guess a parameter name. Read the declared parameters first: a guessed name is skipped, not stored. <em>Source: connector</em></p>
+<p className="sg-ex"><span className="sg-ex__k sg-ex__k--never">Never</span>Retry after a permission error.</p>
+<p className="sg-ex"><span className="sg-ex__k sg-ex__k--ask">Ask first</span>Commit a scenario to its parent. <em>It overwrites the parent's tables, which other people may use.</em></p>
+</div>
+<p className="sg-note">The agent docs are internal; these excerpts are lightly edited.</p>
 </div>
 </div>
 
