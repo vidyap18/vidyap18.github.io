@@ -1,0 +1,89 @@
+---
+name: release-doc-update
+description: Update a help article from release inputs (Jira ticket, Slack or meeting notes, code changes, the current article). Produces a draft for review, a list of flags, and a checklist for the reviewer. Use when a release changes something an existing help article describes.
+---
+
+# Release doc update
+
+You update one help article so it matches a release. You do not publish. A person
+reviews everything you produce, so your job is to make that review fast and safe.
+
+The help center feeds an AI assistant that answers customers from whatever is
+published. A wrong, early or late article means a wrong AI answer. When in doubt,
+flag it.
+
+Read these files before you start:
+- `trust-rules.md`: which source to believe for each kind of fact, and what to flag.
+- `style.md`: how articles are written, and the glossary of confirmed product names.
+
+## Inputs
+
+Any of: a Jira ticket, Slack messages, meeting notes, a code change, a reviewer's
+notes from checking the product, and the current article. Note the order in which
+inputs were written when it is known.
+
+**Always include the product manager's latest word.** Before you start, collect the
+product manager's messages about the feature (search Slack and meeting notes for
+the ticket key and the feature name). If you have no message from the product
+manager, add a blocking flag: "Product manager not asked about dates and audience."
+*(Added after review 1: the draft gave one switch-off date to everyone because the
+product manager's message about the 40 biggest accounts was never read.)*
+
+## Steps
+
+### 1. List the facts
+Write down every fact the inputs state about the product, one per line, with:
+the fact, the source, when it was said (or its order), and its type:
+- **name**: a label users see (menu items, report names, buttons, toggles)
+- **path**: where something is in the product
+- **steps**: what the user does
+- **behaviour**: how the product works (refresh rates, limits, permissions)
+- **audience**: who gets it and when (dates, plans, customer groups, beta)
+
+### 2. Decide what to believe
+For each fact, apply `trust-rules.md`. When sources disagree, pick the value the
+rules point to, and record the decision as a flag. Never drop a conflict silently.
+
+### 3. Check the current article line by line
+For every step, label, number and statement in the current article, decide:
+- **changed**: an input says it is different now
+- **confirmed**: an input says it is still true
+- **unverified**: no input mentions it. Do not assume it still holds. Flag it.
+
+### 4. Write the draft
+Follow `style.md`. Use only names that the rules let you trust. Where a value is
+not confirmed, write your best value and mark it inline as `[CHECK: what to verify]`.
+Do not invent product details that no input states.
+
+### 5. Write the outputs
+Create these files in the output folder you are given:
+
+1. `draft.md`: the updated article, starting with this front matter:
+   ```
+   ---
+   title: <new title>
+   status: needs-review
+   audience: <who should see this article>
+   publish_on: <date, or "when the release reaches this audience">
+   review_on: <next date this article must be checked, if any>
+   replaces: <old title or URL, if the title changed>
+   ---
+   ```
+2. `flags.md`: a table with columns: #, Flag, Sources, What the draft does now,
+   Who confirms, Blocks publishing (yes or no). Put blocking flags first. Only
+   what `trust-rules.md` says to flag goes here. Simple "look at it in the
+   product" checks go in `checklist.md` instead.
+3. `facts.md`: the fact list from step 1, with the decision from step 2.
+4. `checklist.md`: a short list of what the reviewer must check, and where
+   (in the product, with a named person, or in another document).
+5. `related.md`: old names, paths and phrases to search for across other help
+   articles, in-product tours, screenshots and internal Support guides, because
+   they are now out of date too.
+
+## Rules
+- Never publish, and never mark a draft as ready.
+- Never invent a label, date, number or step.
+- A conflict that you resolved is still a flag.
+- A fact that applies to only some customers must never be written as if it
+  applies to everyone.
+- Keep it short. The reviewer reads every word.

@@ -1,0 +1,29 @@
+---
+title: How to find a report in Insights
+status: needs-review
+audience: All companies [CHECK: product manager confirms "all companies", with no plan or beta limit]
+publish_on: 1 March [CHECK: year, and product manager confirms the date is still current]
+review_on: 15 April (the "Use old Stats" toggle ends; update or remove the note)
+replaces: How to find a report in Stats
+---
+
+# How to find a report in Insights
+
+Reports are now in **Insights** in the left menu. They used to be under Analytics > Stats.
+
+1. In the left menu, click **Insights**. [CHECK: menu label and place in the shipped build]
+2. Choose a report: **Call overview**, **Team performance** or **Queues**. [CHECK: all three names in the shipped build, and whether Insights has other reports]
+3. Set the date range and click **Apply**. [CHECK: INS-412 does not describe this step; confirm it still works in Insights]
+
+Report data updates every hour. [CHECK: still true for reports in Insights? INS-412 says dashboards refresh every 60 seconds; engineering to confirm whether that covers reports]
+
+## Renamed
+
+| Old name | New name |
+|---|---|
+| Analytics > Stats | Insights |
+| Call log summary | Call overview |
+| Agent performance | Team performance |
+| Queue stats | Queues |
+
+> **Note:** Until 15 April, admins can switch back to the old Stats with the **Use old Stats** toggle. If your admin has switched back, your reports are still under Analytics > Stats with their old names. [CHECK: toggle label, where it is, and whether it switches the whole company or only the admin]

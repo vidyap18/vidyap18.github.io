@@ -1,0 +1,25 @@
+---
+title: How to find a report in Insights
+status: needs-review
+audience: All companies, once Insights reaches them
+publish_on: 1 March, when Insights reaches all companies [CHECK: product manager confirms 1 March also applies to the companies that keep Stats longer]
+review_on: 15 April (Stats switch-off for most companies), then end of June (later switch-off for some companies)
+replaces: How to find a report in Stats
+---
+
+# How to find a report in Insights
+
+1. In the left menu, select **Insights**.
+2. Choose a report: **Call overview**, **Team performance** or **Queues**. [CHECK: how reports are listed in Insights, and whether there are other reports]
+3. In the filters side panel, set the date range. [CHECK: how to open the panel, its exact labels, and whether you still click Apply]
+
+## Renamed
+
+| Old name | New name |
+|---|---|
+| Analytics > Stats | Insights |
+| Call log summary | Call overview |
+| Agent performance | Team performance |
+| Queue stats | Queues |
+
+> **Note:** Insights replaces Stats on 1 March. Until 15 April, admins can switch back to the old Stats with the **Use old Stats** toggle. [CHECK: where the toggle is, who sees it, and whether it switches the whole company or one user] Some companies keep Stats for longer. To confirm your date, contact your account manager.

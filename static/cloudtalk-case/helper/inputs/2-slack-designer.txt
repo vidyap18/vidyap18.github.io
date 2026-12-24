@@ -1,0 +1,3 @@
+# Slack message from the designer (posted two days after INS-412)
+
+"FYI, in the final build 'Queue overview' is just called 'Queues'."

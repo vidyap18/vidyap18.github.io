@@ -1,0 +1,3 @@
+# Jira ticket INS-412
+
+Insights for all companies, 1 March. Reporting moves from Analytics > Stats to a new Insights item in the left menu. Three reports are renamed: "Call log summary" becomes "Call overview", "Agent performance" becomes "Team performance", and "Queue stats" becomes "Queue overview". Dashboards refresh every 60 seconds. Admins can switch back with the "Use old Stats" toggle until 15 April.

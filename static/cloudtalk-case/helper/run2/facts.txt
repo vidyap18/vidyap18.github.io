@@ -1,0 +1,31 @@
+# Facts
+
+Inputs in the order written: 1 Jira INS-412, 2 designer (Slack, two days after INS-412), 3 current article, 4 product manager (Slack), 5 reviewer notes (review 1).
+
+## Facts from the inputs
+
+| # | Fact | Type | Source (order) | Decision |
+|---|---|---|---|---|
+| F1 | Reporting moves from Analytics > Stats to a new **Insights** item in the left menu. | path, name | 1; confirmed by 5; glossary | Use **Insights**. |
+| F2 | "Call log summary" becomes "Call overview". | name | 1; confirmed by 5; glossary | Use **Call overview**. |
+| F3 | "Agent performance" becomes "Team performance". | name | 1; confirmed by 5; glossary | Use **Team performance**. |
+| F4 | "Queue stats" becomes "Queue overview". | name | 1 | Overruled by F5. Never use "Queue overview" (glossary). Flag 3. |
+| F5 | In the final build "Queue overview" is called "Queues". | name | 2 (after 1); confirmed by 5; glossary | Use **Queues**. Flag 3. |
+| F6 | Insights is for all companies on 1 March. | audience | 1 | Use 1 March. Product manager did not address it. Flag 1. |
+| F7 | Dashboards refresh every 60 seconds. | behaviour | 1 | Not used: not from engineering, and covers dashboards, not reports. Flag 4. |
+| F8 | Admins can switch back with the "Use old Stats" toggle. | name, behaviour, audience | 1 | Mentioned in the note with a [CHECK]. Label goes on the checklist. Flag 5. |
+| F9 | The toggle is available until 15 April. | audience (deadline) | 1; 4 confirms 15 April for everyone except the 40 biggest accounts | Use 15 April as the main date. Flag 1. |
+| F10 | The 40 biggest accounts keep Stats until the end of June. | audience | 4 (product manager, latest) | Product manager wins. Written as "some companies keep Stats for longer; ask your account manager". No names, no date. Flag 1. |
+| F11 | Filters move to a side panel. Exact labels and steps not recorded. | path, steps | 5 (from the release overview, not the build) | Step 3 kept generic with a [CHECK]. Flag 2. |
+| F12 | The "Use old Stats" toggle was not checked (who sees it, where, what it switches). | behaviour, audience | 5 | Flag 5. |
+| F13 | Engineering was asked how often report data updates in Insights. No answer yet. | behaviour | 5 | No number in the draft. Flag 4. |
+
+## Current article, line by line
+
+| Line | Status | Why | Draft |
+|---|---|---|---|
+| Title: "How to find a report in Stats" | changed | F1 | "How to find a report in Insights"; old title in `replaces`. |
+| 1. Go to Analytics > Stats. | changed | F1 | "In the left menu, select **Insights**." |
+| 2. Choose a report: Call log summary, Agent performance or Queue stats. | changed (names); unverified (how you choose) | F2, F3, F5; no input describes the report list | New names; [CHECK]. Flag 6. |
+| 3. Set the date range and click Apply. | unverified; may no longer work | F11; no input gives new steps | Generic step with [CHECK]. Flag 2. |
+| Report data updates every hour. | unverified | No input confirms; F7 is about dashboards; F13 unanswered | Removed. Flag 4. |

@@ -1,0 +1,15 @@
+# Flags
+
+No named people appear in the inputs, so "Who confirms" gives roles.
+
+| # | Flag | Sources | What the draft does now | Who confirms | Blocks publishing |
+|---|---|---|---|---|---|
+| 1 | Conflict on the queue report name: the ticket says "Queue overview"; the designer, two days later, says the final build calls it "Queues". Resolved by the trust rules (designer ranks above the ticket for names), but nobody has seen it in the build. | Jira INS-412; Slack, designer | Uses **Queues**, marked `[CHECK]`. Does not mention "Queue overview" in the article. | The designer, or anyone checking the shipped build | yes |
+| 2 | Menu name **Insights** and its place in the left menu come only from the ticket. Not seen in the build. | Jira INS-412 | Step 1 uses it, marked `[CHECK]`. | Anyone checking the shipped build; the designer | yes |
+| 3 | Report names **Call overview** and **Team performance** come only from the ticket. Not seen in the build. | Jira INS-412 | Step 2 uses them, marked `[CHECK]`. | Anyone checking the shipped build; the designer | yes |
+| 4 | Step 3 ("Set the date range and click Apply") is unverified. The layout changed and the ticket does not describe the new steps. The **Apply** label is unverified too. | Current article only | Keeps the step, marked `[CHECK]`. | Anyone checking the shipped build | yes |
+| 5 | Date and audience ("all companies, 1 March") come only from the ticket. The product manager, who owns audience, has not confirmed. The ticket gives no year. `publish_on` depends on this. | Jira INS-412 | Sets `audience` and `publish_on` from the ticket, marked `[CHECK]`. | Product manager for INS-412 | yes |
+| 6 | Refresh rate. The current article says report data updates every hour; no input confirms it. The ticket says *dashboards* refresh every 60 seconds; it is unclear whether that covers reports. | Current article; Jira INS-412 | Keeps "every hour", marked `[CHECK]`. Does not state 60 seconds, because the ticket's statement is about dashboards. | Engineering for INS-412 | yes (the AI assistant would quote a number nobody confirmed) |
+| 7 | The **Use old Stats** toggle: the label is unconfirmed; the ticket does not say where it is; it is unclear whether it switches the whole company or only the admin; it applies to admins only; it has a deadline (15 April). During 1 March to 15 April, users whose admin switched back do not see Insights, so the steps do not apply to them. | Jira INS-412 | Describes it in a note, not in the steps, marked `[CHECK]`. Sets `review_on` to 15 April. | Product manager for INS-412; the designer for the label and place | yes (unconfirmed name) |
+| 8 | Insights may have more reports than the three renamed ones. The current article lists three; the ticket only says three are renamed. | Current article; Jira INS-412 | Lists the three, marked `[CHECK]`. | Anyone checking the shipped build | no |
+| 9 | Dashboards (60-second refresh) are not covered by this article. If customers ask about dashboards, another article may need this fact. | Jira INS-412 | Leaves dashboards out. | Docs reviewer | no |

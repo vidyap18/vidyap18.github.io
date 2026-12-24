@@ -1,0 +1,7 @@
+# How to find a report in Stats
+
+1. Go to Analytics > Stats.
+2. Choose a report: Call log summary, Agent performance or Queue stats.
+3. Set the date range and click Apply.
+
+Report data updates every hour.

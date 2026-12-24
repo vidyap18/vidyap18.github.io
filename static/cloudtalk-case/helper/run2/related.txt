@@ -1,0 +1,24 @@
+# Related content to update
+
+Search other help articles, in-product tours, screenshots and internal Support guides for these.
+
+## Old names and paths
+| Search for | Replace with |
+|---|---|
+| Analytics > Stats, "Stats" menu, "Analytics" (when it means reports) | **Insights** |
+| Call log summary | **Call overview** |
+| Agent performance | **Team performance** |
+| Queue stats | **Queues** |
+| Queue overview (never shipped; appeared in Jira INS-412 only) | **Queues**. Remove it wherever it was copied. |
+
+## Old phrases
+- "How to find a report in Stats" (title and links to it)
+- "updates every hour", "every hour", "hourly" (refresh rate; do not replace with a number until engineering confirms)
+- "60 seconds" (only if copied from INS-412; not confirmed)
+- "click Apply", "set the date range" (filters have moved to a side panel)
+- "Use old Stats", "switch back", "15 April" (dated content; revisit on 15 April and end of June)
+
+## Screenshots to replace
+- Any showing **Analytics > Stats** in the menu
+- Any showing the old report names
+- Any showing the old date range filter or the **Apply** button

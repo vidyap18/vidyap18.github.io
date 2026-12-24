@@ -1,0 +1,28 @@
+# Related content to update
+
+Search other help articles, in-product tours, screenshots and internal Support guides for these.
+
+## Old names and paths
+| Search for | Now | Notes |
+|---|---|---|
+| Analytics > Stats | Insights (left menu) | Also search "Stats" on its own where it means the reporting area. |
+| Call log summary | Call overview | |
+| Agent performance | Team performance | |
+| Queue stats | Queues | |
+| Queue overview | Queues | Name from INS-412 that did not ship. May appear in release notes, Support guides or drafts written from the ticket. |
+
+## Old phrases
+| Search for | Why |
+|---|---|
+| "How to find a report in Stats" | Old title. Update links to it. |
+| "updates every hour", "hourly" (about reports) | Refresh rate is unconfirmed (flag 6). |
+
+## After 15 April
+| Search for | Why |
+|---|---|
+| Use old Stats | The toggle ends on 15 April. Remove or update every mention, including the note in this article. |
+
+## Screenshots to replace
+- Any screenshot of the Analytics > Stats menu or page.
+- Any screenshot showing the report list or the names Call log summary, Agent performance or Queue stats.
+- Any screenshot of the date range and **Apply** control, if the layout changed (flag 4).

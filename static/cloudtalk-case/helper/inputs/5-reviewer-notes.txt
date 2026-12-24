@@ -1,0 +1,6 @@
+# Reviewer notes from review 1
+
+- Checked in a test version of the product: the left menu shows **Insights**, and the reports are named **Call overview**, **Team performance** and **Queues**.
+- From the release overview: filters move to a side panel. The exact labels and steps in that panel were not recorded.
+- Not checked: the "Use old Stats" toggle (who sees it, where it is, what it switches).
+- Asked engineering how often report data updates in Insights. No answer yet.

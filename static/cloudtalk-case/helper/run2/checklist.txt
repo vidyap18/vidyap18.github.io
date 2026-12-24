@@ -1,0 +1,18 @@
+# Reviewer checklist
+
+## Check in the product
+- [ ] Filters side panel: how to open it, the exact date range label, and whether there is still an **Apply** button. Then rewrite step 3. (Flag 2)
+- [ ] How reports are listed in Insights, and whether there are reports other than the three. (Flag 6)
+- [ ] **Use old Stats** toggle: exact label, where it is, and who sees it. (Flag 5)
+
+## Check with a named person
+- [ ] Product manager: exact end-of-June date for the 40 biggest accounts; whether they keep Stats through the same toggle; whether 1 March applies to them too. (Flag 1)
+- [ ] Product manager: account managers of those accounts know their date, because the article sends customers to them. (Flag 1)
+- [ ] Engineering: how often report data updates in Insights, and whether "every 60 seconds" covers reports or only dashboards. (Flag 4)
+- [ ] Engineering or product manager: does the toggle switch the whole company or one user, and what happens when it expires? (Flag 5)
+
+## Before publishing
+- [ ] Remove every [CHECK] marker, including the one in `publish_on`.
+- [ ] Decide what happens to the old article "How to find a report in Stats" on 1 March, so the AI assistant stops answering from it.
+- [ ] Update the items in `related.md`.
+- [ ] Set reminders for the `review_on` dates: 15 April and end of June.

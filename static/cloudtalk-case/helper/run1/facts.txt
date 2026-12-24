@@ -1,0 +1,32 @@
+# Facts
+
+Order: 1 = Jira INS-412, 2 = Slack message from the designer (two days after INS-412), 3 = current article. The current article is file 3 but describes the product before the release.
+
+## Facts from the inputs
+
+| # | Fact | Source | Order | Type | Decision |
+|---|---|---|---|---|---|
+| 1 | Insights is for all companies | Jira INS-412 | 1 | audience | Use. Ticket ranks second for audience; product manager has not confirmed. Flag 5. |
+| 2 | Insights starts on 1 March (no year given) | Jira INS-412 | 1 | audience | Use for `publish_on`, marked `[CHECK]`. Flag 5. |
+| 3 | Reporting moves from Analytics > Stats | Jira INS-412 | 1 | path | Use. Old path goes in the Renamed table and `related.md`. Flag 2. |
+| 4 | Reporting is in a new **Insights** item in the left menu | Jira INS-412 | 1 | name, path | Use. Ticket ranks third; not seen in build. Flag 2. |
+| 5 | "Call log summary" becomes "Call overview" | Jira INS-412 | 1 | name | Use. Not seen in build. Flag 3. |
+| 6 | "Agent performance" becomes "Team performance" | Jira INS-412 | 1 | name | Use. Not seen in build. Flag 3. |
+| 7 | "Queue stats" becomes "Queue overview" | Jira INS-412 | 1 | name | Overridden by fact 8. Flag 1. |
+| 8 | In the final build, "Queue overview" is called "Queues" | Slack, designer | 2 | name | Use "Queues": the designer ranks above the ticket for names and spoke later. Not seen in build. Flag 1. |
+| 9 | Dashboards refresh every 60 seconds | Jira INS-412 | 1 | behaviour | Not used in the article: it covers dashboards, the article covers reports. Flags 6 and 9. |
+| 10 | Admins can switch back with the "Use old Stats" toggle | Jira INS-412 | 1 | name, audience | Use in a note. Label, place and scope unconfirmed. Flag 7. |
+| 11 | The toggle is available until 15 April | Jira INS-412 | 1 | audience (deadline) | Use in the note and `review_on`. Flag 7. |
+
+## Current article, line by line
+
+| Line in current article | Type | Status | Decision |
+|---|---|---|---|
+| Title: "How to find a report in Stats" | name | changed (facts 3, 4) | New title: "How to find a report in Insights". |
+| 1. Go to Analytics > Stats. | path | changed (facts 3, 4) | Replaced with left menu > **Insights**. Flag 2. |
+| 2. Report names: Call log summary, Agent performance, Queue stats | name | changed (facts 5, 6, 7, 8) | Replaced with Call overview, Team performance, Queues. Flags 1, 3. |
+| 2. Only these three reports to choose from | steps | unverified | Kept, marked `[CHECK]`. Flag 8. |
+| 3. Set the date range and click Apply. | steps, name | unverified | Kept, marked `[CHECK]`. Flag 4. |
+| Report data updates every hour. | behaviour | unverified (fact 9 may or may not cover it) | Kept, marked `[CHECK]`. Flag 6. |
+
+No line of the current article is confirmed by any input.

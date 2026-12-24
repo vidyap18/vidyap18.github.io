@@ -1,0 +1,45 @@
+# Style and glossary
+
+## How articles are written
+- Title starts with "How to" and names the task, not the feature.
+- One action per numbered step. Start each step with a verb.
+- Write labels exactly as users see them, in **bold**.
+- Plain words, short sentences, present tense.
+- When names change, add a short "Renamed" table (old name, new name), because
+  users and the AI assistant still search with the old names.
+- Put dates and "only for some customers" details in a note, not in the steps.
+- Name the plan when a feature is limited to one plan.
+- No screenshots in the draft. List the screenshots that need replacing in
+  `related.md`.
+
+## Glossary: confirmed names
+Names a reviewer has confirmed in the product. Use them exactly.
+
+| Name | What it is | Confirmed by | When |
+|---|---|---|---|
+| Insights | Left-menu item for reports (replaces Analytics > Stats) | Reviewer, in a test version of the product | Review 1 |
+| Call overview | Report (was Call log summary) | Reviewer, in a test version of the product | Review 1 |
+| Team performance | Report (was Agent performance) | Reviewer, in a test version of the product | Review 1 |
+| Queues | Report (was Queue stats) | Reviewer, in a test version of the product | Review 1 |
+
+## Glossary: retired names
+Old names. Do not use them in steps. Mention them only in a "Renamed" table or note.
+
+| Old name | Replaced by | Notes |
+|---|---|---|
+| Analytics > Stats | Insights | |
+| Call log summary | Call overview | |
+| Agent performance | Team performance | |
+| Queue stats | Queues | |
+| Queue overview | Queues | Never shipped. Appeared in Jira INS-412 only. Never use it, not even in a "Renamed" table. |
+
+## Decisions from past reviews
+Rules a reviewer added after correcting a draft. Follow them.
+
+- **Dates that differ by customer group** (review 1): write the date that applies
+  to most customers, then say that some companies have a later date and who can
+  confirm theirs (their account manager). Never name customers in a public article.
+- **Numbers about how the product behaves** (review 1): publish a number (refresh
+  rate, limit, timing) only when engineering or the code confirms it. Until then,
+  leave it out of the article and keep it as a flag. A wrong number is worse than
+  no number, because the AI assistant repeats it.

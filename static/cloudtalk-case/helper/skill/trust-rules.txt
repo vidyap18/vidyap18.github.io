@@ -1,0 +1,38 @@
+# Trust rules
+
+Each kind of fact has an owner. The owner's latest word wins. Everyone else's
+word is a hint: use it to raise a flag, not to change the article on its own.
+
+| Fact type | Trust, in this order | Notes |
+|---|---|---|
+| name (labels users see) | 1. the shipped build or code, 2. the designer, 3. the Jira ticket, 4. the current article | Names change late. A designer's later message beats the ticket, but flag it until someone sees it in the build. |
+| path (where things are) | 1. the shipped build, 2. the designer, 3. the Jira ticket | Same as names. |
+| steps (what the user does) | 1. the shipped build, 2. the Jira ticket | If the layout changed and the ticket does not describe the new steps, the old steps are unverified. |
+| behaviour (how it works) | 1. the code or engineering, 2. the Jira ticket | Be exact about what a statement covers. "Dashboards" and "reports" are not the same thing. |
+| audience (who, when, which plan) | 1. the product manager's latest word, 2. the Jira ticket | Dates and customer groups change late too. |
+
+## Always flag
+- Two sources disagree, even if the rules settle it.
+- A newer statement comes from someone who does not own that fact type.
+- A fact that differs by customer group, plan, or beta vs everyone.
+- Anything in the current article that no input confirms.
+- A statement whose scope is unclear (which users, which screens, which reports).
+- Anything with a deadline (a switch-off, a toggle that expires).
+
+## Do not flag; put it on the checklist instead
+*(Added after review 1: the first draft raised 7 blocking flags out of 9, and a
+reviewer facing that many stops reading closely.)*
+- A name, path or step that comes from one trusted source, with no conflict,
+  that someone only needs to see in the product. List it under "Check in the
+  product" in `checklist.md`.
+- A name already in the glossary of confirmed names in `style.md`. Use it; no
+  check needed.
+
+## Blocks publishing
+A flag blocks publishing only when getting it wrong would give customers, or the
+AI assistant, a wrong answer they would act on:
+- a conflict about a name or path that nobody has confirmed in the product
+- a date or audience that differs between sources or between customer groups
+- a step that may no longer work
+
+Aim for few blocking flags. Each one must say what decision is needed and from whom.

@@ -1,0 +1,27 @@
+# What changed after review 1
+
+## What Run 1 got wrong
+1. **One switch-off date for everyone.** The draft said admins can switch back "until 15 April".
+   The product manager had said in Slack that the 40 biggest accounts keep Stats until the end
+   of June. The tool never read that message, so the AI assistant would have given the biggest
+   customers the wrong date.
+2. **Too many blocking flags.** 7 of 9 flags blocked publishing, mostly "nobody has seen this
+   name in the build yet". A reviewer facing 7 blockers stops reading closely.
+
+## What the reviewer did
+- Checked a test version of the product and wrote it down (`inputs/5-reviewer-notes.md`). Assumed for the case study.
+- Found the product manager's message by searching Slack (`inputs/4-slack-pm.md`).
+
+## Rules changed (fix the rule, not just the draft)
+| File | Change | Why |
+|---|---|---|
+| SKILL.md | Always collect the product manager's latest word; if there is none, raise a blocking flag | Mistake 1 |
+| trust-rules.md | Single-source names with no conflict go on the checklist, not in flags; fewer, sharper blocking flags | Mistake 2 |
+| style.md | Confirmed names added to the glossary; "Queue overview" marked as never shipped | So the next release, and the next writer, don't repeat the rename mix-up |
+| style.md | Rule for dates that differ by customer group | Mistake 1 |
+| style.md | Rule: no behaviour numbers until engineering confirms | The "every hour" line had no source |
+
+## Assumptions for the case study
+There is no real product to check. The reviewer notes (input 5) contain only facts from the case pack:
+the Insights menu and report names (taken as confirmed in a test version), and filters moving to a side
+panel. The "Use old Stats" toggle was not checked, so it is not in the glossary.
