@@ -1,0 +1,16 @@
+# User guide updates: Insights replaces Stats
+
+Sections to change. Section names are placeholders because the current user guide was not supplied. Leave every other section as it is.
+
+| Section | What changes | New text or placeholder |
+|---|---|---|
+| [Section that says where reports are: to locate] | Path changes from Analytics > Stats to **Insights** | Reports are in **Insights** in the left menu. |
+| [Section with steps to open a report: to locate] | Same steps as the help article. Use one shared text (see review.md, flag 13) | 1. In the left menu, click **Insights**. 2. Choose a report. 3. In the side panel, set the date range and click **Apply**. |
+| [Any section that names reports: to locate] | Three reports are renamed | Call log summary is now **Call overview**. Agent performance is now **Team performance**. Queue stats is now **[Queue report name: to confirm]**. |
+| [Section on filters: to locate] | Filters move to a side panel | Filters are in a side panel. [Filter steps: to confirm] |
+| [Section on how often data updates: to locate] | Dashboards now refresh every 60 seconds. Report refresh rate not given | Dashboards refresh every 60 seconds. [Report refresh rate: to confirm] |
+| [Section on Agent activity export: to locate] | Report removed on 15 April. Data moves to Settings | **Agent activity export** switches off on 15 April. Its data is in a CSV export in **Settings**. |
+| [Section on Hourly call heatmap: to locate] | Report merged into another report | The hourly call heatmap is now part of **[Report name: to confirm]**. |
+| [Section for admins on Stats: to locate] | New toggle to switch back | Admins can switch back to Stats with the **Use old Stats** toggle. Stats switches off on 15 April for most companies, and at the end of June for some. |
+| New section: Missed call trends | New report | [Not drafted: no input says what the report shows or when it is available] |
+| New section: Custom dashboards | New, top plan only, from 15 March | [Not drafted: no input gives steps] |

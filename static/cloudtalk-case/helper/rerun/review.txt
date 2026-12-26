@@ -1,0 +1,41 @@
+# Review notes: "How to find a report in Insights"
+
+## 1. Flags
+
+| # | Issue | Sources | Affects | Who confirms | Blocks publishing |
+|---|---|---|---|---|---|
+| 1 | New name of "Queue stats" is in conflict: "Queue overview" (INS-412) vs "Queues" (designer, two days later, "final build"). Placeholder used. | INS-412; designer Slack | article.md step 2; Renamed table, last row | Check in the released product (reviewer with product access) | Yes |
+| 2 | Step 3 kept from the old article. The layout changed and no input gives the new steps, so it may no longer work. | Current article | article.md step 3 | Check in the released product | Yes |
+| 3 | Removed "Report data updates every hour". Reports are part of this release and no input confirms the hourly rate. The ticket's 60 seconds is for dashboards, not reports, so it was not used. | Current article; INS-412 | article.md (claim removed) | Engineering or QA | No |
+| 4 | **Insights** menu item and its place in the left menu come from the ticket only. | INS-412 | article.md step 1; Renamed table, row 1; Note | Check in the released product | No |
+| 5 | **Call overview** and **Team performance** come from the ticket only. | INS-412 | article.md step 2; Renamed table, rows 2 and 3 | Check in the released product | No |
+| 6 | Audience "all companies" and date 1 March come from the ticket only. No year given. | INS-412 | article.md Note | Product manager | No |
+| 7 | **Use old Stats** toggle: label, admin-only audience and 15 April end date come from the ticket only. Toggle location, scope (company or one admin) and whether 15 April is inclusive are not given. | INS-412 | article.md Note | Label: released product. Audience and date: product manager | No |
+
+## 2. Reviewer checklist
+
+| Check | Where | Who | Draft |
+|---|---|---|---|
+| The left menu shows **Insights** and opens the reports | Released product | Reviewer with product access | article.md step 1 |
+| Exact names of the three reports, especially the queue report | Released product | Reviewer with product access | article.md step 2, Renamed table |
+| The date range control and **Apply** button exist and work as described | Released product | Reviewer with product access | article.md step 3 |
+| How often report data updates in Insights; decide whether to add a rate back | Engineering or QA | Engineering or QA | article.md (removed claim) |
+| Release date, year and audience | Product manager | Product manager | article.md Note |
+| **Use old Stats** label, who can use it, end date | Released product; product manager | Reviewer; product manager | article.md Note |
+
+## 3. Other content to update
+
+Search help articles, in-product tours, screenshots and internal Support guides for:
+- "Analytics > Stats", "Stats"
+- "Call log summary", "Agent performance", "Queue stats"
+- "Queue overview" or "Queues", whichever loses in flag 1
+- "updates every hour" and any other report refresh rate
+- After 15 April: "Use old Stats" and any instructions for switching back
+
+## 4. Publishing decision
+
+Do not publish yet. Before publishing:
+- Confirm the queue report name in the released product (flag 1).
+- Confirm step 3 still works in Insights (flag 2).
+
+Publish no earlier than the release date the product manager confirms, because the AI assistant answers from the live article.

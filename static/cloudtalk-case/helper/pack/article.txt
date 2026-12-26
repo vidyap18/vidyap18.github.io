@@ -1,0 +1,27 @@
+# How to find a report in Insights
+
+Reports are in **Insights** in the left menu.
+
+1. In the left menu, click **Insights**.
+2. Choose a report, such as **Call overview**, **Team performance** or **[Queue report name: to confirm]**.
+3. In the side panel, set the date range and click **Apply**.
+
+Dashboards refresh every 60 seconds.
+
+## Renamed
+
+| Old name | New name |
+|---|---|
+| Analytics > Stats | **Insights** |
+| Call log summary | **Call overview** |
+| Agent performance | **Team performance** |
+| Queue stats | **[Queue report name: to confirm]** |
+
+## Removed
+
+| Old report | Where its data is now |
+|---|---|
+| Agent activity export | A CSV export in **Settings** |
+| Hourly call heatmap | **[Report name: to confirm]** |
+
+> **Note:** Admins can switch back to Stats with the **Use old Stats** toggle. Stats switches off on 15 April for most companies, and at the end of June for some. **Agent activity export** switches off on 15 April.

@@ -1,0 +1,37 @@
+# Who confirms what
+
+| Fact type | Confirmed by | Until then |
+|---|---|---|
+| Names and paths users see | Checking the released product | A ticket or designer message is a strong hint, not confirmation |
+| Steps | Checking the released product | If the layout changed and no input gives the new steps, old steps need confirmation |
+| Behaviour (refresh rates, limits, permissions) | Engineering or QA | A ticket is a hint. Be exact about scope: "dashboards" is not "reports" |
+| Audience and dates | The product manager | A ticket is a hint. A later product manager message beats an earlier ticket |
+
+## Old claims about behaviour
+
+If the release changes a feature, and the current article states how that
+feature behaves (a number, a time, a limit) that no input confirms still holds,
+remove the claim from the customer-facing draft and flag it for Engineering or
+QA. A stale number is worse than no number, because the AI assistant repeats it.
+Leave behaviour claims about features the release does not touch as they are.
+*(Added after review 1: the first draft kept "Report data updates every hour",
+which no input confirmed. Narrowed after review 2, so small releases don't
+trigger checks on unrelated claims.)*
+
+## Conflicts
+
+- When sources disagree and the owner has not settled it, the claim is
+  **in conflict**. Do not pick a winner, even if one source is newer.
+- Say which source is newer and who wrote it. That helps the reviewer, but the
+  decision belongs to the owner.
+- A conflict blocks the affected claim, not the whole draft.
+
+## Blocks publishing
+
+A flag blocks publishing when a wrong value would give customers, or the AI
+assistant, an answer they would act on:
+- a name, path or step that is in conflict or may no longer work
+- a date or audience that differs between sources or between customer groups
+
+Other flags are for the reviewer to accept or fix. Keep blocking flags few and
+specific, each with the role that must decide.

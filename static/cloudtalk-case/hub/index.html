@@ -1,0 +1,134 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>Release Preview Hub (mock-up) · Vidya Patil</title>
+<style>
+@font-face{font-family:Inter;src:url(/fonts/inter-cv/inter-latin-400-normal.woff2) format("woff2");font-weight:400}
+@font-face{font-family:Inter;src:url(/fonts/inter-cv/inter-latin-500-normal.woff2) format("woff2");font-weight:500}
+@font-face{font-family:Inter;src:url(/fonts/inter-cv/inter-latin-600-normal.woff2) format("woff2");font-weight:600}
+@font-face{font-family:Inter;src:url(/fonts/inter-cv/inter-latin-700-normal.woff2) format("woff2");font-weight:700}
+:root{--ink:#111827;--body:#374151;--muted:#6b7280;--line:#e5e7eb;--soft:#f6f7f9;--accent:#0527ff;--accent-soft:#e8ebff;--amber:#b54708;--amber-soft:#fef0c7;--green:#067647;--green-soft:#dcfae6}
+*{box-sizing:border-box}
+body{margin:0;font-family:Inter,ui-sans-serif,system-ui,sans-serif;color:var(--body);background:#f3f4f6;font-size:14.5px;line-height:1.45}
+.mockbar{background:#111827;color:#fff;font-size:12.5px;padding:7px 20px;display:flex;gap:16px;align-items:center}
+.mockbar a{color:#c7d0ff}
+.mockbar span{margin-left:auto;color:#9ca3af}
+header{background:#fff;border-bottom:1px solid var(--line);padding:14px 28px;display:flex;align-items:center;gap:14px}
+header b{font-size:16px;color:var(--ink)}
+header .crumb{color:var(--muted)}
+main{max-width:1240px;margin:0 auto;padding:22px 28px 60px}
+.title{display:flex;align-items:flex-end;gap:16px;margin-bottom:16px}
+h1{font-size:26px;color:var(--ink);margin:0}
+.chip{font-size:12px;font-weight:700;border-radius:6px;padding:3px 9px;white-space:nowrap}
+.chip.amber{background:var(--amber-soft);color:var(--amber)}
+.chip.blue{background:var(--accent-soft);color:var(--accent)}
+.chip.green{background:var(--green-soft);color:var(--green)}
+.chip.grey{background:var(--soft);color:var(--muted);border:1px solid var(--line)}
+.title .meta{margin-left:auto;color:var(--muted);font-size:13px}
+.grid{display:grid;grid-template-columns:1fr 1fr 1fr;gap:16px}
+.card{background:#fff;border:1px solid var(--line);border-radius:10px;padding:16px 18px}
+.card h2{font-size:12px;letter-spacing:.07em;text-transform:uppercase;color:var(--muted);margin:0 0 10px;font-weight:600}
+.card p{margin:0 0 6px;color:var(--ink)}
+.span2{grid-column:span 2}.span3{grid-column:span 3}
+table{border-collapse:collapse;width:100%}
+th{text-align:left;font-size:11.5px;letter-spacing:.06em;text-transform:uppercase;color:var(--muted);font-weight:600;padding:0 12px 8px 0;border-bottom:1px solid var(--line)}
+td{padding:9px 12px 9px 0;border-bottom:1px solid var(--line);vertical-align:top;color:var(--ink)}
+tr:last-child td{border-bottom:none}
+td.m{color:var(--muted)}
+a{color:var(--accent);text-decoration:none;font-weight:500}
+a:hover{text-decoration:underline}
+.ph{background:var(--amber-soft);border-radius:3px;padding:0 3px}
+.tl{display:grid;grid-template-columns:repeat(5,1fr);gap:0;margin-top:4px}
+.tl div{border-top:3px solid var(--accent);padding:8px 10px 0 0}
+.tl div.later{border-top-color:#c7cdd8}
+.tl b{display:block;color:var(--ink);font-size:14px}
+.tl span{font-size:13px;color:var(--muted)}
+.brief{display:flex;gap:18px;align-items:center}
+.brief .when{font-weight:600;color:var(--ink)}
+</style>
+</head>
+<body>
+<div class="mockbar"><b>Mock-up for the case study</b> · Based on a release hub I built at Lyric · Content from the case brief and the helper's reviewed drafts <a href="../">← Back to the slides</a><span>Not a real CloudTalk tool</span></div>
+<header><b>Release Preview Hub</b><span class="crumb">/ Upcoming releases / Insights replaces Stats</span></header>
+<main>
+  <div class="title"><h1>Insights replaces Stats</h1><span class="chip amber">In review · 7 open questions</span><span class="meta">Product owner: PM · Education: Vidya</span></div>
+
+  <div class="grid">
+    <div class="card span2">
+      <h2>What's changing</h2>
+      <p>Reports move from Analytics &gt; Stats to <b>Insights</b>. Filters move to a side panel. Three reports are renamed. Agent activity export and Stats switch off.</p>
+      <p>New: Missed call trends, dashboards that refresh every 60 seconds, and custom dashboards on the top plan.</p>
+    </div>
+    <div class="card">
+      <h2>Customer impact</h2>
+      <p>Admins and supervisors look in a new place and see new report names.</p>
+      <p>Export users must move to a CSV in Settings before 15 April.</p>
+      <p style="color:var(--muted)">Agents are not affected.</p>
+    </div>
+
+    <div class="card span3">
+      <h2>Dates</h2>
+      <div class="tl">
+        <div><b>1 Feb</b><span>Beta: 200 companies</span></div>
+        <div><b>1 Mar</b><span>Insights for all 4,000; Stats behind a toggle</span></div>
+        <div><b>15 Mar</b><span>Custom dashboards: 600 top-plan companies</span></div>
+        <div><b>15 Apr</b><span>Stats and Agent activity export switch off</span></div>
+        <div class="later"><b>End of June</b><span>Stats switches off for the 40 biggest accounts</span></div>
+      </div>
+    </div>
+
+    <div class="card span3">
+      <h2>Who's affected and what they need to do</h2>
+      <table>
+        <tr><th style="width:26%">Customers</th><th style="width:16%">How many</th><th>What they need to do</th><th style="width:18%">By</th></tr>
+        <tr><td>Reporting admins and supervisors</td><td>1,800 companies opened Stats in 30 days</td><td>Find their reports in Insights; learn the new names</td><td>1 Mar</td></tr>
+        <tr><td>Agent activity export users</td><td>300 companies</td><td>Switch to the CSV export in Settings</td><td>15 Apr</td></tr>
+        <tr><td>Biggest accounts</td><td>40 accounts</td><td>Know their own Stats deadline</td><td>End of June</td></tr>
+        <tr><td>Top-plan companies</td><td>600 companies</td><td>Optional: set up custom dashboards</td><td>From 15 Mar</td></tr>
+        <tr><td>Beta companies</td><td>200 companies</td><td>Already in Insights; may have seen different names</td><td>1 Feb</td></tr>
+      </table>
+    </div>
+
+    <div class="card span2">
+      <h2>Education materials</h2>
+      <table>
+        <tr><th>Material</th><th>For</th><th>Status</th></tr>
+        <tr><td><a href="../outputs/cs-briefing.html">CS and Support briefing</a></td><td class="m">Support, CS</td><td><span class="chip blue">Reviewed draft</span> Unconfirmed items marked</td></tr>
+        <tr><td><a href="../outputs/article.html">Help article: find a report</a></td><td class="m">Customers, AI assistant</td><td><span class="chip amber">Blocked</span> Queue name, date-range steps</td></tr>
+        <tr><td><a href="../outputs/user-guide-updates.html">User guide updates</a></td><td class="m">Customers</td><td><span class="chip amber">Blocked</span> Same checks as the article</td></tr>
+        <tr><td><a href="../outputs/customer-emails.html">Customer emails (3)</a></td><td class="m">Reporting users, export users, 40 accounts</td><td><span class="chip amber">Waiting on PM</span> Dates, CSV, 40 accounts</td></tr>
+        <tr><td><a href="../outputs/video-script.html">Video script</a></td><td class="m">Customers</td><td><span class="chip grey">On hold</span> Until names are final</td></tr>
+        <tr><td><a href="../help/">In-product help</a></td><td class="m">Customers in Insights</td><td><span class="chip grey">Proposed</span> Mock-up</td></tr>
+        <tr><td>Onboarding tours (2)</td><td class="m">New customers</td><td><span class="chip grey">Not started</span></td></tr>
+      </table>
+    </div>
+
+    <div class="card">
+      <h2>Talking points for Sales</h2>
+      <p>Custom dashboards are for the top plan only, from 15 March.</p>
+      <p style="color:var(--muted)">No steps yet: guide to follow after launch.</p>
+      <h2 style="margin-top:18px">Pre-release briefing</h2>
+      <div class="brief"><span class="when"><span class="ph">[Date: to schedule]</span>, before 1 Feb</span></div>
+      <p style="color:var(--muted);margin-top:6px">Questions raised in the briefing are added below and followed up here.</p>
+    </div>
+
+    <div class="card span3">
+      <h2>Open questions</h2>
+      <table>
+        <tr><th style="width:44%">Question</th><th style="width:22%">Owner</th><th>Blocks</th></tr>
+        <tr><td>New name for Queue stats: "Queue overview" or "Queues"?</td><td>Check in the released product</td><td>Article, guide, emails 1 and 3, video</td></tr>
+        <tr><td>Exact steps to set the date range in the new side panel</td><td>Check in the released product</td><td>Article, guide, video</td></tr>
+        <tr><td>Where the CSV export is in Settings, and from when</td><td>PM; check in the product</td><td>Email 2, CSV how-to</td></tr>
+        <tr><td>40 accounts: how they keep Stats, whether the export stays, exact June date</td><td>PM</td><td>Email 3, account-manager briefing</td></tr>
+        <tr><td>Which report now holds the hourly call heatmap</td><td>Check in the released product</td><td>Article "Removed" table</td></tr>
+        <tr><td>Who can use the Use old Stats toggle, and where it is</td><td>Engineering or QA</td><td>Article note, emails</td></tr>
+        <tr><td>Confirm 1 Feb, 1 Mar and 15 Mar</td><td>PM</td><td>All emails</td></tr>
+      </table>
+    </div>
+  </div>
+</main>
+</body>
+</html>

@@ -1,0 +1,84 @@
+# Shared analysis: Stats moves to Insights
+
+Drafts requested: help article only (`article.md`).
+
+## 1. Sources
+
+| # | Source | Written by | Order or date |
+|---|---|---|---|
+| S1 | Jira ticket INS-412 | Not stated (ticket author unknown; not identified as the product manager) | First. No calendar date given. |
+| S2 | Slack message about the final build | The designer | Posted two days after S1. Newer than S1. |
+| S3 | Current help article, "How to find a report in Stats" | Not stated | Third in file order, but it describes the product before this release. It is the text to update, not evidence about the new release. |
+
+## 2. Facts
+
+| # | Claim | Source | Type | Status |
+|---|---|---|---|---|
+| F1 | Reporting moves from **Analytics > Stats** to a new **Insights** item in the left menu. | S1 | path | needs confirmation (ticket only; confirm in released product) |
+| F2 | "Call log summary" is renamed "Call overview". | S1 | name | needs confirmation (ticket only) |
+| F3 | "Agent performance" is renamed "Team performance". | S1 | name | needs confirmation (ticket only) |
+| F4 | "Queue stats" is renamed "Queue overview". | S1 | name | **in conflict** with F5 |
+| F5 | In the final build, the report is called "Queues". | S2 | name | **in conflict** with F4 |
+| F6 | The old name of the queue report is "Queue stats". | S1, S3 | name | needs confirmation (old name; two sources agree, but it is the pre-release product) |
+| F7 | Insights is for all companies. | S1 | audience | needs confirmation (product manager owns audience) |
+| F8 | Insights starts on 1 March. | S1 | date | needs confirmation (product manager owns dates) |
+| F9 | Dashboards refresh every 60 seconds. | S1 | behaviour | needs confirmation (Engineering or QA). Scope is "dashboards"; the ticket does not say this applies to reports. |
+| F10 | Report data updates every hour. | S3 | behaviour | needs confirmation. Describes reports in the old Stats. No input says whether this still holds in Insights. |
+| F11 | Admins can switch back to the old Stats with a toggle. | S1 | behaviour, audience | needs confirmation (audience: product manager; behaviour: Engineering or QA) |
+| F12 | The toggle is labelled "Use old Stats". | S1 | name | needs confirmation (confirm in released product) |
+| F13 | The toggle is available until 15 April. | S1 | date | needs confirmation (product manager) |
+| F14 | Old step: "Go to Analytics > Stats." | S3 | steps | replaced by F1 (needs confirmation) |
+| F15 | Old step: "Choose a report" from the three report names. | S3 | steps | needs confirmation (names change: F2 to F5) |
+| F16 | Old step: "Set the date range and click Apply." | S3 | steps | needs confirmation. The layout changed and no input gives the new steps. |
+
+No fact is **confirmed**. No input comes from checking the released product, and no input is identified as coming from the product manager.
+
+## 3. Audiences
+
+| Audience | How affected | By when | Source |
+|---|---|---|---|
+| All users who open reports, in all companies | New menu location (Insights) and three renamed reports | 1 March | S1 |
+| Admins | Can switch back to the old Stats with the toggle | Until 15 April | S1 |
+| Users who search the help center or ask the in-product AI assistant with old names | Need old names mapped to new names | From 1 March | S3 (old names), style rule |
+
+Overlap: admins are also report users. They get the new Insights on 1 March like everyone else, plus the option to switch back until 15 April. Non-admin users have no stated way to switch back.
+
+## 4. Dates
+
+| Date | Applies to | Source | Status |
+|---|---|---|---|
+| 1 March | All companies: Insights replaces Stats | S1 | needs confirmation |
+| 15 April | Admins only: last day (or end) of the "Use old Stats" toggle | S1 | needs confirmation. "Until 15 April" does not say whether 15 April is included. |
+| Two days after S1 | When the designer reported "Queues" | S2 | relative date only |
+
+No year is given for either date.
+
+## 5. Conflicts
+
+| # | Conflict | Side A | Side B | Who must settle it |
+|---|---|---|---|---|
+| C1 | New name of the "Queue stats" report | "Queue overview" (S1, Jira ticket, earlier) | "Queues" (S2, designer, two days later, says "in the final build") | Check the released product. S2 is newer, but per the verification rules that does not settle it. |
+
+No other conflicts. F9 (dashboards, 60 seconds) and F10 (reports, every hour) do not disagree as written, because they describe different things. They become a conflict only if Insights reports count as dashboards; see Missing information.
+
+## 6. Missing information
+
+What a customer would need that no input gives:
+
+- The new name of the queue report (C1).
+- Whether reports in Insights still use a date range and an **Apply** button (F16).
+- How often report data updates in Insights. The ticket gives a rate for dashboards only.
+- Where the **Use old Stats** toggle is and how an admin turns it on or off.
+- Whether switching back affects only that admin or the whole company.
+- What happens on or after 15 April (for example, whether old Stats is removed).
+- Whether "all companies" includes every plan or region.
+- Screenshots of the new **Insights** menu item and report list.
+
+## 7. What the inputs cannot tell us
+
+- A product manager decision on the queue report name, the 1 March date, the audience or the 15 April end date. None was supplied.
+- A check of the released product. S2 reports the final build second-hand; it is not a check by the reviewer.
+- Whether INS-412 was updated after the designer's message.
+- Engineering or QA confirmation of any refresh rate.
+- Release notes or a release overview for this change.
+- Whether other help articles, in-product tours or Support guides already mention Insights or any of the new names.

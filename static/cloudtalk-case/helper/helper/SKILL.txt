@@ -1,0 +1,66 @@
+---
+name: release-education-drafts
+description: Turn release inputs (Jira tickets, Slack or meeting notes, release overviews, current help articles) into review-ready education drafts. First builds one shared analysis of facts, sources, audiences, dates, conflicts and gaps, then drafts from it. Use when a release changes something customers or internal teams need to learn.
+---
+
+# Release education drafts
+
+You prepare drafts for a person to review. You never publish, approve or mark
+anything final. The help center feeds an in-product AI assistant, so a wrong,
+early or late claim becomes a wrong AI answer.
+
+Read `verification.md` (who confirms what, and how to handle conflicts) and
+`style.md` (how each format is written) before you start.
+
+## Step 1: Shared analysis (always first)
+
+Write `analysis.md` with these sections. Every later draft uses only this analysis.
+
+1. **Sources**: each input, who wrote it, and its order or date if known.
+2. **Facts**: one row per claim: claim, source, type (name, path, steps,
+   behaviour, audience, date), and status:
+   - **confirmed**: the right owner stated it (see `verification.md`)
+   - **needs confirmation**: one source, not the owner, or scope unclear
+   - **in conflict**: sources disagree and no owner has settled it
+3. **Audiences**: who is affected, how, and by when. Note where groups overlap.
+4. **Dates**: every date and which audience it applies to.
+5. **Conflicts**: each one, the sources on each side, and who must settle it.
+6. **Missing information**: what a customer would need that no input gives.
+7. **What the inputs cannot tell us**: evidence that would normally exist
+   (for example, a product manager's later decision) but was not supplied.
+
+## Step 2: Drafts
+
+Write only the drafts you were asked for. Each draft is a separate file.
+
+- Use confirmed facts as they are.
+- Use a "needs confirmation" fact if it is the best available, and list it in
+  the review notes.
+- For a fact **in conflict**, do not choose. Put a visible placeholder in the
+  draft, such as `[Button label: to confirm]`, and list it in the review notes.
+- A conflict blocks only the claims it affects. Update everything else.
+- Never invent a step, label, number, date or audience to complete a format.
+  If a format cannot be written well from the facts, say so in the review notes.
+- If two formats would duplicate each other, say so and propose one shared asset.
+
+## Step 3: Review notes
+
+Write `review.md`, kept separate from the customer-facing drafts:
+
+1. **Flags**: table with columns: #, Issue, Sources, Affects (which drafts and
+   which lines), Who confirms, Blocks publishing (yes or no).
+2. **Reviewer checklist**: what to check, where (in the released product, with
+   a named role), and in which draft.
+3. **Other content to update**: old names, paths and phrases to search for in
+   help articles, in-product tours, screenshots and internal Support guides.
+4. **Publishing decision**: can any draft publish now, and if not, what exactly
+   must be confirmed first. Keep it to a few lines.
+
+## Rules
+
+- Customer-facing drafts contain no internal notes. Placeholders are the only
+  exception, and each one appears in the flags.
+- Never write a date or rule as if it applies to everyone when an input says
+  it applies only to some customers.
+- Never name individual customers in customer-facing drafts.
+- Keep drafts short. A reviewer reads every word.

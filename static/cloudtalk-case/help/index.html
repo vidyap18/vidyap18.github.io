@@ -1,0 +1,106 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>In-product help (mock-up) · Vidya Patil</title>
+<style>
+@font-face{font-family:Inter;src:url(/fonts/inter-cv/inter-latin-400-normal.woff2) format("woff2");font-weight:400}
+@font-face{font-family:Inter;src:url(/fonts/inter-cv/inter-latin-500-normal.woff2) format("woff2");font-weight:500}
+@font-face{font-family:Inter;src:url(/fonts/inter-cv/inter-latin-600-normal.woff2) format("woff2");font-weight:600}
+@font-face{font-family:Inter;src:url(/fonts/inter-cv/inter-latin-700-normal.woff2) format("woff2");font-weight:700}
+:root{--ink:#111827;--body:#374151;--muted:#6b7280;--line:#e5e7eb;--soft:#f6f7f9;--accent:#0527ff;--accent-soft:#e8ebff;--amber:#b54708;--amber-soft:#fef0c7}
+*{box-sizing:border-box}
+html,body{height:100%}
+body{margin:0;font-family:Inter,ui-sans-serif,system-ui,sans-serif;color:var(--body);font-size:14.5px;line-height:1.45;display:flex;flex-direction:column;background:#fff}
+.mockbar{background:#111827;color:#fff;font-size:12.5px;padding:7px 20px;display:flex;gap:16px;align-items:center;flex:none}
+.mockbar a{color:#c7d0ff}
+.mockbar span{margin-left:auto;color:#9ca3af}
+.app{flex:1;display:flex;min-height:0}
+nav{width:200px;flex:none;background:#f9fafb;border-right:1px solid var(--line);padding:18px 12px}
+nav .prod{font-weight:700;color:var(--ink);padding:0 10px 16px;font-size:14px}
+nav a{display:block;padding:8px 10px;border-radius:7px;color:var(--body);text-decoration:none;margin-bottom:2px}
+nav a.on{background:var(--accent-soft);color:var(--accent);font-weight:600}
+.main{flex:1;min-width:0;overflow:auto;padding:22px 30px}
+.top{display:flex;align-items:center;gap:12px;margin-bottom:16px}
+.top h1{font-size:24px;color:var(--ink);margin:0}
+.helpbtn{margin-left:auto;font:inherit;font-weight:600;color:var(--accent);background:#fff;border:1.5px solid var(--accent);border-radius:8px;padding:7px 14px;cursor:pointer}
+.helpbtn.on{background:var(--accent);color:#fff}
+.banner{display:flex;align-items:center;gap:14px;background:var(--accent-soft);border-radius:10px;padding:12px 16px;margin-bottom:18px;color:var(--ink)}
+.banner button{font:inherit;font-weight:600;color:var(--accent);background:none;border:none;cursor:pointer;padding:0;text-decoration:underline}
+.banner .x{margin-left:auto;color:var(--muted);font-size:13px}
+.reports{display:grid;grid-template-columns:repeat(2,1fr);gap:12px;max-width:760px}
+.rep{border:1px solid var(--line);border-radius:10px;padding:14px 16px}
+.rep b{color:var(--ink);font-size:15.5px}
+.rep p{margin:4px 0 0;font-size:13.5px;color:var(--muted)}
+.new{font-size:11px;font-weight:700;color:var(--accent);background:var(--accent-soft);border-radius:4px;padding:1px 6px;margin-left:6px;vertical-align:2px}
+.ph{background:var(--amber-soft);border-radius:3px;padding:0 3px}
+.filters{font-size:13px;color:var(--muted);margin:18px 0 8px}
+aside{width:390px;flex:none;border-left:1px solid var(--line);background:#fff;display:none;flex-direction:column;min-height:0;box-shadow:-6px 0 18px rgba(16,24,40,.06)}
+aside.on{display:flex}
+.ah{display:flex;align-items:center;padding:14px 18px;border-bottom:1px solid var(--line)}
+.ah b{color:var(--ink);font-size:15px}
+.ah button{margin-left:auto;border:none;background:none;font-size:18px;color:var(--muted);cursor:pointer}
+.ab{padding:16px 18px;overflow:auto;flex:1}
+.ab input{width:100%;font:inherit;border:1px solid #d0d5dd;border-radius:8px;padding:9px 12px}
+.ab input:focus{outline:2px solid var(--accent-soft);border-color:var(--accent)}
+.hint{font-size:12.5px;color:var(--muted);margin:6px 0 14px}
+.sug a{display:block;padding:9px 0;border-bottom:1px solid var(--line);color:var(--accent);text-decoration:none;font-weight:500;cursor:pointer}
+.res{border:1px solid var(--line);border-radius:10px;padding:12px 14px;margin-bottom:10px}
+.res b{color:var(--ink)}
+.art h3{font-size:17px;color:var(--ink);margin:4px 0 8px}
+.art ol{padding-left:20px;margin:6px 0 12px}
+.art li{margin-bottom:5px}
+.art table{border-collapse:collapse;width:100%;font-size:13.5px;margin:6px 0 12px}
+.art th{text-align:left;font-size:11px;letter-spacing:.06em;text-transform:uppercase;color:var(--muted);border-bottom:1px solid var(--ink);padding:5px 8px 5px 0}
+.art td{border-bottom:1px solid var(--line);padding:6px 8px 6px 0;color:var(--ink)}
+.back{font-size:13px;color:var(--accent);cursor:pointer;margin-bottom:8px;display:inline-block}
+.full{display:block;margin-top:8px;color:var(--accent);font-weight:600;text-decoration:none}
+.note{font-size:12.5px;color:var(--muted);margin-top:10px}
+</style>
+</head>
+<body>
+<div class="mockbar"><b>Mock-up for the case study</b> · Proposed in-product help · Help text comes from the reviewed help article <a href="../">← Back to the slides</a><span>Not CloudTalk's interface</span></div>
+<div class="app">
+  <nav>
+    <div class="prod">Phone system</div>
+    <a>Dashboard</a><a>Calls</a><a>Contacts</a><a class="on">Insights</a><a>Settings</a>
+  </nav>
+  <div class="main">
+    <div class="top"><h1>Insights</h1><button class="helpbtn" id="hb">? Find a report</button></div>
+    <div class="banner"><span><b>Looking for Stats?</b> Reports have moved here, and some have new names.</span><button data-go="map">See old and new names</button><span class="x">Until 15 April</span></div>
+    <div class="reports">
+      <div class="rep"><b>Call overview</b><p>Was "Call log summary"</p></div>
+      <div class="rep"><b>Team performance</b><p>Was "Agent performance"</p></div>
+      <div class="rep"><b class="ph">[Queue report name: to confirm]</b><p>Was "Queue stats"</p></div>
+      <div class="rep"><b>Missed call trends</b><span class="new">New</span><p>Content to confirm with Product</p></div>
+    </div>
+    <p class="filters">Filters are in the side panel of each report.</p>
+  </div>
+  <aside id="panel">
+    <div class="ah"><b>Help</b><button id="close" aria-label="Close">×</button></div>
+    <div class="ab" id="ab"></div>
+  </aside>
+</div>
+<script>
+var MAP=[["Analytics > Stats","Insights"],["Call log summary","Call overview"],["Agent performance","Team performance"],["Queue stats","<span class='ph'>[Queue report name: to confirm]</span>"],["Agent activity export","CSV export in Settings"],["Hourly call heatmap","<span class='ph'>[Report name: to confirm]</span>"]];
+var FULL="<a class='full' href='../outputs/article.html'>Open the full article in the help center ↗</a>";
+function home(){return "<input id='q' placeholder='Search help, e.g. Queue stats' autocomplete='off'><p class='hint'>Old report names find the new ones.</p><div id='out'></div><div class='sug' id='sug'><a data-go='find'>How to find a report in Insights</a><a data-go='map'>Old and new report names</a><a data-go='back'>Switch back to Stats (until 15 April)</a></div>"}
+var VIEWS={
+ find:"<span class='back' data-go='home'>← Help</span><div class='art'><h3>How to find a report in Insights</h3><ol><li>In the left menu, click <b>Insights</b>.</li><li>Choose a report, such as <b>Call overview</b>, <b>Team performance</b> or <span class='ph'>[Queue report name: to confirm]</span>.</li><li><span class='ph'>[Steps to set the date range in the side panel: to confirm]</span></li></ol></div>"+FULL,
+ map:"<span class='back' data-go='home'>← Help</span><div class='art'><h3>Old and new report names</h3><table><tr><th>Old</th><th>Now</th></tr>"+MAP.map(function(r){return "<tr><td>"+r[0]+"</td><td><b>"+r[1]+"</b></td></tr>"}).join("")+"</table></div>"+FULL,
+ back:"<span class='back' data-go='home'>← Help</span><div class='art'><h3>Switch back to Stats</h3><p>Admins can switch back with the <b>Use old Stats</b> toggle. Stats switches off on 15 April for most companies, and at the end of June for some.</p><p class='note'>Toggle location and who can use it: to confirm.</p></div>"+FULL
+};
+var ab=document.getElementById('ab'),panel=document.getElementById('panel'),hb=document.getElementById('hb');
+function show(v){panel.classList.add('on');hb.classList.add('on');ab.innerHTML=v==='home'?home():VIEWS[v];if(v==='home')wire();}
+function wire(){var q=document.getElementById('q');q.addEventListener('input',function(){var t=q.value.trim().toLowerCase(),o=document.getElementById('out'),s=document.getElementById('sug');if(!t){o.innerHTML='';s.style.display='';return}
+ var hits=MAP.filter(function(r){return r[0].toLowerCase().indexOf(t)>-1||r[1].toLowerCase().indexOf(t)>-1});s.style.display='none';
+ o.innerHTML=hits.length?hits.map(function(r){return "<div class='res'><b>"+r[0]+"</b> is now <b>"+r[1]+"</b><a class='full' data-go='find' style='font-size:13px'>How to find a report →</a></div>"}).join(""):"<div class='res'>No match. <a data-go='find' style='cursor:pointer'>How to find a report →</a></div>";});q.focus();}
+document.addEventListener('click',function(e){var g=e.target.closest('[data-go]');if(g){e.preventDefault();show(g.dataset.go);}});
+hb.onclick=function(){panel.classList.contains('on')?(panel.classList.remove('on'),hb.classList.remove('on')):show('home')};
+document.getElementById('close').onclick=function(){panel.classList.remove('on');hb.classList.remove('on')};
+var h=location.hash.slice(1);if(h==='search'){show('home');var q=document.getElementById('q');q.value='queue stats';q.dispatchEvent(new Event('input'));}else if(VIEWS[h]||h==='home')show(h);
+</script>
+</body>
+</html>

@@ -1,0 +1,62 @@
+# Review notes: Insights replaces Stats
+
+For the reviewer. Not customer-facing. Facts (F) and conflicts (C) refer to analysis.md.
+
+## 1. Flags
+
+| # | Issue | Sources | Affects | Who confirms | Blocks publishing |
+|---|---|---|---|---|---|
+| 1 | **New name for Queue stats is in conflict (C1).** "Queue overview" (Jira INS-412) vs "Queues" (designer, two days later, "final build"). The designer message is newer but is not confirmation. Placeholder used everywhere | S1, S2 | article.md step 2 and Renamed row 4; user-guide-updates.md row 3; customer-emails.md Emails 1 and 3 renamed list; video-script.md row 5; cs-briefing.md | Check the released product | **Yes** |
+| 2 | **Date-range step may no longer work.** Filters move to a side panel; the only steps we have are from the old Stats article. Step 3 combines both and is unverified, including the **Apply** button | S3, S4 | article.md step 3; user-guide-updates.md rows 2 and 4; video-script.md row 6 | Check the released product | **Yes** |
+| 3 | **40 biggest accounts: details missing.** PM confirms Stats until the end of June. Not stated: whether it works through the **Use old Stats** toggle, whether "Agent activity export" also stays, the exact day, and which accounts. Email 3 assumes the toggle and has a date placeholder. Email 2 and the article say the export ends on 15 April, which may be wrong for these accounts | S1, S4, S5 | customer-emails.md Email 3 ("What to do"), Email 2 (if any of the 300 are among the 40); article.md note; cs-briefing.md; video-script.md row 8 | Product manager | **Yes** (Email 3; Email 2 for overlapping accounts) |
+| 4 | **CSV export in Settings: location and start date not given.** Email 2 tells 300 companies to switch before 15 April; if the export isn't available yet, or isn't where we say, they can't act | S4 | customer-emails.md Email 2; article.md Removed row 1; user-guide-updates.md row 6; cs-briefing.md | Check the released product (location); product manager (start date) | **Yes** (Email 2). Article row can be cut instead |
+| 5 | **Hourly call heatmap: target report not named**, and no date | S4 | article.md Removed row 2; user-guide-updates.md row 7; cs-briefing.md | Check the released product | No. Fill the placeholder or cut the row |
+| 6 | **Refresh rate scope.** Dashboards refresh every 60 seconds (ticket, overview). No input gives the report refresh rate. I removed the old line "Report data updates every hour" from the article rather than keep a claim that may be wrong | S1, S3, S4 | article.md line after the steps; customer-emails.md Emails 1 and 3; video-script.md row 7; user-guide-updates.md row 5; cs-briefing.md | Engineering or QA | No |
+| 7 | **Other names are hints only:** **Insights**, **Call overview**, **Team performance**, **Use old Stats**, **Settings**. Sources agree, but no one has checked the released product. The glossary is empty | S1, S4 | All drafts | Check the released product | No |
+| 8 | **Toggle details missing:** where it is, whether supervisors see it (ticket says admins), whether it switches one user or the whole company | S1 | article.md note; Emails 1 and 3; video-script.md row 8; cs-briefing.md | Engineering or QA (permission); check the released product (location) | No |
+| 9 | **Dates 1 Feb, 1 March and 15 March are not from the PM.** The release overview has no named author. 1 March is in Email 1 and Email 3 subject and body | S1, S4 | customer-emails.md Emails 1 and 3; cs-briefing.md | Product manager | No (confirm before sending emails) |
+| 10 | **Public mention of the end-of-June exception.** The article and video say "for most companies" to avoid giving 15 April as everyone's date. PM may prefer different wording, or to tell those accounts only directly | S5 | article.md note; video-script.md row 8 | Product manager | No |
+| 11 | **Beta companies (200) already use Insights.** Email 1 says reports "are moving on 1 March", which doesn't describe their change. They may also have learned a different queue report name in beta | S4 | customer-emails.md Email 1 audience | Product manager | No (exclude them or send a variant) |
+| 12 | **Not drafted: "Missed call trends" and custom dashboards.** No input says what the report shows or when it arrives, or how to use custom dashboards. I left both out of the article and wrote no top-plan email: it could only say "coming 15 March" with nothing to do | S4 | article.md; user-guide-updates.md last two rows; customer-emails.md | Product manager; check the released product | No |
+| 13 | **User guide not supplied, and it would duplicate the article.** Section names are placeholders. The steps section would repeat the article. Proposal: keep one shared asset (the article's steps and Renamed table) and have the user guide link to it or reuse it | — | user-guide-updates.md; article.md | Docs owner | No |
+| 14 | **"Contact Support" is not from the inputs.** No input names a help channel; the emails use a generic line | — | customer-emails.md, all three "Need help?" | Support lead | No |
+
+## 2. Reviewer checklist
+
+| Check | Where and who | Draft |
+|---|---|---|
+| **Insights** appears in the left menu | Released product, signed in as an admin and as a supervisor (writer or QA) | article.md step 1; Emails 1, 3; video rows 1–2 |
+| Exact names of the three renamed reports, especially the queue report | Released product, Insights report list (writer or QA) | article.md step 2 and Renamed table; user guide row 3; Emails 1, 3; video rows 3–5; CS briefing |
+| How to set the date range: side panel, field names, **Apply** button | Released product, any report (writer or QA) | article.md step 3; user guide rows 2, 4; video row 6 |
+| **Use old Stats** label, location, who sees it, scope | Released product as admin and supervisor (writer or QA); Engineering or QA for permission | article.md note; Emails 1, 3; video row 8; CS briefing |
+| CSV export: where in **Settings**, its label, available from when | Released product as admin (writer or QA); product manager for the date | Email 2; article.md Removed row 1; user guide row 6 |
+| Which report holds the hourly call heatmap data | Released product (writer or QA) | article.md Removed row 2; user guide row 7; CS briefing |
+| Dashboard refresh is 60 seconds; report refresh rate | Engineering or QA | article.md; Emails 1, 3; video row 7; user guide row 5 |
+| 1 Feb, 1 March, 15 March; 40-account details and list; beta handling; public wording of the June exception | Product manager | Emails 1–3; article.md note; video row 8; CS briefing |
+| Overlap between the 40 accounts, 300 export users and 200 beta companies | CS or whoever builds the email lists | Emails 1–3 |
+
+## 3. Other content to update
+
+Search for these old names, paths and phrases:
+
+- "Stats", "Analytics > Stats", "Analytics"
+- "How to find a report in Stats" (old title; keep the old phrase findable)
+- "Call log summary", "Agent performance", "Queue stats"
+- "Agent activity export", "Hourly call heatmap"
+- "updates every hour", "every hour"
+- Later: "Use old Stats" after 15 April (and again after the end of June)
+
+Where:
+
+- About 30 help articles that mention Stats
+- 2 onboarding tours
+- Screenshots of the Analytics menu, Stats pages and report lists
+- Support's internal guides
+
+## 4. Publishing decision
+
+Nothing can publish now. Every draft with a placeholder must have it filled or the line cut first.
+
+- **Article, user guide, video:** need flags 1 and 2 settled in the released product. Publish the article when Insights reaches customers (1 March, once confirmed). Published earlier, the AI assistant would send most companies to a menu they don't have yet.
+- **Email 1:** flags 1 and 9. **Email 2:** flag 4, and flag 3 for any overlapping accounts. **Email 3:** flags 1, 3 and 9.
+- **CS briefing:** internal. It marks every unconfirmed item, so it can go to CS once the reviewer accepts it.

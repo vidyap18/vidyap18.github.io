@@ -1,0 +1,89 @@
+# Targeted customer emails: Insights replaces Stats
+
+Three emails, one audience each. The audience line is for targeting and is not part of the email.
+
+---
+
+## Email 1: Reporting users
+
+**Audience:** Admins and supervisors at companies that use reporting. Excludes the companies that keep Stats until the end of June (Email 3).
+
+**Subject:** Your reports are moving to Insights on 1 March
+
+Hello,
+
+You're receiving this because you're an admin or supervisor, and your team uses reports.
+
+**What changes**
+
+On 1 March, reports move from Analytics > Stats to **Insights** in the left menu. Filters move to a side panel. Three reports have new names:
+
+- Call log summary is now **Call overview**.
+- Agent performance is now **Team performance**.
+- Queue stats is now **[Queue report name: to confirm]**.
+
+Dashboards now refresh every 60 seconds.
+
+**What to do**
+
+From 1 March, open **Insights** in the left menu to find your reports. Admins can switch back to Stats with the **Use old Stats** toggle until 15 April. On 15 April, Stats switches off.
+
+**Need help?**
+
+See "How to find a report in Insights" in the help center, or contact Support.
+
+---
+
+## Email 2: Agent activity export users
+
+**Audience:** Admins and supervisors at companies that used Agent activity export in the last 30 days.
+
+**Subject:** Agent activity export switches off on 15 April
+
+Hello,
+
+You're receiving this because your company used **Agent activity export** recently.
+
+**What changes**
+
+On 15 April, **Agent activity export** switches off. Its data moves to a CSV export in **Settings**.
+
+**What to do**
+
+Before 15 April, use the CSV export in **Settings** for this data.
+
+**Need help?**
+
+See "How to find a report in Insights" in the help center, or contact Support.
+
+---
+
+## Email 3: Companies that keep Stats until the end of June
+
+**Audience:** The 40 accounts that keep Stats until the end of June.
+
+**Subject:** Your reports are moving to Insights, and you keep Stats until the end of June
+
+Hello,
+
+You're receiving this because your company keeps access to Stats until the end of June.
+
+**What changes**
+
+On 1 March, reports move from Analytics > Stats to **Insights** in the left menu. Filters move to a side panel. Three reports have new names:
+
+- Call log summary is now **Call overview**.
+- Agent performance is now **Team performance**.
+- Queue stats is now **[Queue report name: to confirm]**.
+
+Dashboards now refresh every 60 seconds.
+
+**What to do**
+
+From 1 March, open **Insights** in the left menu to find your reports. Admins can switch back to Stats with the **Use old Stats** toggle until the end of June.
+
+**Agent activity export** switches off on **[Date for your company: to confirm]**. Its data moves to a CSV export in **Settings**.
+
+**Need help?**
+
+See "How to find a report in Insights" in the help center, or contact Support.

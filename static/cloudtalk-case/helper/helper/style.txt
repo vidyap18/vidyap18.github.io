@@ -1,0 +1,36 @@
+# Style
+
+## All formats
+- Plain words, short sentences, present tense, active voice.
+- Labels exactly as users see them, in **bold**.
+- No customer names. No internal ticket numbers in customer-facing text.
+
+## Help article
+- Title starts with "How to" and names the task.
+- One action per numbered step, starting with a verb.
+- When names change, add a short "Renamed" table (old name, new name), because
+  users and the AI assistant still search with old names.
+- Dates and "only some customers" details go in a note, not in the steps.
+
+## User guide update
+- A list of sections to change: section, what changes, the new text or a
+  placeholder. Do not rewrite sections the release does not touch.
+
+## Customer Success briefing (internal)
+- What changes and when, who is affected, what to tell customers, likely
+  questions with answers, and what is still unconfirmed.
+
+## Targeted customer email
+- One audience per email. Subject line, why they are receiving it, what
+  changes for them, what to do and by when, where to get help.
+
+## Short video script
+- 60 seconds at most. Two columns: what is on screen, what is said.
+- Mark any on-screen label that is not confirmed.
+
+## Glossary: confirmed names
+Names confirmed in the released product. Use them exactly.
+
+| Name | Confirmed by | When |
+|---|---|---|
+| (none yet) | | |

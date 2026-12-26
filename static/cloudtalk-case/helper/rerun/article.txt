@@ -1,0 +1,16 @@
+# How to find a report in Insights
+
+1. In the left menu, click **Insights**.
+2. Choose a report: **Call overview**, **Team performance** or **[Queue report name: to confirm]**.
+3. Set the date range and click **Apply**.
+
+## Renamed
+
+| Old name | New name |
+|---|---|
+| **Analytics > Stats** | **Insights** |
+| **Call log summary** | **Call overview** |
+| **Agent performance** | **Team performance** |
+| **Queue stats** | **[Queue report name: to confirm]** |
+
+> **Note:** Reports moved from **Analytics > Stats** to **Insights** on 1 March. Admins can switch back to the old Stats with the **Use old Stats** toggle until 15 April.

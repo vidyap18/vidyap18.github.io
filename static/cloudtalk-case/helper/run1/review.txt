@@ -1,0 +1,47 @@
+# Review notes: How to find a report in Insights
+
+Internal. Not for publishing. Line numbers refer to `article.md`. Fact and conflict IDs (F, C) refer to `analysis.md`.
+
+## 1. Flags
+
+| # | Issue | Sources | Affects | Who confirms | Blocks publishing |
+|---|---|---|---|---|---|
+| 1 | Queue report name is in conflict: "Queue overview" (ticket) vs "Queues" (designer, two days later, "final build"). The draft uses the placeholder `[Queue report name: to confirm]`. (C1) | S1, S2 | article.md line 6 (step 2), line 18 (Renamed table) | Check in the released product | **Yes** |
+| 2 | Step 3 "Set the date range and click **Apply**" is carried over from the old Stats article. The layout changed and no input gives the new steps, so it may no longer work. (F16) | S3 | article.md line 7 | Check in the released product | **Yes** |
+| 3 | Menu path **Insights** and the names **Call overview** and **Team performance** come from the ticket only. (F1 to F3) | S1 | article.md lines 3, 5, 6, 15 to 17 | Check in the released product | No |
+| 4 | Refresh rates. The ticket says "dashboards" refresh every 60 seconds; it does not mention reports. "Report data updates every hour" is kept from the old article, and no input says whether it still holds in Insights. If Insights reports count as dashboards, the two lines contradict each other. (F9, F10) | S1, S3 | article.md line 9 | Engineering or QA | No (reviewer to accept or fix) |
+| 5 | Start date 1 March and audience "all companies" come from the ticket only. The draft does not say "all companies" but implies everyone gets Insights. (F7, F8) | S1 | article.md line 20 (note) | Product manager | No |
+| 6 | Toggle: admins only, label **Use old Stats**, until 15 April. All from the ticket only. The draft does not say where the toggle is, because no input does. "Until 15 April" does not say whether 15 April is included. (F11 to F13) | S1 | article.md line 20 (note) | Product manager (audience, date); check label in the released product | No |
+
+## 2. Reviewer checklist
+
+| Check | Where | Who | Draft |
+|---|---|---|---|
+| The left menu has an item labelled exactly **Insights**, and **Analytics** > **Stats** is gone for users who have not switched back | Released product, as a non-admin user | Technical writer or QA | article.md lines 3, 5, 15 |
+| The exact label of the queue report. Replace both placeholders with it. | Released product, Insights report list | Technical writer or QA | article.md lines 6, 18 |
+| The labels **Call overview** and **Team performance** | Released product, Insights report list | Technical writer or QA | article.md lines 6, 16, 17 |
+| Reports still have a date range and an **Apply** button. If not, rewrite step 3 from what you see. | Released product, any Insights report | Technical writer or QA | article.md line 7 |
+| How often report data and dashboards update in Insights | Ask Engineering or QA | Engineering or QA | article.md line 9 |
+| Insights reaches all companies on 1 March | Ask the product manager | Product manager | article.md line 20 |
+| Only admins get the toggle; its label is **Use old Stats**; it ends on 15 April (and whether that day is included) | Product manager for audience and date; released product (as an admin) for the label | Product manager; technical writer or QA | article.md line 20 |
+
+## 3. Other content to update
+
+Search help articles, in-product tours, screenshots and internal Support guides for:
+
+- "Analytics > Stats", "Analytics", "Stats" (as a page or menu name)
+- "Call log summary"
+- "Agent performance"
+- "Queue stats"
+- "Queue overview" and "Queues" (either may already appear in drafts or tours; only one will be right)
+- "updates every hour", "every hour", "hourly" (refresh claims)
+- Screenshots of the Analytics menu or the old report list
+
+## 4. Publishing decision
+
+`article.md` cannot publish yet. Two things must be checked in the released product first:
+
+1. The exact name of the queue report (flag 1). Then replace both placeholders.
+2. Whether step 3 (date range and **Apply**) still works in Insights (flag 2).
+
+Before 1 March, the product manager should also confirm the date, the audience and the toggle details (flags 5 and 6).

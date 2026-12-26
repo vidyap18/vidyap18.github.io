@@ -1,0 +1,104 @@
+# Shared analysis: Insights replaces Stats
+
+Every draft in this pack uses only this analysis. Inputs 1–3 are the core release inputs. Inputs 4 and 5 come from the case-study brief.
+
+## 1. Sources
+
+| # | Source | Who wrote it | Order or date |
+|---|---|---|---|
+| S1 | Jira ticket INS-412 | Not stated (ticket) | Before S2 |
+| S2 | Slack message | Designer | Two days after S1. Says "in the final build" |
+| S3 | Current help article "How to find a report in Stats" | Not stated (published help center) | Describes Stats before this release |
+| S4 | Release overview (case-study brief, includes usage data) | Not stated. Not said to be the product manager | No date |
+| S5 | Slack message | Product manager | No date. "Asked for more time" and "as planned" suggest it came after the plan in S1 and S4 |
+
+## 2. Facts
+
+| ID | Claim | Source | Type | Status |
+|---|---|---|---|---|
+| F1 | Reporting moves from Analytics > Stats to a new **Insights** item in the left menu | S1, S4 | path | needs confirmation (two sources agree, but neither is a check of the released product) |
+| F2 | Filters move to a side panel | S4 | steps | needs confirmation. No input gives the new steps |
+| F3 | Old steps: go to Analytics > Stats, choose a report, set the date range and click **Apply** | S3 | steps | Out of date for the path (F1). The date-range step may no longer work (F2), so it needs confirmation |
+| F4 | "Call log summary" becomes **Call overview** | S1 | name | needs confirmation |
+| F5 | "Agent performance" becomes **Team performance** | S1 | name | needs confirmation |
+| F6 | "Queue stats" becomes "Queue overview" (S1) or "Queues" (S2) | S1, S2 | name | **in conflict** (see C1) |
+| F7 | 3 of 8 reports are renamed | S4 (count matches S1) | name | needs confirmation. The other 5 report names are not given |
+| F8 | "Agent activity export" goes away. Its data moves to a CSV export in **Settings** | S4 | name, path | needs confirmation. Exact location in Settings and the date it becomes available are not given |
+| F9 | "Agent activity export" switches off on 15 April for everyone | S4 | date | needs confirmation (not from the PM). Unclear whether the 40 accounts in F17 keep it too |
+| F10 | "Hourly call heatmap" is merged into another report | S4 | name | needs confirmation. The report it moves into is not named. Date not given |
+| F11 | New report: "Missed call trends" | S4 | name | needs confirmation. Date and audience not given (not listed in the 1 Feb beta) |
+| F12 | Dashboards refresh every 60 seconds ("live dashboards, every minute instead of every hour" in S4) | S1, S4 | behaviour | needs confirmation (Engineering or QA). Scope is **dashboards**, not reports |
+| F13 | Report data updates every hour | S3 | behaviour | needs confirmation. No input says whether this is still true for reports in Insights |
+| F14 | Custom dashboards on 15 March, top plan only (600 companies) | S4 | audience, date | needs confirmation (PM) |
+| F15 | Admins can switch back with the **Use old Stats** toggle | S1 | name, behaviour (permission) | needs confirmation (label: released product; who can use it: Engineering or QA). Location not given |
+| F16 | The toggle works, and Stats stays on, until 15 April | S1, S4, S5 | date | **confirmed** by the PM (S5) for everyone except the 40 accounts in F17. S1 and S4 said "everyone"; the PM narrowed it |
+| F17 | The 40 biggest accounts keep Stats until the end of June | S5 | audience, date | **confirmed** (PM). Not stated: how they keep it (toggle or otherwise), whether "Agent activity export" is included, the exact day, which accounts |
+| F18 | Insights for all companies (4,000) on 1 March, Stats behind a toggle | S1, S4 | audience, date | needs confirmation (PM). Sources agree |
+| F19 | Beta on 1 Feb for 200 opted-in companies: new navigation, renamed reports, live dashboards | S4 | audience, date | needs confirmation (PM) |
+| F20 | Admins and supervisors use reporting. Agents don't | S4 | audience | needs confirmation (usage data, not the PM) |
+| F21 | In the last 30 days, 1,800 companies opened Stats and 300 used "Agent activity export". 160 "How do I find a report?" tickets last month | S4 | audience (data) | Usable for targeting. Not for customer text |
+| F22 | About 30 help articles, 2 onboarding tours and several Support guides mention Stats | S4 | content scope | needs confirmation (count) |
+
+## 3. Audiences
+
+| Audience | How they are affected | By when |
+|---|---|---|
+| Admins and supervisors at all 4,000 companies (F18, F20) | Reports move to Insights; 3 names change; filters move; dashboards refresh every 60 s | 1 March |
+| Admins (F15) | Can switch back with the toggle | Until 15 April (end of June for F17 accounts) |
+| Agents (F20) | Not affected: they don't use reporting | — |
+| 1,800 companies that opened Stats recently (F21) | Most likely to look for reports and get lost | 1 March |
+| 300 companies that used "Agent activity export" (F21) | Must move to the CSV export in Settings | Before 15 April (export date for F17 accounts unclear) |
+| 600 top-plan companies (F14) | Gain custom dashboards | 15 March |
+| 40 biggest accounts (F17) | Keep Stats longer | End of June |
+| 200 beta companies (F19) | Already use Insights; "moving on 1 March" does not describe their change | Since 1 Feb |
+| Support and CS (F21, F22) | Answer "where is my report?" tickets; update internal guides | Before 1 March |
+
+Overlaps: the 40 accounts, the 300 export users, the 600 top-plan companies and the 200 beta companies may overlap with each other. No input says how. Each email audience must be checked against the others before sending.
+
+## 4. Dates
+
+| Date | What | Audience | Status |
+|---|---|---|---|
+| 1 Feb | Beta: new navigation, renamed reports, live dashboards | 200 opted-in companies | needs confirmation |
+| 1 March | Insights for everyone, Stats behind a toggle | All 4,000 companies | needs confirmation |
+| 15 March | Custom dashboards | Top plan (600) | needs confirmation |
+| 15 April | Stats and the toggle switch off | Everyone except the 40 accounts | confirmed (PM) |
+| 15 April | "Agent activity export" switches off | Everyone (S4); unclear for the 40 accounts | needs confirmation |
+| End of June | Stats switches off | 40 biggest accounts | confirmed (PM); exact day not given |
+| Not given | "Missed call trends", heatmap merge, CSV export in Settings | — | missing |
+
+No input gives a year. Drafts use day and month only.
+
+## 5. Conflicts
+
+**C1. New name for "Queue stats".**
+- "Queue overview": S1 (Jira INS-412, earlier).
+- "Queues": S2 (designer, two days later, "in the final build").
+- S2 is newer, but a designer message is a hint, not confirmation. Settled by: checking the released product.
+- Affects every draft that names the queue report. Nothing else.
+
+Not a conflict (settled by the owner): S1 and S4 put the Stats switch-off on 15 April for everyone. The PM (S5) keeps 15 April for everyone except the 40 biggest accounts, who keep Stats until the end of June.
+
+## 6. Missing information
+
+- New steps to set the date range now that filters are in a side panel (F2).
+- Where the **Use old Stats** toggle is, whether supervisors see it, and whether it switches one user or the whole company (F15).
+- Exact location of the CSV export in **Settings**, and from when it is available (F8).
+- Which report now contains the "Hourly call heatmap" data, and from when (F10).
+- What "Missed call trends" shows and when it is available (F11).
+- How often report data (not dashboards) updates in Insights (F13).
+- How to create or find custom dashboards (F14).
+- How the 40 accounts keep Stats, whether their "Agent activity export" stays too, and the exact day in June (F17).
+- The names of the other 5 reports (F7).
+- The current user guide text. No user guide was supplied.
+- Where customers should go for help beyond the help center.
+
+## 7. What the inputs cannot tell us
+
+- A check of the released product. All user-facing names and paths are hints until someone looks.
+- Whether INS-412 was updated after the designer's message, or whether a later message reversed it.
+- Whether the beta build showed the same names as the final build (beta users may have learned "Queue overview").
+- The PM's confirmation of 1 Feb, 1 March and 15 March. S4 has no named author.
+- Engineering or QA confirmation of the 60-second refresh and the toggle permission.
+- The list of the 40 accounts, and how CS plans to reach them.
+- The content of the 30 help articles, 2 onboarding tours and Support guides that mention Stats.

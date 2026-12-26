@@ -1,0 +1,68 @@
+# Analysis: reporting moves to Insights
+
+## 1. Sources
+
+| # | Input | Author | Order / date |
+|---|---|---|---|
+| 1 | Jira ticket INS-412 | Not stated | First. No date given. |
+| 2 | Slack message | The designer | Two days after INS-412 |
+| 3 | Current help article "How to find a report in Stats" | Not stated | The live article, before the release |
+
+No input comes from the product manager, Engineering or QA, and nothing has been checked in the released product.
+
+## 2. Facts
+
+| # | Claim | Source | Type | Status |
+|---|---|---|---|---|
+| F1 | The release (Insights) applies to all companies | 1 | Audience | Needs confirmation (ticket only; PM confirms) |
+| F2 | The release date is 1 March | 1 | Date | Needs confirmation (ticket only; PM confirms) |
+| F3 | Reporting moves from **Analytics > Stats** to a new **Insights** item in the left menu | 1 | Path | Needs confirmation (check released product) |
+| F4 | "Call log summary" is renamed "Call overview" | 1 | Name | Needs confirmation (check released product) |
+| F5 | "Agent performance" is renamed "Team performance" | 1 | Name | Needs confirmation (check released product) |
+| F6 | "Queue stats" is renamed "Queue overview" (ticket) / "Queues" (designer, final build) | 1, 2 | Name | **In conflict** |
+| F7 | Dashboards refresh every 60 seconds | 1 | Behaviour | Needs confirmation (Engineering or QA). Scope is dashboards, not reports. |
+| F8 | Admins can switch back to the old Stats with a **Use old Stats** toggle | 1 | Name, behaviour, audience | Needs confirmation (label: released product; audience: PM) |
+| F9 | The **Use old Stats** toggle is available until 15 April | 1 | Date | Needs confirmation (PM) |
+| F10 | Old step 3: "Set the date range and click Apply" | 3 | Steps | Needs confirmation. The layout changed and no input gives the new steps. |
+| F11 | Old claim: "Report data updates every hour" | 3 | Behaviour | Needs confirmation (Engineering or QA). Reports are part of what the release changes, and no input confirms the hourly rate still holds. Remove it from the draft. |
+| F12 | The old article lists three reports: Call log summary, Agent performance, Queue stats | 3 | Name | Describes the pre-release product; superseded by F4 to F6 |
+
+## 3. Audiences
+
+| Audience | How affected | By when |
+|---|---|---|
+| All companies (all users who open reports) | Reports move to **Insights**; three reports are renamed | 1 March (F1, F2) |
+| Admins | Same as above, and they can switch back with **Use old Stats** | Toggle until 15 April (F8, F9) |
+
+Overlap: admins are also users of reports. Non-admin users cannot switch back (per the ticket), so from 1 March they only have Insights, while an admin in the same company may still be using the old Stats. The inputs do not say whether an admin's switch applies to the whole company or only to that admin.
+
+## 4. Dates
+
+| Date | What | Applies to | Source | Status |
+|---|---|---|---|---|
+| 1 March | Insights released; reporting moves | All companies | 1 | Needs confirmation (PM) |
+| 15 April | Last date the **Use old Stats** toggle is available | Admins | 1 | Needs confirmation (PM) |
+
+No year is given for either date. "Until 15 April" does not say whether 15 April is the last day of access or the day it ends.
+
+## 5. Conflicts
+
+| # | Conflict | Side A | Side B | Who settles |
+|---|---|---|---|---|
+| C1 | New name of "Queue stats" | "Queue overview" (INS-412, earlier, author not stated) | "Queues" (designer's Slack message, two days later, says "in the final build") | Check the released product. The Slack message is newer, but per the rules it does not settle the name. |
+
+## 6. Missing information
+
+- The new steps inside Insights: whether the date range and **Apply** still work as before (F10).
+- How often report data updates after the release (F11). The ticket gives a rate for dashboards only (F7).
+- Where the **Use old Stats** toggle is, and whether switching affects the whole company or one admin.
+- What happens on or after 15 April (toggle removed; old Stats gone).
+- The year of both dates.
+- Whether reports other than the three named exist in Insights.
+
+## 7. What the inputs cannot tell us
+
+- A product manager's confirmation or later decision on audience (all companies) and dates (1 March, 15 April).
+- Engineering or QA confirmation of refresh behaviour for reports and dashboards.
+- Any check of the released product (menu item, report names, toggle label, steps).
+- Whether INS-412 was updated after the designer's message.

@@ -1,0 +1,259 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="robots" content="noindex, nofollow">
+<title>Demo: the release helper · Vidya Patil</title>
+<link rel="stylesheet" href="../deck.css">
+<style>
+.slide{padding:44px 64px 44px}
+h2{margin:8px 0 20px}
+.steps{position:absolute;right:64px;top:44px;display:flex;gap:8px}
+.steps span{width:30px;height:6px;border-radius:3px;background:var(--line)}
+.steps span.on{background:var(--accent)}
+.two{display:grid;gap:36px;flex:1;min-height:0}
+.col{min-height:0;display:flex;flex-direction:column}
+.tabs{display:flex;gap:8px;margin-bottom:10px;flex-wrap:wrap}
+.tab{font:inherit;border:1px solid var(--line);background:#fff;border-radius:8px;padding:7px 11px;text-align:left;cursor:pointer;font-size:14.5px;font-weight:600;color:var(--ink)}
+.tab span{display:block;font-size:12px;font-weight:500;color:var(--muted)}
+.tab.on{border-color:var(--accent);background:var(--accent-soft)}
+.pane{display:none;margin:0;flex:1;min-height:0;overflow:auto;background:var(--soft);border-radius:10px;padding:18px 22px}
+.pane.on{display:block}
+.pane h2{font-size:21px;margin:0 0 8px} .pane h3{font-size:17px;margin:16px 0 6px} .pane p,.pane li{font-size:16px} .pane code{background:#fff}
+.inp{border:1px solid var(--line);border-radius:10px;padding:14px 18px;margin-bottom:12px}
+.inp .label{margin-bottom:4px}
+.md h2{font-size:18px;margin:0 0 6px;letter-spacing:0} .md h3{font-size:16px;margin:12px 0 6px}
+.md p,.md li{font-size:16px;line-height:1.5;color:var(--ink);margin:0 0 6px}
+.md ol,.md ul{margin:4px 0 8px;padding-left:22px}
+.md table{margin:6px 0 10px;background:#fff} .md th{font-size:11px;padding:6px 10px 6px 6px} .md td{font-size:14px;padding:6px 10px 6px 6px}
+.md blockquote{margin:8px 0;padding:8px 12px;border-left:3px solid var(--line);font-size:15px;color:var(--ink)}
+.md code{font-size:13px;background:var(--soft);padding:1px 4px;border-radius:3px}
+.flags{overflow:auto;flex:1;min-height:0;padding-right:6px}
+.fl{border:1px solid var(--line);border-radius:10px;padding:10px 14px;margin-bottom:8px;background:#fff}
+.fl p{font-size:14.5px;line-height:1.45;color:var(--ink)}
+.fh{display:flex;gap:10px;align-items:center;margin-bottom:4px;font-size:14px} .fh b,.fh .badge{white-space:nowrap;flex:none}
+.fh .who{margin-left:auto;font-size:12.5px;color:var(--muted);text-align:right}
+.fl.f-hi{border:2px solid var(--red);background:#fffafa}
+.badge{font-size:12px;font-weight:700;border-radius:5px;padding:2px 7px}
+.badge.red{background:var(--red-soft);color:var(--red)} .badge.grey{background:var(--soft);color:var(--muted)}
+.was{border:1px solid var(--line);border-radius:10px;padding:16px 20px}
+.was .q{font-size:22px;color:var(--ink);font-weight:500}
+.was p.s{font-size:15px;color:var(--body);margin-top:6px}
+.arrow-d{text-align:center;font-size:24px;color:var(--muted);margin:8px 0}
+.added{border-left:4px solid #12b76a;background:#ecfdf3;border-radius:0 10px 10px 0;padding:16px 20px;font-size:17px;line-height:1.5;color:var(--ink)}
+.foot-note{font-size:15px;color:var(--body);margin-top:12px}
+.doc{overflow:auto;flex:1;min-height:0}
+.doc .md h2{font-size:22px} .doc .md p,.doc .md li{font-size:17px}
+.why{font-size:17px;line-height:1.45;color:var(--ink);background:var(--soft);border-radius:10px;padding:14px 18px;margin-bottom:14px}
+.trace li{font-size:16px;line-height:1.5;color:var(--ink)}
+.btn{display:inline-block;background:var(--accent);color:#fff;text-decoration:none;font-size:18px;font-weight:600;padding:13px 22px;border-radius:10px}
+</style></head><body><div class="stage">
+
+<section class="slide">
+  <div class="sec">Demo 1 of 5 · The helper and its inputs</div><div class="steps"><span class="on"></span><span></span><span></span><span></span><span></span></div>
+  <h2>A Claude skill, run on the 3 supplied inputs</h2>
+  <div class="two" style="grid-template-columns:1.35fr 1fr">
+    <div class="col"><div class="tabs"><button class="tab on" data-g="skill" data-t="0">SKILL.md<span>The workflow</span></button><button class="tab" data-g="skill" data-t="1">verification.md<span>Who confirms what (first-run version)</span></button><button class="tab" data-g="skill" data-t="2">style.md<span>Writing rules</span></button></div><div class="pane md on" data-g="skill" data-t="0"><h2>Release education drafts</h2>
+<p>You prepare drafts for a person to review. You never publish, approve or mark anything final. The help center feeds an in-product AI assistant, so a wrong, early or late claim becomes a wrong AI answer.</p>
+<p>Read <code>verification.md</code> (who confirms what, and how to handle conflicts) and <code>style.md</code> (how each format is written) before you start.</p>
+<h3>Step 1: Shared analysis (always first)</h3>
+<p>Write <code>analysis.md</code> with these sections. Every later draft uses only this analysis.</p>
+<ol><li><b>Sources</b>: each input, who wrote it, and its order or date if known.</li><li><b>Facts</b>: one row per claim: claim, source, type (name, path, steps, behaviour, audience, date), and status:<ul><li><b>confirmed</b>: the right owner stated it (see <code>verification.md</code>)</li><li><b>needs confirmation</b>: one source, not the owner, or scope unclear</li><li><b>in conflict</b>: sources disagree and no owner has settled it</li></ul></li><li><b>Audiences</b>: who is affected, how, and by when. Note where groups overlap.</li><li><b>Dates</b>: every date and which audience it applies to.</li><li><b>Conflicts</b>: each one, the sources on each side, and who must settle it.</li><li><b>Missing information</b>: what a customer would need that no input gives.</li><li><b>What the inputs cannot tell us</b>: evidence that would normally exist (for example, a product manager's later decision) but was not supplied.</li></ol>
+<h3>Step 2: Drafts</h3>
+<p>Write only the drafts you were asked for. Each draft is a separate file.</p>
+<ul><li>Use confirmed facts as they are.</li><li>Use a "needs confirmation" fact if it is the best available, and list it in the review notes.</li><li>For a fact <b>in conflict</b>, do not choose. Put a visible placeholder in the draft, such as <code>[Button label: to confirm]</code>, and list it in the review notes.</li><li>A conflict blocks only the claims it affects. Update everything else.</li><li>Never invent a step, label, number, date or audience to complete a format. If a format cannot be written well from the facts, say so in the review notes.</li><li>If two formats would duplicate each other, say so and propose one shared asset.</li></ul>
+<h3>Step 3: Review notes</h3>
+<p>Write <code>review.md</code>, kept separate from the customer-facing drafts:</p>
+<ol><li><b>Flags</b>: table with columns: #, Issue, Sources, Affects (which drafts and which lines), Who confirms, Blocks publishing (yes or no).</li><li><b>Reviewer checklist</b>: what to check, where (in the released product, with a named role), and in which draft.</li><li><b>Other content to update</b>: old names, paths and phrases to search for in help articles, in-product tours, screenshots and internal Support guides.</li><li><b>Publishing decision</b>: can any draft publish now, and if not, what exactly must be confirmed first. Keep it to a few lines.</li></ol>
+<h3>Rules</h3>
+<ul><li>Customer-facing drafts contain no internal notes. Placeholders are the only exception, and each one appears in the flags.</li><li>Never write a date or rule as if it applies to everyone when an input says it applies only to some customers.</li><li>Never name individual customers in customer-facing drafts.</li><li>Keep drafts short. A reviewer reads every word.</li></ul></div><div class="pane md" data-g="skill" data-t="1"><h2>Who confirms what</h2>
+<table><tr><th>Fact type</th><th>Confirmed by</th><th>Until then</th></tr><tr><td>Names and paths users see</td><td>Checking the released product</td><td>A ticket or designer message is a strong hint, not confirmation</td></tr><tr><td>Steps</td><td>Checking the released product</td><td>If the layout changed and no input gives the new steps, old steps need confirmation</td></tr><tr><td>Behaviour (refresh rates, limits, permissions)</td><td>Engineering or QA</td><td>A ticket is a hint. Be exact about scope: "dashboards" is not "reports"</td></tr><tr><td>Audience and dates</td><td>The product manager</td><td>A ticket is a hint. A later product manager message beats an earlier ticket</td></tr></table>
+<h3>Conflicts</h3>
+<ul><li>When sources disagree and the owner has not settled it, the claim is <b>in conflict</b>. Do not pick a winner, even if one source is newer.</li><li>Say which source is newer and who wrote it. That helps the reviewer, but the decision belongs to the owner.</li><li>A conflict blocks the affected claim, not the whole draft.</li></ul>
+<h3>Blocks publishing</h3>
+<p>A flag blocks publishing when a wrong value would give customers, or the AI assistant, an answer they would act on:</p>
+<ul><li>a name, path or step that is in conflict or may no longer work</li><li>a date or audience that differs between sources or between customer groups</li></ul>
+<p>Other flags are for the reviewer to accept or fix. Keep blocking flags few and specific, each with the role that must decide.</p></div><div class="pane md" data-g="skill" data-t="2"><h2>Style</h2>
+<h3>All formats</h3>
+<ul><li>Plain words, short sentences, present tense, active voice.</li><li>Labels exactly as users see them, in <b>bold</b>.</li><li>No customer names. No internal ticket numbers in customer-facing text.</li></ul>
+<h3>Help article</h3>
+<ul><li>Title starts with "How to" and names the task.</li><li>One action per numbered step, starting with a verb.</li><li>When names change, add a short "Renamed" table (old name, new name), because users and the AI assistant still search with old names.</li><li>Dates and "only some customers" details go in a note, not in the steps.</li></ul>
+<h3>User guide update</h3>
+<ul><li>A list of sections to change: section, what changes, the new text or a placeholder. Do not rewrite sections the release does not touch.</li></ul>
+<h3>Customer Success briefing (internal)</h3>
+<ul><li>What changes and when, who is affected, what to tell customers, likely questions with answers, and what is still unconfirmed.</li></ul>
+<h3>Targeted customer email</h3>
+<ul><li>One audience per email. Subject line, why they are receiving it, what changes for them, what to do and by when, where to get help.</li></ul>
+<h3>Short video script</h3>
+<ul><li>60 seconds at most. Two columns: what is on screen, what is said.</li><li>Mark any on-screen label that is not confirmed.</li></ul>
+<h3>Glossary: confirmed names</h3>
+<p>Names confirmed in the released product. Use them exactly.</p>
+<table><tr><th>Name</th><th>Confirmed by</th><th>When</th></tr><tr><td>(none yet)</td><td></td><td></td></tr></table></div></div>
+    <div class="col" style="overflow:auto"><div class="inp"><p class="label">Input 1</p><div class="md"><h2>Jira ticket INS-412</h2>
+<p>Insights for all companies, 1 March. Reporting moves from Analytics &gt; Stats to a new Insights item in the left menu. Three reports are renamed: "Call log summary" becomes "Call overview", "Agent performance" becomes "Team performance", and "Queue stats" becomes "Queue overview". Dashboards refresh every 60 seconds. Admins can switch back with the "Use old Stats" toggle until 15 April.</p></div></div><div class="inp"><p class="label">Input 2</p><div class="md"><h2>Slack message from the designer (posted two days after INS-412)</h2>
+<p>"FYI, in the final build 'Queue overview' is just called 'Queues'."</p></div></div><div class="inp"><p class="label">Input 3</p><div class="md"><h2>How to find a report in Stats</h2>
+<ol><li>Go to Analytics &gt; Stats.</li><li>Choose a report: Call log summary, Agent performance or Queue stats.</li><li>Set the date range and click Apply.</li></ol>
+<p>Report data updates every hour.</p></div></div><p class="small">Each run is a fresh Claude session that sees only the skill and these inputs. The runs shown here are saved, so nothing is generated live.</p></div>
+  </div>
+</section>
+
+<section class="slide">
+  <div class="sec">Demo 2 of 5 · First run (unedited)</div><div class="steps"><span></span><span class="on"></span><span></span><span></span><span></span></div>
+  <h2>Shared analysis, draft article and flags</h2>
+  <div class="two" style="grid-template-columns:1.2fr 1fr">
+    <div class="col"><div class="tabs"><button class="tab on" data-g="run1" data-t="0">article.md<span>Customer draft</span></button><button class="tab" data-g="run1" data-t="1">analysis.md<span>Shared analysis</span></button></div><div class="pane md on" data-g="run1" data-t="0"><h2>How to find a report in Insights</h2>
+<p>Reports are now in <b>Insights</b> in the left menu. They were in <b>Analytics</b> &gt; <b>Stats</b>.</p>
+<ol><li>In the left menu, click <b>Insights</b>.</li><li>Choose a report: <b>Call overview</b>, <b>Team performance</b> or <b><span class="hl-amber">[Queue report name: to confirm]</span></b>.</li><li>Set the date range and click <b>Apply</b>.</li></ol>
+<p><span class="hl-red">Report data updates every hour.</span> Dashboards in Insights refresh every 60 seconds.</p>
+<h3>Renamed</h3>
+<table><tr><th>Old name</th><th>New name</th></tr><tr><td>Analytics &gt; Stats</td><td>Insights</td></tr><tr><td>Call log summary</td><td>Call overview</td></tr><tr><td>Agent performance</td><td>Team performance</td></tr><tr><td>Queue stats</td><td><span class="hl-amber">[Queue report name: to confirm]</span></td></tr></table>
+<blockquote><b>Note:</b> Insights is available from 1 March. Until 15 April, admins can switch back to the old Stats with the <b>Use old Stats</b> toggle.</blockquote></div><div class="pane md" data-g="run1" data-t="1"><h2>Shared analysis: Stats moves to Insights</h2>
+<p>Drafts requested: help article only (<code>article.md</code>).</p>
+<h3>1. Sources</h3>
+<table><tr><th>#</th><th>Source</th><th>Written by</th><th>Order or date</th></tr><tr><td>S1</td><td>Jira ticket INS-412</td><td>Not stated (ticket author unknown; not identified as the product manager)</td><td>First. No calendar date given.</td></tr><tr><td>S2</td><td>Slack message about the final build</td><td>The designer</td><td>Posted two days after S1. Newer than S1.</td></tr><tr><td>S3</td><td>Current help article, "How to find a report in Stats"</td><td>Not stated</td><td>Third in file order, but it describes the product before this release. It is the text to update, not evidence about the new release.</td></tr></table>
+<h3>2. Facts</h3>
+<table><tr><th>#</th><th>Claim</th><th>Source</th><th>Type</th><th>Status</th></tr><tr><td>F1</td><td>Reporting moves from <b>Analytics &gt; Stats</b> to a new <b>Insights</b> item in the left menu.</td><td>S1</td><td>path</td><td>needs confirmation (ticket only; confirm in released product)</td></tr><tr><td>F2</td><td>"Call log summary" is renamed "Call overview".</td><td>S1</td><td>name</td><td>needs confirmation (ticket only)</td></tr><tr><td>F3</td><td>"Agent performance" is renamed "Team performance".</td><td>S1</td><td>name</td><td>needs confirmation (ticket only)</td></tr><tr><td>F4</td><td>"Queue stats" is renamed "Queue overview".</td><td>S1</td><td>name</td><td><b>in conflict</b> with F5</td></tr><tr><td>F5</td><td>In the final build, the report is called "Queues".</td><td>S2</td><td>name</td><td><b>in conflict</b> with F4</td></tr><tr><td>F6</td><td>The old name of the queue report is "Queue stats".</td><td>S1, S3</td><td>name</td><td>needs confirmation (old name; two sources agree, but it is the pre-release product)</td></tr><tr><td>F7</td><td>Insights is for all companies.</td><td>S1</td><td>audience</td><td>needs confirmation (product manager owns audience)</td></tr><tr><td>F8</td><td>Insights starts on 1 March.</td><td>S1</td><td>date</td><td>needs confirmation (product manager owns dates)</td></tr><tr><td>F9</td><td>Dashboards refresh every 60 seconds.</td><td>S1</td><td>behaviour</td><td>needs confirmation (Engineering or QA). Scope is "dashboards"; the ticket does not say this applies to reports.</td></tr><tr><td>F10</td><td>Report data updates every hour.</td><td>S3</td><td>behaviour</td><td>needs confirmation. Describes reports in the old Stats. No input says whether this still holds in Insights.</td></tr><tr><td>F11</td><td>Admins can switch back to the old Stats with a toggle.</td><td>S1</td><td>behaviour, audience</td><td>needs confirmation (audience: product manager; behaviour: Engineering or QA)</td></tr><tr><td>F12</td><td>The toggle is labelled "Use old Stats".</td><td>S1</td><td>name</td><td>needs confirmation (confirm in released product)</td></tr><tr><td>F13</td><td>The toggle is available until 15 April.</td><td>S1</td><td>date</td><td>needs confirmation (product manager)</td></tr><tr><td>F14</td><td>Old step: "Go to Analytics &gt; Stats."</td><td>S3</td><td>steps</td><td>replaced by F1 (needs confirmation)</td></tr><tr><td>F15</td><td>Old step: "Choose a report" from the three report names.</td><td>S3</td><td>steps</td><td>needs confirmation (names change: F2 to F5)</td></tr><tr><td>F16</td><td>Old step: "Set the date range and click Apply."</td><td>S3</td><td>steps</td><td>needs confirmation. The layout changed and no input gives the new steps.</td></tr></table>
+<p>No fact is <b>confirmed</b>. No input comes from checking the released product, and no input is identified as coming from the product manager.</p>
+<h3>3. Audiences</h3>
+<table><tr><th>Audience</th><th>How affected</th><th>By when</th><th>Source</th></tr><tr><td>All users who open reports, in all companies</td><td>New menu location (Insights) and three renamed reports</td><td>1 March</td><td>S1</td></tr><tr><td>Admins</td><td>Can switch back to the old Stats with the toggle</td><td>Until 15 April</td><td>S1</td></tr><tr><td>Users who search the help center or ask the in-product AI assistant with old names</td><td>Need old names mapped to new names</td><td>From 1 March</td><td>S3 (old names), style rule</td></tr></table>
+<p>Overlap: admins are also report users. They get the new Insights on 1 March like everyone else, plus the option to switch back until 15 April. Non-admin users have no stated way to switch back.</p>
+<h3>4. Dates</h3>
+<table><tr><th>Date</th><th>Applies to</th><th>Source</th><th>Status</th></tr><tr><td>1 March</td><td>All companies: Insights replaces Stats</td><td>S1</td><td>needs confirmation</td></tr><tr><td>15 April</td><td>Admins only: last day (or end) of the "Use old Stats" toggle</td><td>S1</td><td>needs confirmation. "Until 15 April" does not say whether 15 April is included.</td></tr><tr><td>Two days after S1</td><td>When the designer reported "Queues"</td><td>S2</td><td>relative date only</td></tr></table>
+<p>No year is given for either date.</p>
+<h3>5. Conflicts</h3>
+<table><tr><th>#</th><th>Conflict</th><th>Side A</th><th>Side B</th><th>Who must settle it</th></tr><tr><td>C1</td><td>New name of the "Queue stats" report</td><td>"Queue overview" (S1, Jira ticket, earlier)</td><td>"Queues" (S2, designer, two days later, says "in the final build")</td><td>Check the released product. S2 is newer, but per the verification rules that does not settle it.</td></tr></table>
+<p>No other conflicts. F9 (dashboards, 60 seconds) and F10 (reports, every hour) do not disagree as written, because they describe different things. They become a conflict only if Insights reports count as dashboards; see Missing information.</p>
+<h3>6. Missing information</h3>
+<p>What a customer would need that no input gives:</p>
+<ul><li>The new name of the queue report (C1).</li><li>Whether reports in Insights still use a date range and an <b>Apply</b> button (F16).</li><li>How often report data updates in Insights. The ticket gives a rate for dashboards only.</li><li>Where the <b>Use old Stats</b> toggle is and how an admin turns it on or off.</li><li>Whether switching back affects only that admin or the whole company.</li><li>What happens on or after 15 April (for example, whether old Stats is removed).</li><li>Whether "all companies" includes every plan or region.</li><li>Screenshots of the new <b>Insights</b> menu item and report list.</li></ul>
+<h3>7. What the inputs cannot tell us</h3>
+<ul><li>A product manager decision on the queue report name, the 1 March date, the audience or the 15 April end date. None was supplied.</li><li>A check of the released product. S2 reports the final build second-hand; it is not a check by the reviewer.</li><li>Whether INS-412 was updated after the designer's message.</li><li>Engineering or QA confirmation of any refresh rate.</li><li>Release notes or a release overview for this change.</li><li>Whether other help articles, in-product tours or Support guides already mention Insights or any of the new names.</li></ul></div></div>
+    <div class="col flags"><div class="fl f-block"><div class="fh"><b>Flag 1</b><span class="badge red">Blocks</span><span class="who">Check in the released product</span></div><p>Queue report name is in conflict: "Queue overview" (ticket) vs "Queues" (designer, two days later, "final build"). The draft uses the placeholder <code>[Queue report name: to confirm]</code>. (C1)</p></div><div class="fl f-block"><div class="fh"><b>Flag 2</b><span class="badge red">Blocks</span><span class="who">Check in the released product</span></div><p>Step 3 "Set the date range and click <b>Apply</b>" is carried over from the old Stats article. The layout changed and no input gives the new steps, so it may no longer work. (F16)</p></div><div class="fl f-ok"><div class="fh"><b>Flag 3</b><span class="badge grey">Doesn't block</span><span class="who">Check in the released product</span></div><p>Menu path <b>Insights</b> and the names <b>Call overview</b> and <b>Team performance</b> come from the ticket only. (F1 to F3)</p></div><div class="fl f-ok f-hi"><div class="fh"><b>Flag 4</b><span class="badge grey">Doesn't block</span><span class="who">Engineering or QA</span></div><p>Refresh rates. The ticket says "dashboards" refresh every 60 seconds; it does not mention reports. "Report data updates every hour" is kept from the old article, and no input says whether it still holds in Insights. If Insights reports count as dashboards, the two lines contradict each other. (F9, F10)</p></div><div class="fl f-ok"><div class="fh"><b>Flag 5</b><span class="badge grey">Doesn't block</span><span class="who">Product manager</span></div><p>Start date 1 March and audience "all companies" come from the ticket only. The draft does not say "all companies" but implies everyone gets Insights. (F7, F8)</p></div><div class="fl f-ok"><div class="fh"><b>Flag 6</b><span class="badge grey">Doesn't block</span><span class="who">Product manager (audience, date); check label in the released product</span></div><p>Toggle: admins only, label <b>Use old Stats</b>, until 15 April. All from the ticket only. The draft does not say where the toggle is, because no input does. "Until 15 April" does not say whether 15 April is included. (F11 to F13)</p></div></div>
+  </div>
+</section>
+
+<section class="slide">
+  <div class="sec">Demo 3 of 5 · My review and the second run</div><div class="steps"><span></span><span></span><span class="on"></span><span></span><span></span></div>
+  <h2>What I caught, and what changed</h2>
+  <div class="two" style="grid-template-columns:1fr 1.1fr">
+    <div class="col">
+      <div class="was"><p class="label">First run kept, in the customer draft</p><p class="q"><span class="hl-red">Report data updates every hour.</span></p><p class="s">No input confirms it. The flag left it to the reviewer, and the AI assistant would repeat it.</p></div>
+      <div class="arrow-d">↓</div>
+      <p class="label">Instruction I added to verification.md</p>
+      <div class="added">If the release changes a feature, and the current article states how that feature behaves (a number, a time, a limit) that no input confirms still holds, remove the claim from the customer-facing draft and flag it for Engineering or QA. A stale number is worse than no number, because the AI assistant repeats it. Leave behaviour claims about features the release does not touch as they are.</div>
+    </div>
+    <div class="col doc">
+      <p class="label">Second run · same 3 inputs, fresh session</p>
+      <div class="md"><h2>How to find a report in Insights</h2>
+<ol><li>In the left menu, click <b>Insights</b>.</li><li>Choose a report: <b>Call overview</b>, <b>Team performance</b> or <b><span class="hl-amber">[Queue report name: to confirm]</span></b>.</li><li>Set the date range and click <b>Apply</b>.</li></ol>
+<h3>Renamed</h3>
+<table><tr><th>Old name</th><th>New name</th></tr><tr><td><b>Analytics &gt; Stats</b></td><td><b>Insights</b></td></tr><tr><td><b>Call log summary</b></td><td><b>Call overview</b></td></tr><tr><td><b>Agent performance</b></td><td><b>Team performance</b></td></tr><tr><td><b>Queue stats</b></td><td><b><span class="hl-amber">[Queue report name: to confirm]</span></b></td></tr></table>
+<blockquote><b>Note:</b> Reports moved from <b>Analytics &gt; Stats</b> to <b>Insights</b> on 1 March. Admins can switch back to the old Stats with the <b>Use old Stats</b> toggle until 15 April.</blockquote></div>
+      <div class="flags" style="flex:none;margin-top:12px"><div class="fl f-ok"><div class="fh"><b>Flag 3</b><span class="badge grey">Doesn't block</span><span class="who">Engineering or QA</span></div><p>Removed "Report data updates every hour". Reports are part of this release and no input confirms the hourly rate. The ticket's 60 seconds is for dashboards, not reports, so it was not used.</p></div></div>
+    </div>
+  </div>
+</section>
+
+<section class="slide">
+  <div class="sec">Demo 4 of 5 · Publication decision</div><div class="steps"><span></span><span></span><span></span><span class="on"></span><span></span></div>
+  <h2>Not ready to publish yet</h2>
+  <div class="two" style="grid-template-columns:1fr 1fr;gap:56px">
+    <div class="col">
+      <p class="label">The helper's publishing decision (second run)</p>
+      <div class="md"><p>Do not publish yet. Before publishing:</p>
+<ul><li>Confirm the queue report name in the released product (flag 1).</li><li>Confirm step 3 still works in Insights (flag 2).</li></ul>
+<p>Publish no earlier than the release date the product manager confirms, because the AI assistant answers from the live article.</p></div>
+      <p class="foot-note">Flags 1 and 2 (queue report name, step 3) block in both runs.</p>
+    </div>
+    <div class="col">
+      <p class="label">Other checks, with their owners</p>
+      <div class="flags"><div class="fl f-ok"><div class="fh"><b>Flag 3</b><span class="badge grey">Doesn't block</span><span class="who">Engineering or QA</span></div><p>Removed "Report data updates every hour". Reports are part of this release and no input confirms the hourly rate. The ticket's 60 seconds is for dashboards, not reports, so it was not used.</p></div><div class="fl f-ok"><div class="fh"><b>Flag 4</b><span class="badge grey">Doesn't block</span><span class="who">Check in the released product</span></div><p><b>Insights</b> menu item and its place in the left menu come from the ticket only.</p></div><div class="fl f-ok"><div class="fh"><b>Flag 5</b><span class="badge grey">Doesn't block</span><span class="who">Check in the released product</span></div><p><b>Call overview</b> and <b>Team performance</b> come from the ticket only.</p></div><div class="fl f-ok"><div class="fh"><b>Flag 6</b><span class="badge grey">Doesn't block</span><span class="who">Product manager</span></div><p>Audience "all companies" and date 1 March come from the ticket only. No year given.</p></div><div class="fl f-ok"><div class="fh"><b>Flag 7</b><span class="badge grey">Doesn't block</span><span class="who">Label: released product. Audience and date: product manager</span></div><p><b>Use old Stats</b> toggle: label, admin-only audience and 15 April end date come from the ticket only. Toggle location, scope (company or one admin) and whether 15 April is inclusive are not given.</p></div></div>
+    </div>
+  </div>
+</section>
+
+<section class="slide">
+  <div class="sec">Demo 5 of 5 · All outputs and my review</div><div class="steps"><span></span><span></span><span></span><span></span><span class="on"></span></div>
+  <h2>One analysis, five education drafts</h2>
+  <div class="two" style="grid-template-columns:1.45fr 1fr">
+    <div class="col"><div class="tabs"><button class="tab on" data-g="pack" data-t="0">article.md<span>Help article: complete a task</span></button><button class="tab" data-g="pack" data-t="1">user-guide-updates.md<span>Guide updates: keep reference accurate</span></button><button class="tab" data-g="pack" data-t="2">cs-briefing.md<span>CS briefing: impact, exceptions, questions</span></button><button class="tab" data-g="pack" data-t="3">customer-emails.md<span>Targeted emails: who does what, when</span></button><button class="tab" data-g="pack" data-t="4">video-script.md<span>Video script: show the changed workflow</span></button></div><div class="pane md on" data-g="pack" data-t="0"><h2>How to find a report in Insights</h2>
+<p>Reports are in <b>Insights</b> in the left menu.</p>
+<ol><li>In the left menu, click <b>Insights</b>.</li><li>Choose a report, such as <b>Call overview</b>, <b>Team performance</b> or <b><span class="hl-amber">[Queue report name: to confirm]</span></b>.</li><li>In the side panel, set the date range and click <b>Apply</b>.</li></ol>
+<p>Dashboards refresh every 60 seconds.</p>
+<h3>Renamed</h3>
+<table><tr><th>Old name</th><th>New name</th></tr><tr><td>Analytics &gt; Stats</td><td><b>Insights</b></td></tr><tr><td>Call log summary</td><td><b>Call overview</b></td></tr><tr><td>Agent performance</td><td><b>Team performance</b></td></tr><tr><td>Queue stats</td><td><b><span class="hl-amber">[Queue report name: to confirm]</span></b></td></tr></table>
+<h3>Removed</h3>
+<table><tr><th>Old report</th><th>Where its data is now</th></tr><tr><td>Agent activity export</td><td>A CSV export in <b>Settings</b></td></tr><tr><td>Hourly call heatmap</td><td><b>[Report name: to confirm]</b></td></tr></table>
+<blockquote><b>Note:</b> Admins can switch back to Stats with the <b>Use old Stats</b> toggle. Stats switches off on 15 April for most companies, and at the end of June for some. <b>Agent activity export</b> switches off on 15 April.</blockquote></div><div class="pane md" data-g="pack" data-t="1"><h2>User guide updates: Insights replaces Stats</h2>
+<p>Sections to change. Section names are placeholders because the current user guide was not supplied. Leave every other section as it is.</p>
+<table><tr><th>Section</th><th>What changes</th><th>New text or placeholder</th></tr><tr><td>[Section that says where reports are: to locate]</td><td>Path changes from Analytics &gt; Stats to <b>Insights</b></td><td>Reports are in <b>Insights</b> in the left menu.</td></tr><tr><td>[Section with steps to open a report: to locate]</td><td>Same steps as the help article. Use one shared text (see review.md, flag 13)</td><td>1. In the left menu, click <b>Insights</b>. 2. Choose a report. 3. In the side panel, set the date range and click <b>Apply</b>.</td></tr><tr><td>[Any section that names reports: to locate]</td><td>Three reports are renamed</td><td>Call log summary is now <b>Call overview</b>. Agent performance is now <b>Team performance</b>. Queue stats is now <b><span class="hl-amber">[Queue report name: to confirm]</span></b>.</td></tr><tr><td>[Section on filters: to locate]</td><td>Filters move to a side panel</td><td>Filters are in a side panel. [Filter steps: to confirm]</td></tr><tr><td>[Section on how often data updates: to locate]</td><td>Dashboards now refresh every 60 seconds. Report refresh rate not given</td><td>Dashboards refresh every 60 seconds. [Report refresh rate: to confirm]</td></tr><tr><td>[Section on Agent activity export: to locate]</td><td>Report removed on 15 April. Data moves to Settings</td><td><b>Agent activity export</b> switches off on 15 April. Its data is in a CSV export in <b>Settings</b>.</td></tr><tr><td>[Section on Hourly call heatmap: to locate]</td><td>Report merged into another report</td><td>The hourly call heatmap is now part of <b>[Report name: to confirm]</b>.</td></tr><tr><td>[Section for admins on Stats: to locate]</td><td>New toggle to switch back</td><td>Admins can switch back to Stats with the <b>Use old Stats</b> toggle. Stats switches off on 15 April for most companies, and at the end of June for some.</td></tr><tr><td>New section: Missed call trends</td><td>New report</td><td>[Not drafted: no input says what the report shows or when it is available]</td></tr><tr><td>New section: Custom dashboards</td><td>New, top plan only, from 15 March</td><td>[Not drafted: no input gives steps]</td></tr></table></div><div class="pane md" data-g="pack" data-t="2"><h2>CS briefing: Insights replaces Stats (internal)</h2>
+<p>Draft for review. Items marked <b>unconfirmed</b> may change. Do not promise them to customers.</p>
+<h3>What changes and when</h3>
+<ul><li><b>1 March:</b> reports move from Analytics &gt; Stats to <b>Insights</b> in the left menu, for all companies. Filters move to a side panel. <i>(Date unconfirmed: PM.)</i></li><li><b>Renamed reports:</b><ul><li>Call log summary → <b>Call overview</b></li><li>Agent performance → <b>Team performance</b></li><li>Queue stats → <b>unconfirmed</b>: the Jira ticket says "Queue overview"; the designer said two days later that the final build says "Queues". Check the released product.</li></ul></li><li><b>Dashboards</b> refresh every 60 seconds. This is about dashboards, not reports. How often report data updates is <b>unconfirmed</b>.</li><li><b>New:</b> a "Missed call trends" report (date <b>unconfirmed</b>). Custom dashboards for the top plan on 15 March (<b>unconfirmed</b>: PM).</li><li><b>Removed:</b><ul><li>"Agent activity export" switches off on 15 April. Its data moves to a CSV export in <b>Settings</b> (exact location and start date <b>unconfirmed</b>).</li><li>"Hourly call heatmap" is merged into another report (which one is <b>unconfirmed</b>).</li></ul></li><li><b>Switching back:</b> admins can use the <b>Use old Stats</b> toggle. Stats switches off on 15 April for everyone except the 40 biggest accounts, who keep it until the end of June (confirmed by the PM).</li></ul>
+<h3>Who is affected</h3>
+<ul><li>Admins and supervisors. Agents don't use reporting.</li><li>1,800 companies opened Stats in the last 30 days. Expect "Where is my report?" questions: there were 160 last month even before this change.</li><li>300 companies used "Agent activity export" and must move to the CSV export.</li><li>600 top-plan companies get custom dashboards.</li><li>40 biggest accounts keep Stats until the end of June.</li><li>200 beta companies have used Insights since 1 Feb. <i>(Unconfirmed: PM.)</i></li></ul>
+<h3>What to tell customers</h3>
+<ul><li>Reports are in <b>Insights</b> in the left menu. Point them to "How to find a report in Insights".</li><li>Three reports have new names. <span class="hl-red">Old names still work as search terms in the help center.</span></li><li>Admins can switch back with <b>Use old Stats</b> until Stats switches off.</li><li>If they use "Agent activity export", they need the CSV export in <b>Settings</b> before 15 April.</li></ul>
+<h3>Likely questions</h3>
+<table><tr><th>Question</th><th>Answer</th></tr><tr><td>Where did Stats go?</td><td>Reports are in <b>Insights</b> in the left menu.</td></tr><tr><td>I can't find Queue stats.</td><td>It has a new name: <b>unconfirmed</b> until checked in the released product. Don't quote "Queue overview" or "Queues" yet.</td></tr><tr><td>Can I go back to Stats?</td><td>Admins can use the <b>Use old Stats</b> toggle until 15 April. The 40 biggest accounts keep Stats until the end of June. Toggle location and whether supervisors see it: <b>unconfirmed</b>.</td></tr><tr><td>Is report data live now?</td><td>Dashboards refresh every 60 seconds. For reports: <b>unconfirmed</b>. Don't say reports are live.</td></tr><tr><td>Where is Agent activity export?</td><td>Its data moves to a CSV export in <b>Settings</b>. Exact location and from when: <b>unconfirmed</b>.</td></tr><tr><td>Where is the hourly call heatmap?</td><td>It's merged into another report. Which one: <b>unconfirmed</b>.</td></tr><tr><td>Can we get custom dashboards?</td><td>Top plan only, from 15 March (<b>unconfirmed</b>: PM).</td></tr><tr><td>We need more time before Stats switches off.</td><td>The PM extended Stats to the end of June for the 40 biggest accounts. No input says other extensions are available: refer to the PM.</td></tr><tr><td>Do agents need training?</td><td>No. Agents don't use reporting.</td></tr></table>
+<h3>Still unconfirmed</h3>
+<ol><li>New name for Queue stats (released product).</li><li>Steps to set the date range in the side panel (released product).</li><li>For the 40 accounts: how they keep Stats, whether their "Agent activity export" also stays, the exact day in June, and the account list (PM).</li><li>CSV export location in Settings and when it's available (released product, PM).</li><li>Report that now holds the hourly call heatmap (released product).</li><li>60-second dashboard refresh, report refresh rate, and who can use the toggle (Engineering or QA).</li><li>Dates 1 Feb, 1 March and 15 March (PM).</li></ol></div><div class="pane md" data-g="pack" data-t="3"><h2>Targeted customer emails: Insights replaces Stats</h2>
+<p>Three emails, one audience each. The audience line is for targeting and is not part of the email.</p>
+<p>---</p>
+<h3>Email 1: Reporting users</h3>
+<p><b>Audience:</b> Admins and supervisors at companies that use reporting. Excludes the companies that keep Stats until the end of June (Email 3).</p>
+<p><b>Subject:</b> Your reports are moving to Insights on 1 March</p>
+<p>Hello,</p>
+<p>You're receiving this because you're an admin or supervisor, and your team uses reports.</p>
+<p><b>What changes</b></p>
+<p>On 1 March, reports move from Analytics &gt; Stats to <b>Insights</b> in the left menu. Filters move to a side panel. Three reports have new names:</p>
+<ul><li>Call log summary is now <b>Call overview</b>.</li><li>Agent performance is now <b>Team performance</b>.</li><li>Queue stats is now <b><span class="hl-amber">[Queue report name: to confirm]</span></b>.</li></ul>
+<p>Dashboards now refresh every 60 seconds.</p>
+<p><b>What to do</b></p>
+<p>From 1 March, open <b>Insights</b> in the left menu to find your reports. Admins can switch back to Stats with the <b>Use old Stats</b> toggle until 15 April. On 15 April, Stats switches off.</p>
+<p><b>Need help?</b></p>
+<p>See "How to find a report in Insights" in the help center, or contact Support.</p>
+<p>---</p>
+<h3>Email 2: Agent activity export users</h3>
+<p><b>Audience:</b> Admins and supervisors at companies that used Agent activity export in the last 30 days.</p>
+<p><b>Subject:</b> Agent activity export switches off on 15 April</p>
+<p>Hello,</p>
+<p>You're receiving this because your company used <b>Agent activity export</b> recently.</p>
+<p><b>What changes</b></p>
+<p>On 15 April, <b>Agent activity export</b> switches off. Its data moves to a CSV export in <b>Settings</b>.</p>
+<p><b>What to do</b></p>
+<p>Before 15 April, use the CSV export in <b>Settings</b> for this data.</p>
+<p><b>Need help?</b></p>
+<p>See "How to find a report in Insights" in the help center, or contact Support.</p>
+<p>---</p>
+<h3>Email 3: Companies that keep Stats until the end of June</h3>
+<p><b>Audience:</b> The 40 accounts that keep Stats until the end of June.</p>
+<p><b>Subject:</b> Your reports are moving to Insights, and you keep Stats until the end of June</p>
+<p>Hello,</p>
+<p>You're receiving this because your company keeps access to Stats until the end of June.</p>
+<p><b>What changes</b></p>
+<p>On 1 March, reports move from Analytics &gt; Stats to <b>Insights</b> in the left menu. Filters move to a side panel. Three reports have new names:</p>
+<ul><li>Call log summary is now <b>Call overview</b>.</li><li>Agent performance is now <b>Team performance</b>.</li><li>Queue stats is now <b><span class="hl-amber">[Queue report name: to confirm]</span></b>.</li></ul>
+<p>Dashboards now refresh every 60 seconds.</p>
+<p><b>What to do</b></p>
+<p>From 1 March, open <b>Insights</b> in the left menu to find your reports. Admins can switch back to Stats with the <b>Use old Stats</b> toggle until the end of June.</p>
+<p><b>Agent activity export</b> switches off on <b>[Date for your company: to confirm]</b>. Its data moves to a CSV export in <b>Settings</b>.</p>
+<p><b>Need help?</b></p>
+<p>See "How to find a report in Insights" in the help center, or contact Support.</p></div><div class="pane md" data-g="pack" data-t="4"><h2>Video script: Find your reports in Insights</h2>
+<p>About 50 seconds. Labels marked ⚠ are not confirmed in the released product.</p>
+<table><tr><th>On screen</th><th>Said</th></tr><tr><td>The old <b>Analytics &gt; Stats</b> menu, then the left menu with <b>Insights</b> ⚠ highlighted</td><td>Reports have a new home. They're no longer in Analytics, Stats. You'll find them in Insights, in the left menu.</td></tr><tr><td>Click <b>Insights</b> ⚠. The report list appears</td><td>Three reports have new names.</td></tr><tr><td>Text overlay: Call log summary → <b>Call overview</b> ⚠</td><td>Call log summary is now Call overview.</td></tr><tr><td>Text overlay: Agent performance → <b>Team performance</b> ⚠</td><td>Agent performance is now Team performance.</td></tr><tr><td>Text overlay: Queue stats → <b><span class="hl-amber">[Queue report name: to confirm]</span></b> ⚠</td><td>And Queue stats is now <span class="hl-amber">[Queue report name: to confirm]</span>.</td></tr><tr><td>Open a report. The side panel ⚠ shows the date range. Click <b>Apply</b> ⚠</td><td>Choose a report, set the date range in the side panel, and click Apply.</td></tr><tr><td>A dashboard updating</td><td>Dashboards now refresh every 60 seconds.</td></tr><tr><td>The <b>Use old Stats</b> ⚠ toggle</td><td>Admins can switch back to Stats with the Use old Stats toggle. For most companies, Stats switches off on 15 April.</td></tr><tr><td>End card: "How to find a report in Insights"</td><td>For more, search "How to find a report in Insights" in the help center.</td></tr></table></div></div>
+    <div class="col" style="overflow:auto">
+      <p class="why">A separate run on the full case brief: the 3 inputs plus the release overview and the PM's note about the 40 accounts. Shown exactly as generated; not approved.</p>
+      <p class="label">One unresolved name, flagged in every draft</p>
+      <div class="flags" style="flex:none"><div class="fl f-block"><div class="fh"><b>Flag 1</b><span class="badge red">Blocks</span><span class="who">Check the released product</span></div><p><b>New name for Queue stats is in conflict (C1).</b> "Queue overview" (Jira INS-412) vs "Queues" (designer, two days later, "final build"). The designer message is newer but is not confirmation. Placeholder used everywhere</p></div></div>
+      <p class="label" style="margin-top:16px">What my review caught that the helper missed</p>
+      <div class="was" style="padding:12px 16px"><p style="font-size:15px;color:var(--ink);margin:0">CS briefing: <span class="hl-red">"Old names still work as search terms in the help center."</span> No input says this. Plus 3 more fixes.</p><p class="s" style="margin-top:6px"><a href="../outputs/changes.html" style="color:var(--accent);font-weight:600;text-decoration:none">See all 4 changes ↗</a> · <a href="../outputs/" style="color:var(--accent);font-weight:600;text-decoration:none">Reviewed drafts ↗</a></p></div>
+      <p class="foot-note" style="margin-top:16px"><a class="btn" href="../#5">Back to the slides →</a></p>
+    </div>
+  </div>
+</section>
+
+</div>
+<div class="nav" id="nav"></div>
+<script src="../deck.js"></script>
+<script>
+document.querySelectorAll('.tab').forEach(function(b){b.addEventListener('click',function(e){e.stopPropagation();var g=b.dataset.g,t=b.dataset.t;document.querySelectorAll('[data-g="'+g+'"]').forEach(function(x){x.classList.toggle('on',x.dataset.t===t)})})});
+</script>
+</body></html>

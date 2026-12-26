@@ -1,0 +1,21 @@
+# Release overview: Insights replaces Stats
+Source: the case-study brief (release overview and known data). Not a Jira ticket.
+
+## The situation
+The company ships 100+ releases a quarter. The help center is Markdown in GitHub, and an in-product AI assistant answers from whatever is published. Release details are spread across Jira, the code, Slack and PM meetings, and names sometimes change late. Support's internal guides are often updated last.
+
+## The change
+- It moves: from Analytics > Stats to its own Insights menu item. Filters move to a side panel.
+- 3 of 8 reports are renamed.
+- 2 go away: "Agent activity export" (its data moves to a CSV export in Settings), and "Hourly call heatmap" (merged into another report).
+- New: a "Missed call trends" report, live dashboards (every minute instead of every hour), and custom dashboards (top plan only).
+
+| Date | What happens | Who |
+|---|---|---|
+| 1 Feb | Beta of the new navigation, renamed reports and live dashboards | 200 opted-in companies |
+| 1 Mar | Insights for everyone, Stats still behind a toggle | All 4,000 companies |
+| 15 Mar | Custom dashboards | Top plan (600 companies) |
+| 15 Apr | Stats and "Agent activity export" switch off | Everyone |
+
+## What we know
+Admins and supervisors use reporting, agents don't. 1,800 companies opened Stats in the last 30 days, 300 used "Agent activity export", and there were 160 "How do I find a report?" tickets last month, even though a help doc exists. About 30 help articles, 2 onboarding tours and several support guides mention Stats.

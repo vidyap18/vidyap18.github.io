@@ -1,0 +1,15 @@
+# Video script: Find your reports in Insights
+
+About 50 seconds. Labels marked ⚠ are not confirmed in the released product.
+
+| On screen | Said |
+|---|---|
+| The old **Analytics > Stats** menu, then the left menu with **Insights** ⚠ highlighted | Reports have a new home. They're no longer in Analytics, Stats. You'll find them in Insights, in the left menu. |
+| Click **Insights** ⚠. The report list appears | Three reports have new names. |
+| Text overlay: Call log summary → **Call overview** ⚠ | Call log summary is now Call overview. |
+| Text overlay: Agent performance → **Team performance** ⚠ | Agent performance is now Team performance. |
+| Text overlay: Queue stats → **[Queue report name: to confirm]** ⚠ | And Queue stats is now [Queue report name: to confirm]. |
+| Open a report. The side panel ⚠ shows the date range. Click **Apply** ⚠ | Choose a report, set the date range in the side panel, and click Apply. |
+| A dashboard updating | Dashboards now refresh every 60 seconds. |
+| The **Use old Stats** ⚠ toggle | Admins can switch back to Stats with the Use old Stats toggle. For most companies, Stats switches off on 15 April. |
+| End card: "How to find a report in Insights" | For more, search "How to find a report in Insights" in the help center. |
