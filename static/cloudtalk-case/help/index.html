@@ -69,7 +69,7 @@ aside.on{display:flex}
   </nav>
   <div class="main">
     <div class="top"><h1>Insights</h1><button class="helpbtn" id="hb">? Find a report</button></div>
-    <div class="banner"><span><b>Looking for Stats?</b> Reports have moved here, and some have new names.</span><button data-go="map">See old and new names</button><span class="x">Until 15 April</span></div>
+    <div class="banner"><span><b>Looking for Stats?</b> Reports have moved here, and some have new names.</span><button data-go="map">See old and new names</button></div>
     <div class="reports">
       <div class="rep"><b>Call overview</b><p>Was "Call log summary"</p></div>
       <div class="rep"><b>Team performance</b><p>Was "Agent performance"</p></div>
@@ -86,11 +86,11 @@ aside.on{display:flex}
 <script>
 var MAP=[["Analytics > Stats","Insights"],["Call log summary","Call overview"],["Agent performance","Team performance"],["Queue stats","<span class='ph'>[Queue report name: to confirm]</span>"],["Agent activity export","CSV export in Settings"],["Hourly call heatmap","<span class='ph'>[Report name: to confirm]</span>"]];
 var FULL="<a class='full' href='../outputs/article.html'>Open the full article in the help center ↗</a>";
-function home(){return "<input id='q' placeholder='Search help, e.g. Queue stats' autocomplete='off'><p class='hint'>Old report names find the new ones.</p><div id='out'></div><div class='sug' id='sug'><a data-go='find'>How to find a report in Insights</a><a data-go='map'>Old and new report names</a><a data-go='back'>Switch back to Stats (until 15 April)</a></div>"}
+function home(){return "<input id='q' placeholder='Search help, e.g. Queue stats' autocomplete='off'><p class='hint'>Old report names find the new ones.</p><div id='out'></div><div class='sug' id='sug'><a data-go='find'>How to find a report in Insights</a><a data-go='map'>Old and new report names</a><a data-go='back'>Switch back to Stats</a><a href='../outputs/troubleshooting.html'>Troubleshooting reports in Insights</a></div>"}
 var VIEWS={
  find:"<span class='back' data-go='home'>← Help</span><div class='art'><h3>How to find a report in Insights</h3><ol><li>In the left menu, click <b>Insights</b>.</li><li>Choose a report, such as <b>Call overview</b>, <b>Team performance</b> or <span class='ph'>[Queue report name: to confirm]</span>.</li><li><span class='ph'>[Steps to set the date range in the side panel: to confirm]</span></li></ol></div>"+FULL,
  map:"<span class='back' data-go='home'>← Help</span><div class='art'><h3>Old and new report names</h3><table><tr><th>Old</th><th>Now</th></tr>"+MAP.map(function(r){return "<tr><td>"+r[0]+"</td><td><b>"+r[1]+"</b></td></tr>"}).join("")+"</table></div>"+FULL,
- back:"<span class='back' data-go='home'>← Help</span><div class='art'><h3>Switch back to Stats</h3><p>Admins can switch back with the <b>Use old Stats</b> toggle. Stats switches off on 15 April for most companies, and at the end of June for some.</p><p class='note'>Toggle location and who can use it: to confirm.</p></div>"+FULL
+ back:"<span class='back' data-go='home'>← Help</span><div class='art'><h3>Switch back to Stats</h3><p>Until 15 April, admins can switch back with the <b>Use old Stats</b> toggle. Stats switches off on 15 April for most companies. Some companies keep Stats until the end of June. If yours is one of them, ask your account manager.</p><p class='note'>Toggle location and who can use it: to confirm. How the companies that keep Stats longer switch back: to confirm.</p></div>"+FULL
 };
 var ab=document.getElementById('ab'),panel=document.getElementById('panel'),hb=document.getElementById('hb');
 function show(v){panel.classList.add('on');hb.classList.add('on');ab.innerHTML=v==='home'?home():VIEWS[v];if(v==='home')wire();}

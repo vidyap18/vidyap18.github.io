@@ -30,7 +30,7 @@ h2{margin:8px 0 20px}
 .fl p{font-size:14.5px;line-height:1.45;color:var(--ink)}
 .fh{display:flex;gap:10px;align-items:center;margin-bottom:4px;font-size:14px} .fh b,.fh .badge{white-space:nowrap;flex:none}
 .fh .who{margin-left:auto;font-size:12.5px;color:var(--muted);text-align:right}
-.fl.f-hi{border:2px solid var(--red);background:#fffafa}
+.fl.f-hi{border:2px solid #f79009;background:#fffcf5}
 .badge{font-size:12px;font-weight:700;border-radius:5px;padding:2px 7px}
 .badge.red{background:var(--red-soft);color:var(--red)} .badge.grey{background:var(--soft);color:var(--muted)}
 .was{border:1px solid var(--line);border-radius:10px;padding:16px 20px}
@@ -101,7 +101,7 @@ h2{margin:8px 0 20px}
     <div class="col"><div class="tabs"><button class="tab on" data-g="run1" data-t="0">article.md<span>Customer draft</span></button><button class="tab" data-g="run1" data-t="1">analysis.md<span>Shared analysis</span></button></div><div class="pane md on" data-g="run1" data-t="0"><h2>How to find a report in Insights</h2>
 <p>Reports are now in <b>Insights</b> in the left menu. They were in <b>Analytics</b> &gt; <b>Stats</b>.</p>
 <ol><li>In the left menu, click <b>Insights</b>.</li><li>Choose a report: <b>Call overview</b>, <b>Team performance</b> or <b><span class="hl-amber">[Queue report name: to confirm]</span></b>.</li><li>Set the date range and click <b>Apply</b>.</li></ol>
-<p><span class="hl-red">Report data updates every hour.</span> Dashboards in Insights refresh every 60 seconds.</p>
+<p><span class="hl-amber">Report data updates every hour.</span> Dashboards in Insights refresh every 60 seconds.</p>
 <h3>Renamed</h3>
 <table><tr><th>Old name</th><th>New name</th></tr><tr><td>Analytics &gt; Stats</td><td>Insights</td></tr><tr><td>Call log summary</td><td>Call overview</td></tr><tr><td>Agent performance</td><td>Team performance</td></tr><tr><td>Queue stats</td><td><span class="hl-amber">[Queue report name: to confirm]</span></td></tr></table>
 <blockquote><b>Note:</b> Insights is available from 1 March. Until 15 April, admins can switch back to the old Stats with the <b>Use old Stats</b> toggle.</blockquote></div><div class="pane md" data-g="run1" data-t="1"><h2>Shared analysis: Stats moves to Insights</h2>
@@ -134,7 +134,7 @@ h2{margin:8px 0 20px}
   <h2>What I caught, and what changed</h2>
   <div class="two" style="grid-template-columns:1fr 1.1fr">
     <div class="col">
-      <div class="was"><p class="label">First run kept, in the customer draft</p><p class="q"><span class="hl-red">Report data updates every hour.</span></p><p class="s">No input confirms it. The flag left it to the reviewer, and the AI assistant would repeat it.</p></div>
+      <div class="was"><p class="label">First run kept, in the customer draft</p><p class="q"><span class="hl-amber">Report data updates every hour.</span></p><p class="s">Unverified: no input confirms it. It may be true, but the flag left it in a customer draft, and the AI assistant would repeat it.</p></div>
       <div class="arrow-d">↓</div>
       <p class="label">Instruction I added to verification.md</p>
       <div class="added">If the release changes a feature, and the current article states how that feature behaves (a number, a time, a limit) that no input confirms still holds, remove the claim from the customer-facing draft and flag it for Engineering or QA. A stale number is worse than no number, because the AI assistant repeats it. Leave behaviour claims about features the release does not touch as they are.</div>
@@ -240,12 +240,12 @@ h2{margin:8px 0 20px}
 <p>About 50 seconds. Labels marked ⚠ are not confirmed in the released product.</p>
 <table><tr><th>On screen</th><th>Said</th></tr><tr><td>The old <b>Analytics &gt; Stats</b> menu, then the left menu with <b>Insights</b> ⚠ highlighted</td><td>Reports have a new home. They're no longer in Analytics, Stats. You'll find them in Insights, in the left menu.</td></tr><tr><td>Click <b>Insights</b> ⚠. The report list appears</td><td>Three reports have new names.</td></tr><tr><td>Text overlay: Call log summary → <b>Call overview</b> ⚠</td><td>Call log summary is now Call overview.</td></tr><tr><td>Text overlay: Agent performance → <b>Team performance</b> ⚠</td><td>Agent performance is now Team performance.</td></tr><tr><td>Text overlay: Queue stats → <b><span class="hl-amber">[Queue report name: to confirm]</span></b> ⚠</td><td>And Queue stats is now <span class="hl-amber">[Queue report name: to confirm]</span>.</td></tr><tr><td>Open a report. The side panel ⚠ shows the date range. Click <b>Apply</b> ⚠</td><td>Choose a report, set the date range in the side panel, and click Apply.</td></tr><tr><td>A dashboard updating</td><td>Dashboards now refresh every 60 seconds.</td></tr><tr><td>The <b>Use old Stats</b> ⚠ toggle</td><td>Admins can switch back to Stats with the Use old Stats toggle. For most companies, Stats switches off on 15 April.</td></tr><tr><td>End card: "How to find a report in Insights"</td><td>For more, search "How to find a report in Insights" in the help center.</td></tr></table></div></div>
     <div class="col" style="overflow:auto">
-      <p class="why">A separate run on the full case brief: the 3 inputs plus the release overview and the PM's note about the 40 accounts. Shown exactly as generated; not approved.</p>
+      <p class="why" style="font-size:15px;padding:10px 14px">A separate run on the full brief: the 3 inputs, the release overview and the PM's note. Shown as generated; not approved.</p>
       <p class="label">One unresolved name, flagged in every draft</p>
       <div class="flags" style="flex:none"><div class="fl f-block"><div class="fh"><b>Flag 1</b><span class="badge red">Blocks</span><span class="who">Check the released product</span></div><p><b>New name for Queue stats is in conflict (C1).</b> "Queue overview" (Jira INS-412) vs "Queues" (designer, two days later, "final build"). The designer message is newer but is not confirmation. Placeholder used everywhere</p></div></div>
       <p class="label" style="margin-top:16px">What my review caught that the helper missed</p>
-      <div class="was" style="padding:12px 16px"><p style="font-size:15px;color:var(--ink);margin:0">CS briefing: <span class="hl-red">"Old names still work as search terms in the help center."</span> No input says this. Plus 3 more fixes.</p><p class="s" style="margin-top:6px"><a href="../outputs/changes.html" style="color:var(--accent);font-weight:600;text-decoration:none">See all 4 changes ↗</a> · <a href="../outputs/" style="color:var(--accent);font-weight:600;text-decoration:none">Reviewed drafts ↗</a></p></div>
-      <p class="foot-note" style="margin-top:16px"><a class="btn" href="../#5">Back to the slides →</a></p>
+      <div class="was" style="padding:12px 16px"><p style="font-size:15px;color:var(--ink);margin:0 0 6px">CS briefing: <span class="hl-red">"Old names still work as search terms in the help center."</span> No input says this.</p><p style="font-size:15px;color:var(--ink);margin:0 0 6px">Emails: audiences and steps the review flagged were still in the drafts, such as beta companies getting Email 1.</p><p style="font-size:15px;color:var(--ink);margin:0">All runs: "The layout changed." Right to ask for a check, but the 3 inputs don't say that.</p><p class="s" style="margin-top:8px"><a href="../outputs/changes.html" style="color:var(--accent);font-weight:600;text-decoration:none">All 9 changes and 2 findings ↗</a> · <a href="../outputs/" style="color:var(--accent);font-weight:600;text-decoration:none">Reviewed drafts ↗</a></p></div>
+      <p class="foot-note" style="margin-top:12px"><a class="btn" href="../#5">Back to the slides →</a></p>
     </div>
   </div>
 </section>

@@ -12,123 +12,190 @@
 @font-face{font-family:Inter;src:url(/fonts/inter-cv/inter-latin-700-normal.woff2) format("woff2");font-weight:700}
 :root{--ink:#111827;--body:#374151;--muted:#6b7280;--line:#e5e7eb;--soft:#f6f7f9;--accent:#0527ff;--accent-soft:#e8ebff;--amber:#b54708;--amber-soft:#fef0c7;--green:#067647;--green-soft:#dcfae6}
 *{box-sizing:border-box}
-body{margin:0;font-family:Inter,ui-sans-serif,system-ui,sans-serif;color:var(--body);background:#f3f4f6;font-size:14.5px;line-height:1.45}
-.mockbar{background:#111827;color:#fff;font-size:12.5px;padding:7px 20px;display:flex;gap:16px;align-items:center}
-.mockbar a{color:#c7d0ff}
+body{margin:0;font-family:Inter,ui-sans-serif,system-ui,sans-serif;color:var(--body);background:#f7f8fa;font-size:14.5px;line-height:1.45}
+.mockbar{background:#111827;color:#fff;font-size:12.5px;padding:7px 24px;display:flex;gap:16px;align-items:center}
+.mockbar a{color:#c7d0ff;text-decoration:none}
 .mockbar span{margin-left:auto;color:#9ca3af}
-header{background:#fff;border-bottom:1px solid var(--line);padding:14px 28px;display:flex;align-items:center;gap:14px}
-header b{font-size:16px;color:var(--ink)}
-header .crumb{color:var(--muted)}
-main{max-width:1240px;margin:0 auto;padding:22px 28px 60px}
-.title{display:flex;align-items:flex-end;gap:16px;margin-bottom:16px}
-h1{font-size:26px;color:var(--ink);margin:0}
-.chip{font-size:12px;font-weight:700;border-radius:6px;padding:3px 9px;white-space:nowrap}
-.chip.amber{background:var(--amber-soft);color:var(--amber)}
-.chip.blue{background:var(--accent-soft);color:var(--accent)}
-.chip.green{background:var(--green-soft);color:var(--green)}
-.chip.grey{background:var(--soft);color:var(--muted);border:1px solid var(--line)}
-.title .meta{margin-left:auto;color:var(--muted);font-size:13px}
-.grid{display:grid;grid-template-columns:1fr 1fr 1fr;gap:16px}
-.card{background:#fff;border:1px solid var(--line);border-radius:10px;padding:16px 18px}
-.card h2{font-size:12px;letter-spacing:.07em;text-transform:uppercase;color:var(--muted);margin:0 0 10px;font-weight:600}
-.card p{margin:0 0 6px;color:var(--ink)}
-.span2{grid-column:span 2}.span3{grid-column:span 3}
+header{background:#fff;border-bottom:1px solid var(--line);padding:0 40px;display:flex;align-items:center;gap:28px;height:56px}
+header b{font-size:15px;color:var(--ink)}
+nav{display:flex;gap:24px;margin:0 auto;height:100%}
+nav a{display:flex;align-items:center;color:var(--body);text-decoration:none;font-size:14px;border-bottom:2px solid transparent;height:100%}
+nav a.on{color:var(--accent);border-bottom-color:var(--accent);font-weight:600}
+.pill{font-size:11px;font-weight:700;letter-spacing:.06em;background:var(--soft);border:1px solid var(--line);color:var(--muted);padding:3px 8px;border-radius:4px}
+main{max-width:1320px;margin:0 auto;padding:28px 40px 60px}
+.eyebrow{font-size:11.5px;font-weight:700;letter-spacing:.09em;text-transform:uppercase;color:var(--accent);margin:0}
+h1{font-size:28px;color:var(--ink);margin:4px 0 4px;letter-spacing:-.01em}
+.sub{color:var(--muted);margin:0 0 20px}
+.dates{display:grid;grid-template-columns:repeat(5,1fr);background:#fff;border:1px solid var(--line);border-radius:8px;margin-bottom:20px}
+.dates div{padding:10px 14px;border-left:1px solid var(--line)}.dates div:first-child{border-left:none}
+.dates b{display:block;color:var(--ink);font-size:14px}.dates span{font-size:12.5px;color:var(--muted)}
+.board{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:16px;align-items:start}
+.col{background:#fff;border:1px solid var(--line);border-top:3px solid var(--c);border-radius:4px;padding:12px;display:flex;flex-direction:column;gap:10px;min-height:300px}
+.col-head{display:flex;justify-content:space-between;align-items:center;padding:2px 4px 0}
+.col-name{font-weight:700;color:var(--ink);font-size:14px}.col-num{font-size:20px;font-weight:700;color:var(--ink)}
+.col-hint{font-size:12px;color:var(--muted);padding:0 4px 4px}
+.card{background:#fff;border:1px solid var(--line);border-radius:4px;padding:12px 12px 9px;text-align:left;font:inherit;color:inherit;cursor:pointer;width:100%;box-shadow:0 1px 2px rgba(16,24,40,.05)}
+.card:hover,.card.sel{border-color:var(--accent);box-shadow:0 0 0 1px var(--accent)}
+.area{font-size:10.5px;font-weight:700;letter-spacing:.05em;text-transform:uppercase;color:var(--accent)}
+.card-title{font-size:14.5px;font-weight:600;color:var(--ink);margin:4px 0 3px;line-height:1.35}
+.card-scope{font-size:12px;color:var(--muted)}
+.card-foot{display:flex;justify-content:space-between;gap:8px;margin-top:9px;padding-top:7px;border-top:1px solid var(--line);font-size:12px;color:var(--muted)}
+.oq{display:inline-flex;align-items:center;gap:5px}.dot{width:7px;height:7px;border-radius:50%;background:var(--green)}.dot.a{background:#f79009}
+.ph{background:var(--amber-soft);border-radius:3px;padding:0 3px;color:var(--ink)}
+.panel{display:none}.panel.on{display:block}
+.box{background:#fff;border:1px solid var(--line);border-radius:8px;padding:18px 20px;margin-bottom:16px}
 table{border-collapse:collapse;width:100%}
 th{text-align:left;font-size:11.5px;letter-spacing:.06em;text-transform:uppercase;color:var(--muted);font-weight:600;padding:0 12px 8px 0;border-bottom:1px solid var(--line)}
-td{padding:9px 12px 9px 0;border-bottom:1px solid var(--line);vertical-align:top;color:var(--ink)}
+td{padding:10px 12px 10px 0;border-bottom:1px solid var(--line);vertical-align:top;color:var(--ink)}
 tr:last-child td{border-bottom:none}
 td.m{color:var(--muted)}
-a{color:var(--accent);text-decoration:none;font-weight:500}
-a:hover{text-decoration:underline}
-.ph{background:var(--amber-soft);border-radius:3px;padding:0 3px}
-.tl{display:grid;grid-template-columns:repeat(5,1fr);gap:0;margin-top:4px}
-.tl div{border-top:3px solid var(--accent);padding:8px 10px 0 0}
-.tl div.later{border-top-color:#c7cdd8}
-.tl b{display:block;color:var(--ink);font-size:14px}
-.tl span{font-size:13px;color:var(--muted)}
-.brief{display:flex;gap:18px;align-items:center}
-.brief .when{font-weight:600;color:var(--ink)}
+a{color:var(--accent);text-decoration:none;font-weight:500}a:hover{text-decoration:underline}
+.chip{font-size:12px;font-weight:700;border-radius:6px;padding:3px 9px;white-space:nowrap;display:inline-block}
+.chip.amber{background:var(--amber-soft);color:var(--amber)}.chip.blue{background:var(--accent-soft);color:var(--accent)}.chip.grey{background:var(--soft);color:var(--muted);border:1px solid var(--line)}
+.note{font-size:13.5px;color:var(--muted);margin:0 0 14px}
+.cs h3{font-size:16px;color:var(--ink);margin:18px 0 4px}.cs h3:first-of-type{margin-top:4px}.cs p{margin:0 0 4px;color:var(--ink)}
+.scrim{position:fixed;inset:0;background:rgba(17,24,39,.25);opacity:0;pointer-events:none;transition:opacity .2s}.scrim.open{opacity:1;pointer-events:auto}
+.drawer{position:fixed;top:0;right:0;bottom:0;width:600px;max-width:100vw;background:#fff;transform:translateX(100%);transition:transform .22s;z-index:5;display:flex;flex-direction:column;box-shadow:-16px 0 40px rgba(0,0,0,.12)}
+.drawer.open{transform:none}
+.d-head{padding:22px 28px 16px;border-bottom:1px solid var(--line);border-top:4px solid var(--c,var(--accent))}
+.d-cat{font-size:12px;font-weight:700;color:var(--muted);padding-right:40px}.d-title{font-size:22px;color:var(--ink);margin:6px 0 12px;line-height:1.25}
+.close{position:absolute;right:20px;top:20px;border:1px solid var(--line);background:#fff;border-radius:6px;width:32px;height:32px;cursor:pointer;font-size:18px;color:var(--muted)}
+.meta{display:grid;grid-template-columns:1fr 1fr;gap:10px 20px}.meta .l{font-size:11px;letter-spacing:.06em;text-transform:uppercase;color:var(--muted);font-weight:600}.meta .v{color:var(--ink)}.meta .wide{grid-column:span 2}
+.d-body{padding:18px 28px 32px;overflow:auto;flex:1}
+.actions{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-bottom:18px}
+.action{border:1px solid var(--line);border-radius:6px;padding:12px 14px}.action .lab{font-size:11px;letter-spacing:.06em;text-transform:uppercase;color:var(--muted);font-weight:700;margin-bottom:4px}.action p{margin:0;color:var(--ink)}
+.action.you{background:var(--accent-soft);border-color:#c7d0ff}
+.s-label{font-size:11px;letter-spacing:.06em;text-transform:uppercase;color:var(--muted);font-weight:700;margin:16px 0 6px}
+.d-body p{margin:0 0 6px;color:var(--ink)}.d-body ul{margin:0;padding-left:18px}.d-body li{margin:4px 0;color:var(--ink)}
+.open-q{background:#fffaeb;border:1px solid #fedf89;border-radius:6px;padding:10px 14px}
 </style>
 </head>
 <body>
-<div class="mockbar"><b>Mock-up for the case study</b> · Based on a release hub I built at Lyric · Content from the case brief and the helper's reviewed drafts <a href="../">← Back to the slides</a><span>Not a real CloudTalk tool</span></div>
-<header><b>Release Preview Hub</b><span class="crumb">/ Upcoming releases / Insights replaces Stats</span></header>
+<div class="mockbar"><b>Mock-up for the case study</b> · Based on a release hub I built at Lyric · Content from the case brief and the reviewed drafts <a href="../">← Back to the slides</a><span>Not a real CloudTalk tool</span></div>
+<header><b>Release Preview Hub</b>
+  <nav><a href="#board" data-p="board" class="on">Internal briefing</a><a href="#materials" data-p="materials">Education materials</a><a href="#questions" data-p="questions">Open questions</a><a href="#share" data-p="share">Share with customers</a></nav>
+  <span class="pill">INTERNAL</span></header>
 <main>
-  <div class="title"><h1>Insights replaces Stats</h1><span class="chip amber">In review · 7 open questions</span><span class="meta">Product owner: PM · Education: Vidya</span></div>
-
-  <div class="grid">
-    <div class="card span2">
-      <h2>What's changing</h2>
-      <p>Reports move from Analytics &gt; Stats to <b>Insights</b>. Filters move to a side panel. Three reports are renamed. Agent activity export and Stats switch off.</p>
-      <p>New: Missed call trends, dashboards that refresh every 60 seconds, and custom dashboards on the top plan.</p>
-    </div>
-    <div class="card">
-      <h2>Customer impact</h2>
-      <p>Admins and supervisors look in a new place and see new report names.</p>
-      <p>Export users must move to a CSV in Settings before 15 April.</p>
-      <p style="color:var(--muted)">Agents are not affected.</p>
-    </div>
-
-    <div class="card span3">
-      <h2>Dates</h2>
-      <div class="tl">
-        <div><b>1 Feb</b><span>Beta: 200 companies</span></div>
-        <div><b>1 Mar</b><span>Insights for all 4,000; Stats behind a toggle</span></div>
-        <div><b>15 Mar</b><span>Custom dashboards: 600 top-plan companies</span></div>
-        <div><b>15 Apr</b><span>Stats and Agent activity export switch off</span></div>
-        <div class="later"><b>End of June</b><span>Stats switches off for the 40 biggest accounts</span></div>
-      </div>
-    </div>
-
-    <div class="card span3">
-      <h2>Who's affected and what they need to do</h2>
-      <table>
-        <tr><th style="width:26%">Customers</th><th style="width:16%">How many</th><th>What they need to do</th><th style="width:18%">By</th></tr>
-        <tr><td>Reporting admins and supervisors</td><td>1,800 companies opened Stats in 30 days</td><td>Find their reports in Insights; learn the new names</td><td>1 Mar</td></tr>
-        <tr><td>Agent activity export users</td><td>300 companies</td><td>Switch to the CSV export in Settings</td><td>15 Apr</td></tr>
-        <tr><td>Biggest accounts</td><td>40 accounts</td><td>Know their own Stats deadline</td><td>End of June</td></tr>
-        <tr><td>Top-plan companies</td><td>600 companies</td><td>Optional: set up custom dashboards</td><td>From 15 Mar</td></tr>
-        <tr><td>Beta companies</td><td>200 companies</td><td>Already in Insights; may have seen different names</td><td>1 Feb</td></tr>
-      </table>
-    </div>
-
-    <div class="card span2">
-      <h2>Education materials</h2>
-      <table>
-        <tr><th>Material</th><th>For</th><th>Status</th></tr>
-        <tr><td><a href="../outputs/cs-briefing.html">CS and Support briefing</a></td><td class="m">Support, CS</td><td><span class="chip blue">Reviewed draft</span> Unconfirmed items marked</td></tr>
-        <tr><td><a href="../outputs/article.html">Help article: find a report</a></td><td class="m">Customers, AI assistant</td><td><span class="chip amber">Blocked</span> Queue name, date-range steps</td></tr>
-        <tr><td><a href="../outputs/user-guide-updates.html">User guide updates</a></td><td class="m">Customers</td><td><span class="chip amber">Blocked</span> Same checks as the article</td></tr>
-        <tr><td><a href="../outputs/customer-emails.html">Customer emails (3)</a></td><td class="m">Reporting users, export users, 40 accounts</td><td><span class="chip amber">Waiting on PM</span> Dates, CSV, 40 accounts</td></tr>
-        <tr><td><a href="../outputs/video-script.html">Video script</a></td><td class="m">Customers</td><td><span class="chip grey">On hold</span> Until names are final</td></tr>
-        <tr><td><a href="../help/">In-product help</a></td><td class="m">Customers in Insights</td><td><span class="chip grey">Proposed</span> Mock-up</td></tr>
-        <tr><td>Onboarding tours (2)</td><td class="m">New customers</td><td><span class="chip grey">Not started</span></td></tr>
-      </table>
-    </div>
-
-    <div class="card">
-      <h2>Talking points for Sales</h2>
-      <p>Custom dashboards are for the top plan only, from 15 March.</p>
-      <p style="color:var(--muted)">No steps yet: guide to follow after launch.</p>
-      <h2 style="margin-top:18px">Pre-release briefing</h2>
-      <div class="brief"><span class="when"><span class="ph">[Date: to schedule]</span>, before 1 Feb</span></div>
-      <p style="color:var(--muted);margin-top:6px">Questions raised in the briefing are added below and followed up here.</p>
-    </div>
-
-    <div class="card span3">
-      <h2>Open questions</h2>
-      <table>
-        <tr><th style="width:44%">Question</th><th style="width:22%">Owner</th><th>Blocks</th></tr>
-        <tr><td>New name for Queue stats: "Queue overview" or "Queues"?</td><td>Check in the released product</td><td>Article, guide, emails 1 and 3, video</td></tr>
-        <tr><td>Exact steps to set the date range in the new side panel</td><td>Check in the released product</td><td>Article, guide, video</td></tr>
-        <tr><td>Where the CSV export is in Settings, and from when</td><td>PM; check in the product</td><td>Email 2, CSV how-to</td></tr>
-        <tr><td>40 accounts: how they keep Stats, whether the export stays, exact June date</td><td>PM</td><td>Email 3, account-manager briefing</td></tr>
-        <tr><td>Which report now holds the hourly call heatmap</td><td>Check in the released product</td><td>Article "Removed" table</td></tr>
-        <tr><td>Who can use the Use old Stats toggle, and where it is</td><td>Engineering or QA</td><td>Article note, emails</td></tr>
-        <tr><td>Confirm 1 Feb, 1 Mar and 15 Mar</td><td>PM</td><td>All emails</td></tr>
-      </table>
-    </div>
+  <p class="eyebrow">Upcoming release</p>
+  <h1>Insights replaces Stats</h1>
+  <p class="sub">For Support, CS, Sales and account managers. Read before 1 Feb. Click a card for what to say and do.</p>
+  <div class="dates">
+    <div><b>1 Feb</b><span>Beta: 200 companies</span></div>
+    <div><b>1 Mar</b><span>Insights for all 4,000</span></div>
+    <div><b>15 Mar</b><span>Custom dashboards: 600 top-plan companies</span></div>
+    <div><b>15 Apr</b><span>Stats and Agent activity export switch off</span></div>
+    <div><b>End of June</b><span>Stats switches off for the 40 biggest accounts</span></div>
   </div>
+
+  <section class="panel on" id="p-board"><div class="board" id="board"></div>
+    <p class="note" style="margin-top:16px">Pre-release briefing for Support and CS: <span class="ph">[Date: to schedule]</span>, before 1 Feb. Questions raised there are added to Open questions.</p></section>
+
+  <section class="panel" id="p-materials"><div class="box"><table>
+    <tr><th style="width:30%">Material</th><th style="width:26%">For</th><th>Status</th></tr>
+    <tr><td><a href="../outputs/cs-briefing.html">CS and Support briefing</a></td><td class="m">Support, CS</td><td><span class="chip blue">Reviewed draft</span> Unconfirmed items marked</td></tr>
+    <tr><td><a href="../outputs/article.html">Help article: find a report</a></td><td class="m">Customers, AI assistant</td><td><span class="chip amber">Blocked</span> Queue name, date-range steps</td></tr>
+    <tr><td><a href="../outputs/troubleshooting.html">Troubleshooting: reports in Insights</a></td><td class="m">Customers, AI assistant</td><td><span class="chip amber">Blocked</span> Same checks as the article</td></tr>
+    <tr><td><a href="../outputs/user-guide-updates.html">User guide updates</a></td><td class="m">Customers</td><td><span class="chip amber">Blocked</span> Same checks as the article</td></tr>
+    <tr><td><a href="../outputs/customer-emails.html">Customer emails (3)</a></td><td class="m">Reporting users, export users, 40 accounts</td><td><span class="chip amber">Waiting on PM</span> Dates, CSV, 40 accounts, beta note</td></tr>
+    <tr><td><a href="../outputs/video-script.html">Video script</a></td><td class="m">Customers</td><td><span class="chip grey">On hold</span> Until names are final</td></tr>
+    <tr><td>Beta guidance</td><td class="m">200 beta companies</td><td><span class="chip grey">Proposed</span> Labeled beta steps beside current Stats guidance</td></tr>
+    <tr><td>Custom dashboards guide</td><td class="m">600 top-plan companies</td><td><span class="chip grey">Proposed</span> Prepare with pre-release access, verify before launch, publish 15 March</td></tr>
+    <tr><td><a href="../help/">In-product help</a></td><td class="m">Customers in Insights</td><td><span class="chip grey">Proposed</span> Mock-up</td></tr>
+    <tr><td>Onboarding tours (2)</td><td class="m">New customers</td><td><span class="chip grey">Not started</span></td></tr>
+  </table></div></section>
+
+  <section class="panel" id="p-questions"><div class="box"><table id="qtable"></table></div></section>
+
+  <section class="panel" id="p-share"><div class="box cs">
+    <p class="note">Only customer-safe fields: what customers need to know and what they need to do. Owners and open questions stay on this page. <b>Not ready to send:</b> highlighted items are still open.</p>
+    <div id="share"></div></div></section>
 </main>
+
+<div class="scrim" id="scrim"></div>
+<aside class="drawer" id="drawer" aria-hidden="true"><button class="close" id="close" aria-label="Close">×</button>
+  <div class="d-head" id="dhead"></div><div class="d-body" id="dbody"></div></aside>
+
+<script>
+var Q = {
+  queue:'New name for Queue stats: "Queue overview" or "Queues"? (Check in the released product)',
+  steps:'Exact steps to set the date range in the side panel (Check in the released product)',
+  csv:'Where the CSV export is in Settings, and from when (PM)',
+  exp40:'Agent activity export date for the 40 biggest accounts (PM)',
+  keep40:'How the 40 accounts keep Stats, and the exact day in June (PM)',
+  toggle:'Where the Use old Stats toggle is, and who can use it (Engineering or QA)',
+  heat:'Which report now holds the hourly call heatmap (Check in the released product)',
+  refresh:'How often report data updates (Engineering or QA)',
+  beta:'Feedback route for beta companies, and whether they saw a different queue name (PM)',
+  access:'Pre-release access for the education team (PM)'
+};
+var COLS = [
+  {k:'action',name:'Immediate action',hint:'Something stops working unless the customer acts.',c:'#111827'},
+  {k:'heads',name:'Heads up',hint:'Nothing breaks, but users find something in a new place.',c:'#0527ff'},
+  {k:'visible',name:'Visible change',hint:'Users notice a difference. Nothing to relearn.',c:'#8b9bff'},
+  {k:'optional',name:'Optional',hint:'New things customers can choose to use.',c:'#9ca3af'}
+];
+var ROWS = [
+  {id:'export',cat:'action',area:'Reports',title:'Agent activity export switches off',scope:'300 companies used it in the last 30 days',when:'15 April. For the 40 biggest accounts: <span class="ph">to confirm</span>',
+   you:'Contact export users before 15 April and help them set up the CSV export in Settings.',cust:'Move to the CSV export in Settings before 15 April.',
+   know:'On 15 April, Agent activity export switches off. Its data moves to a CSV export in Settings.',q:['csv','exp40'],
+   mat:[['Customer email 2','../outputs/customer-emails.html'],['CSV export how-to: not written yet',null]]},
+  {id:'stats',cat:'action',area:'Navigation',title:'Stats switches off',scope:'All companies. The 40 biggest accounts keep Stats until the end of June',when:'15 April. 40 biggest accounts: end of June',
+   you:'Help customers who still use Stats move to Insights before 15 April. Refer requests for more time to the PM.',cust:'Use Insights before 15 April. Until then, admins can switch back with the Use old Stats toggle.',
+   know:'From 1 March, reports are in Insights. Stats switches off on 15 April for most companies, and at the end of June for some.',q:['toggle','keep40'],
+   mat:[['Help article, note','../outputs/article.html'],['Customer emails 1 and 3','../outputs/customer-emails.html'],['CS briefing','../outputs/cs-briefing.html']]},
+  {id:'move',cat:'heads',area:'Navigation',title:'Reports move to Insights, and filters move to a side panel',scope:'All 4,000 companies. 1,800 opened Stats in the last 30 days',when:'1 March',
+   you:'Point customers to Insights in the left menu, and to the side panel for filters.',cust:'None required. Open Insights in the left menu.',
+   know:'Reports move from Analytics > Stats to Insights in the left menu. Filters move to a side panel.',q:['steps'],
+   mat:[['Help article','../outputs/article.html'],['Troubleshooting article','../outputs/troubleshooting.html'],['In-product help (mock-up)','../help/']]},
+  {id:'rename',cat:'heads',area:'Reports',title:'Three reports have new names',scope:'Everyone who uses these reports',when:'1 March',
+   you:'Use the old-to-new names table. Don\'t quote either queue report name until it is confirmed.',cust:'None required.',
+   know:'Call log summary is now Call overview. Agent performance is now Team performance. Queue stats is now <span class="ph">[Queue report name: to confirm]</span>.',q:['queue'],
+   mat:[['Help article, Renamed table','../outputs/article.html'],['Video script (on hold)','../outputs/video-script.html']]},
+  {id:'heat',cat:'heads',area:'Reports',title:'Hourly call heatmap merges into another report',scope:'Everyone who uses the heatmap',when:'1 March',
+   you:'Tell customers the heatmap is now part of another report. Don\'t name the report until it is confirmed.',cust:'None required.',
+   know:'The hourly call heatmap is now part of <span class="ph">[Report name: to confirm]</span>.',q:['heat'],
+   mat:[['Help article, Removed table','../outputs/article.html']]},
+  {id:'beta',cat:'heads',area:'Beta',title:'Beta: 200 companies get Insights early',scope:'200 beta companies',when:'1 Feb',
+   you:'Know which companies are in the beta. Beta guidance sits beside the current Stats guidance until 1 March.',cust:'Use the beta guidance. Send feedback through <span class="ph">[Feedback route: to confirm]</span>.',
+   know:'Insights is in beta for some companies. Beta instructions are labeled, and apply only if beta is enabled for your company.',q:['beta'],
+   mat:[['Beta guidance (proposed)',null]]},
+  {id:'refresh',cat:'visible',area:'Dashboards',title:'Dashboards refresh every 60 seconds',scope:'Everyone who uses dashboards',when:'1 March',
+   you:'Say dashboards refresh every 60 seconds. Don\'t say reports are live.',cust:'None.',
+   know:'Dashboards in Insights refresh every 60 seconds.',q:['refresh'],
+   mat:[['CS briefing','../outputs/cs-briefing.html']]},
+  {id:'missed',cat:'optional',area:'Reports',title:'New report: Missed call trends',scope:'Part of Insights',when:'1 March',
+   you:'Mention it when customers ask about missed calls.',cust:'None. Optional to use.',
+   know:'Insights includes a new report, Missed call trends.',q:[],
+   mat:[['Help article','../outputs/article.html']]},
+  {id:'custom',cat:'optional',area:'Dashboards',title:'Custom dashboards on the top plan',scope:'600 top-plan companies',when:'15 March',
+   you:'Sales: position custom dashboards as a top-plan feature from 15 March.',cust:'None. Optional to set up.',
+   know:'From 15 March, top-plan companies can build custom dashboards.',q:['access'],
+   mat:[['Guide: prepared with pre-release access, verified before launch, published on 15 March',null]]}
+];
+var $=function(id){return document.getElementById(id)};
+function col(k){return COLS.filter(function(c){return c.k===k})[0]}
+function card(r){var n=r.q.length;return '<button class="card" data-id="'+r.id+'"><div class="area">'+r.area+'</div><div class="card-title">'+r.title+'</div><div class="card-scope">'+r.scope+'</div><div class="card-foot"><span>'+r.when.replace(/<[^>]+>/g,'').split('.')[0]+'</span><span class="oq"><span class="dot'+(n?' a':'')+'"></span>'+(n?n+' open':'Confirmed')+'</span></div></button>'}
+$('board').innerHTML=COLS.map(function(c){var rs=ROWS.filter(function(r){return r.cat===c.k});return '<div class="col" style="--c:'+c.c+'"><div class="col-head"><span class="col-name">'+c.name+'</span><span class="col-num">'+rs.length+'</span></div><div class="col-hint">'+c.hint+'</div>'+rs.map(card).join('')+'</div>'}).join('');
+function open(id){var r=ROWS.filter(function(x){return x.id===id})[0];if(!r)return;var c=col(r.cat);
+  document.querySelectorAll('.card').forEach(function(b){b.classList.toggle('sel',b.dataset.id===id)});
+  $('dhead').style.setProperty('--c',c.c);
+  $('dhead').innerHTML='<div class="d-cat">'+c.name+' · '+c.hint+'</div><h2 class="d-title">'+r.title+'</h2><div class="meta"><div class="wide"><div class="l">Who it affects</div><div class="v">'+r.scope+'</div></div><div><div class="l">When</div><div class="v">'+r.when+'</div></div><div><div class="l">Area</div><div class="v">'+r.area+'</div></div></div>';
+  $('dbody').innerHTML='<div class="actions"><div class="action you"><div class="lab">Your action</div><p>'+r.you+'</p></div><div class="action"><div class="lab">Customer action</div><p>'+r.cust+'</p></div></div>'+
+   (r.q.length?'<div class="open-q"><div class="s-label" style="margin-top:0">Still open: check before you say it</div><ul>'+r.q.map(function(k){return '<li>'+Q[k]+'</li>'}).join('')+'</ul></div>':'')+
+   '<div class="s-label">What customers need to know</div><p>'+r.know+'</p>'+
+   '<div class="s-label">Education materials</div><ul>'+r.mat.map(function(m){return '<li>'+(m[1]?'<a href="'+m[1]+'">'+m[0]+'</a>':m[0])+'</li>'}).join('')+'</ul>';
+  $('drawer').classList.add('open');$('scrim').classList.add('open');$('drawer').setAttribute('aria-hidden','false')}
+function shut(){$('drawer').classList.remove('open');$('scrim').classList.remove('open');$('drawer').setAttribute('aria-hidden','true');document.querySelectorAll('.card').forEach(function(b){b.classList.remove('sel')})}
+$('board').addEventListener('click',function(e){var b=e.target.closest('.card');if(b)open(b.dataset.id)});
+$('close').onclick=shut;$('scrim').onclick=shut;addEventListener('keydown',function(e){if(e.key==='Escape')shut()});
+var used={};ROWS.forEach(function(r){r.q.forEach(function(k){(used[k]=used[k]||[]).push(r.title)})});
+$('qtable').innerHTML='<tr><th style="width:52%">Question (owner)</th><th>Affects</th></tr>'+Object.keys(Q).map(function(k){return '<tr><td>'+Q[k]+'</td><td class="m">'+(used[k]||[]).join('; ')+'</td></tr>'}).join('');
+$('share').innerHTML=ROWS.map(function(r){return '<h3>'+r.title+'</h3><p>'+r.know+'</p>'+(/^None/.test(r.cust)?'':'<p><b>What to do:</b> '+r.cust+'</p>')}).join('');
+function route(){var h=location.hash.slice(1)||'board',p=h.split('/')[0];if(!document.getElementById('p-'+p))p='board';
+  document.querySelectorAll('.panel').forEach(function(x){x.classList.toggle('on',x.id==='p-'+p)});
+  document.querySelectorAll('nav a').forEach(function(a){a.classList.toggle('on',a.dataset.p===p)});
+  var c=h.split('/')[1];if(c)open(c);else shut()}
+addEventListener('hashchange',route);route();
+</script>
 </body>
 </html>

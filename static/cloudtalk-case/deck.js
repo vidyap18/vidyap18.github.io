@@ -8,5 +8,7 @@
   addEventListener('resize',fit);
   addEventListener('keydown',function(e){var k=e.key;if(k==='ArrowRight'||k==='PageDown'||k===' '){e.preventDefault();go(i+1)}else if(k==='ArrowLeft'||k==='PageUp'){e.preventDefault();go(i-1)}else if(k==='Home')go(0);else if(k==='End')go(s.length-1);else if((k==='n'||k==='N')&&nb)nb.classList.toggle('on')});
   document.addEventListener('click',function(e){if(e.target.closest('a,button,#notes,.pane,.flags,.doc,.md'))return;go(e.clientX>innerWidth/2?i+1:i-1)});
+  addEventListener('hashchange',function(){var n=(parseInt(location.hash.slice(1))||1)-1;if(n!==i)go(n)});
+  addEventListener('pageshow',function(){go((parseInt(location.hash.slice(1))||1)-1)});
   fit();go((parseInt(location.hash.slice(1))||1)-1);
 })();

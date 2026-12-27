@@ -40,7 +40,7 @@ a.lk{color:var(--accent);text-decoration:none;font-size:16px;font-weight:600;whi
 .bx li{font-size:18px;line-height:1.5;color:var(--ink)}
 .bx li a{color:var(--accent);text-decoration:none;font-weight:600}
 .bx .later{font-size:15px;color:var(--muted);margin-top:10px}
-.approve{margin-top:18px;font-size:20px;color:var(--ink);border-left:3px solid var(--accent);padding:4px 0 4px 16px}
+.approve{margin-top:18px;font-size:18px;line-height:1.45;color:var(--ink);border-left:3px solid var(--accent);padding:4px 0 4px 16px}
 .example{font-size:18px;line-height:1.45;color:var(--body);margin-top:30px;max-width:1000px}
 
 /* 4 */
@@ -91,7 +91,11 @@ a.lk{color:var(--accent);text-decoration:none;font-size:16px;font-weight:600;whi
 .when{font-size:17px;color:var(--ink);background:var(--accent-soft);border-radius:8px;padding:8px 14px;align-self:flex-start;margin:-12px 0 16px}
 .t10 td{font-size:16.5px;line-height:1.4;padding:10px 16px 10px 0}
 .t10 td:first-child{font-size:18px}
-.after{display:grid;grid-template-columns:1fr 1fr;gap:24px;margin-top:auto}
+.after{display:grid;grid-template-columns:1fr;gap:24px;margin-top:auto}
+.goal{font-size:18px;line-height:1.45;color:var(--ink);border-left:3px solid var(--accent);padding:4px 0 4px 16px;margin:0 0 14px}
+.t11 td{font-size:19px;line-height:1.4;padding:14px 16px 14px 0}
+.skill{margin-top:36px;border:1px solid var(--line);border-left:4px solid var(--accent);border-radius:0 10px 10px 0;padding:14px 20px}
+.skill .label{margin-bottom:4px}.skill p:last-child{font-size:17px;line-height:1.5;color:var(--ink);margin:0}
 .after p{font-size:15.5px;line-height:1.45;color:var(--body);background:var(--soft);border-radius:8px;padding:11px 15px}
 
 /* 11 */
@@ -165,10 +169,10 @@ a.lk{color:var(--accent);text-decoration:none;font-size:16px;font-weight:600;whi
     <div class="ar">→</div>
     <div class="bx"><p class="label">Draft outputs</p><ul><li><a href="outputs/article.html">Help article</a></li><li><a href="outputs/user-guide-updates.html">Guide updates</a></li><li><a href="outputs/cs-briefing.html">CS briefing</a></li><li><a href="outputs/customer-emails.html">Customer emails</a></li><li><a href="outputs/video-script.html">Video script</a></li></ul></div>
   </div>
-  <p class="approve">A person verifies and approves the drafts before they are used.</p>
+  <p class="approve">Use the supplied case facts for planning. Before publishing, verify changed instructions, resolve conflicts, and confirm availability, dates, or limits that customers will act on. Reuse approved facts.</p>
   <p class="example"><b>Example:</b> the sources disagree about the new queue report name. The helper flags it in every affected draft, so the reviewer knows everywhere it needs correcting.</p>
   <div class="foot"><span>Vidya Patil</span><span>3</span></div>
-  <div class="notes">I give the helper the release information once, and it prepares the materials consistently. The checks in the middle are what make the drafts trustworthy enough to review quickly. The helper doesn't resolve the report-name conflict; it makes it visible everywhere it matters. Each output name opens the actual draft.</div>
+  <div class="notes">I give the helper the release information once, and it prepares the materials consistently. The checks in the middle are what make the drafts trustworthy enough to review quickly. The helper doesn't resolve the report-name conflict; it makes it visible everywhere it matters. Each output name opens the actual draft. If asked whether this creates another approval queue: no. The analysis marks many facts unconfirmed because it can't know which are approved. In practice, facts already in an approved release record are reused without asking owners again. Only changed instructions, real conflicts, and the dates, availability and limits customers act on get checked before publishing.</div>
 </section>
 
 <!-- 4 -->
@@ -276,17 +280,17 @@ a.lk{color:var(--accent);text-decoration:none;font-size:16px;font-weight:600;whi
     <div class="adv">Reminder to the 40</div>
 
     <div class="rl">How-to guidance</div>
-    <div>Beta guide · walkthrough · feedback route</div>
+    <div>Labeled beta guidance beside current Stats guidance · walkthrough · feedback route</div>
     <div>CSV how-to, <span class="hl-amber">once its date is confirmed</span></div>
     <div>Help articles · in-product help · tours · live session</div>
-    <div>Custom dashboards guide and session</div>
+    <div>Custom dashboards guide, prepared with pre-release access · session</div>
     <div class="e">—</div>
     <div>Legacy Stats guidance retired after</div>
   </div>
   <p style="margin-top:14px;font-size:16px;color:var(--body)">Advance notice explains what's changing. How-to guidance goes live only when that audience can use the feature.</p>
   <div class="links" style="margin-top:auto"><span class="label">Drafts</span><a class="lk" href="outputs/customer-emails.html">Open the customer emails ↗</a><a class="lk" href="outputs/cs-briefing.html">Open the CS briefing ↗</a><a class="lk" href="outputs/user-guide-updates.html">Open the guide updates ↗</a><a class="lk" href="outputs/video-script.html">Open the video script ↗</a></div>
   <div class="foot"><span>Vidya Patil</span><span>8</span></div>
-  <div class="notes">Product dates are the anchors; the question is what must be ready before each audience gets the change. Public docs and the AI assistant give both retirement dates and say "ask your account manager." I'd hold the video until report names are final, because "Queue overview" changed within two days. Still open: which report "Hourly call heatmap" merges into, and whether the 40 accounts get Insights on 1 March like everyone else.</div>
+  <div class="notes">Product dates are the anchors; the question is what must be ready before each audience gets the change. Public docs and the AI assistant give both retirement dates and say "ask your account manager." I'd hold the video until report names are final, because "Queue overview" changed within two days. Still open: which report "Hourly call heatmap" merges into, and whether the 40 accounts get Insights on 1 March like everyone else. Beta, as a proposed approach: publish clearly labeled beta guidance alongside current Stats guidance. Test that the assistant explains eligibility and asks whether beta is enabled before giving beta instructions. If those tests fail, keep beta instructions outside its indexed sources until corrected. On 1 March, Insights becomes the default guidance. Custom dashboards: prepare the guide with pre-release access, verify it before launch, and publish it when the 600 companies get access on 15 March.</div>
 </section>
 
 <!-- 9 -->
@@ -303,7 +307,7 @@ a.lk{color:var(--accent);text-decoration:none;font-size:16px;font-weight:600;whi
         <li><b>Search terms</b> so old report names lead to current guidance</li>
         <li><b>Test with beta users</b> before general release</li>
       </ul>
-      <a class="lk" href="help/">Try the in-product help ↗</a>
+      <a class="lk" href="help/">Try the in-product help ↗</a><br><a class="lk" href="outputs/troubleshooting.html">Read the troubleshooting article ↗</a>
     </div>
   </div>
   <div class="foot"><span>Vidya Patil</span><span>9</span></div>
@@ -315,19 +319,36 @@ a.lk{color:var(--accent);text-decoration:none;font-size:16px;font-weight:600;whi
   <div class="sec">Part 2 · The Insights rollout</div>
   <h2 style="margin-bottom:20px">What I would measure</h2>
   <p class="when">First check: around 15 March, two weeks after general release</p>
+  <p class="goal"><b>Proposed launch guardrail (provisional):</b> report-finding tickets stay at or below about 80 per two weeks, while reporting activity among previously active companies holds.</p>
   <table class="t10">
     <tr><th style="width:20%">Area</th><th style="width:46%">What I'd track</th><th>What it tells me</th></tr>
     <tr><td>Feature adoption</td><td>Insights use among the 1,800 previously active companies; reports opened; switches back to Stats; replacement CSV exports</td><td>Are customers moving to the new workflows?</td></tr>
     <tr><td>Help effectiveness</td><td>Clicks on help links in Insights; article visits; searches with no results; article feedback</td><td>Do customers find and use the guidance?</td></tr>
     <tr><td>Support demand</td><td>Report-finding tickets; questions an existing article already answers</td><td>Where is published guidance still failing?</td></tr>
-    <tr><td>AI answers</td><td>A fixed set of questions with old and new names, paths and both retirement dates</td><td>Is the assistant giving the right instructions?</td></tr>
+    <tr><td>AI answers</td><td>A fixed set of questions: old and new names, paths, both retirement dates, and beta eligibility</td><td>Is the assistant giving the right instructions?</td></tr>
   </table>
-  <div class="after"><p>This first check shows progress. Export migration continues until 15 April.</p><p>Custom dashboards launch on 15 March, so they get their own check later.</p></div>
+  <div class="after"><p>Fewer tickets because people stop using reports is not success. Export migration and custom dashboards get their own checks later.</p></div>
   <div class="foot"><span>Vidya Patil</span><span>10</span></div>
-  <div class="notes">I look at adoption, help usage and support questions together. Are customers using Insights? Are they finding the guidance from the product? Are they still contacting Support about tasks our articles already cover? For a ticket about a task an article covers, I check which case it is: they never found it (improve in-product links and search), they read it and stayed stuck (fix the steps or screenshots), or the instructions are right and the task still fails (take it to Product and Engineering). An article visit doesn't mean the problem was solved, and a ticket doesn't always mean the writing is poor. A few task tests with admins explain what the numbers show. Compare equivalent periods and eligible audiences.</div>
+  <div class="notes">The goal: 160 report-finding tickets last month is about 80 per two weeks. During migration, I want that number not to rise, compared over periods of the same length. That means avoiding an increase, not proving the education worked; I'd set a reduction target once the baseline is validated. It only counts if reporting activity among previously active companies holds: fewer tickets because people gave up on reports would not be success. I look at adoption, help usage and support questions together. An article visit doesn't mean the problem was solved. A few task tests with admins explain why customers struggle. The AI checks include asking about beta, to test that the assistant explains eligibility first.</div>
 </section>
 
 <!-- 11 -->
+<section class="slide">
+  <div class="sec">Part 2 · The Insights rollout</div>
+  <h2 style="margin-bottom:20px">When tickets continue despite the help</h2>
+  <p class="why">A sample of tickets tells me which of three problems it is.</p>
+  <table class="t11">
+    <tr><th style="width:42%">Problem</th><th>My response</th></tr>
+    <tr><td>Customers never find the help</td><td>Contextual links inside Insights and better search</td></tr>
+    <tr><td>They find it but remain stuck</td><td>Improve the instructions, or investigate product usability with Product</td></tr>
+    <tr><td>The assistant retrieves incomplete or unsuitable content</td><td>Check the article's structure with the answer-readiness check below, then test retrieval</td></tr>
+  </table>
+  <div class="skill"><p class="label">A skill I'd build: Answer-readiness check</p><p>Reviews an article the way the AI assistant reads it: in pieces, without the rest of the page. It flags sections that don't make sense alone and facts that exist only inside tables. It recommends; a writer decides.</p></div>
+  <div class="foot"><span>Vidya Patil</span><span>11</span></div>
+  <div class="notes">A ticket about a task an article covers isn't automatically a writing problem. If people never find the article, the fix is in the product and in search. If they find it and stay stuck, I fix the steps, or take it to Product if the instructions are right and the task still fails. The third case is the AI assistant. The assistant reads articles in pieces, so a section that depends on the rest of the page, or a fact that exists only in a table, can come back incomplete. The skill checks for that, based on a retrieval-readiness skill I use at Lyric. It doesn't rewrite good articles: if an article is already clear and the assistant still answers badly, the problem may be in retrieval, and that goes to Engineering.</div>
+</section>
+
+<!-- 12 -->
 <section class="slide">
   <div class="sec">Summary</div>
   <h2 style="margin-bottom:10px">Ready for each release</h2>
@@ -337,7 +358,7 @@ a.lk{color:var(--accent);text-decoration:none;font-size:16px;font-weight:600;whi
     <div>Help available where customers need it<span>In the product, in search and in the AI assistant</span></div>
   </div>
   <p style="margin-top:auto"><a class="lk" style="font-size:18px" href="outputs/">Working example and supporting materials →</a></p>
-  <div class="foot"><span>Vidya Patil</span><span>11</span></div>
+  <div class="foot"><span>Vidya Patil</span><span>12</span></div>
   <div class="notes">That's how I would keep the education moving with the release, while checking that customers can actually complete their work.</div>
 </section>
 
@@ -355,7 +376,7 @@ a.lk{color:var(--accent);text-decoration:none;font-size:16px;font-weight:600;whi
         <li>Choose a report: <b>Call overview</b>, <b>Team performance</b> or <b class="hl-amber">[Queue report name: to confirm]</b>.</li>
         <li>Set the date range and click <b>Apply</b>.</li>
       </ol>
-      <p><span class="hl-red">Report data updates every hour.</span> Dashboards in Insights refresh every 60 seconds.</p>
+      <p><span class="hl-amber">Report data updates every hour.</span> Dashboards in Insights refresh every 60 seconds.</p>
       <p style="margin-top:10px;font-size:15px;color:var(--muted)">+ a Renamed table and a note on the 1 March date and the <b>Use old Stats</b> toggle</p>
     </div>
     <div>
@@ -379,7 +400,7 @@ a.lk{color:var(--accent);text-decoration:none;font-size:16px;font-weight:600;whi
     <div class="card">
       <p class="label">First run</p>
       <p class="x">3. Set the date range and click <b>Apply</b>.</p>
-      <p class="x"><span class="hl-red">Report data updates every hour.</span> Dashboards in Insights refresh every 60 seconds.</p>
+      <p class="x"><span class="hl-amber">Report data updates every hour.</span> Dashboards in Insights refresh every 60 seconds.</p>
       <p class="ann">Kept in the customer draft. Flagged as "reviewer to accept or fix".</p>
     </div>
     <div class="card">

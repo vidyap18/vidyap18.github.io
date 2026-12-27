@@ -1,0 +1,52 @@
+<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="robots" content="noindex, nofollow"><title>Troubleshooting reports in Insights · Vidya Patil</title><style>@font-face{font-family:Inter;src:url(/fonts/inter-cv/inter-latin-400-normal.woff2) format("woff2");font-weight:400}@font-face{font-family:Inter;src:url(/fonts/inter-cv/inter-latin-600-normal.woff2) format("woff2");font-weight:600}@font-face{font-family:Inter;src:url(/fonts/inter-cv/inter-latin-700-normal.woff2) format("woff2");font-weight:700}
+*{box-sizing:border-box}body{margin:0;font-family:Inter,ui-sans-serif,system-ui,sans-serif;color:#1c1e21;line-height:1.65;font-size:16px;background:#fff}
+a{color:#0527ff;text-decoration:none}a:hover{text-decoration:underline}
+.mockbar{background:#111827;color:#fff;font-size:12.5px;padding:7px 24px;display:flex;gap:16px}.mockbar a{color:#c7d0ff}.mockbar span{margin-left:auto;color:#9ca3af}
+.navbar{height:60px;border-bottom:1px solid #e5e7eb;display:flex;align-items:center;padding:0 24px;gap:22px;position:sticky;top:0;background:#fff;z-index:2}
+.navbar b{font-size:17px}.navbar .s{color:#6b7280;font-size:14px}.navbar .r{margin-left:auto;display:flex;gap:18px;font-size:14px}
+.wrap{display:grid;grid-template-columns:260px minmax(0,1fr) 220px;max-width:1360px;margin:0 auto}
+.side{border-right:1px solid #e5e7eb;padding:20px 12px;font-size:14.5px;position:sticky;top:60px;align-self:start;height:calc(100vh - 60px);overflow:auto}
+.side p{font-size:12px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:#6b7280;margin:16px 10px 6px}.side p:first-child{margin-top:0}
+.side a{display:block;padding:6px 10px;border-radius:6px;color:#1c1e21;line-height:1.35}.side a:hover{background:#f3f4f6;text-decoration:none}.side a.on{background:#e8ebff;color:#0527ff;font-weight:600}
+.doc{padding:28px 48px 80px;max-width:880px}
+.crumb{font-size:13.5px;color:#6b7280;margin-bottom:14px}.crumb span{margin:0 6px}
+.banner{border-left:4px solid #0527ff;background:#f3f5ff;border-radius:6px;padding:12px 16px;font-size:14.5px;margin-bottom:24px}.banner b{color:#111827}
+.banner.orig{border-left-color:#9ca3af;background:#f6f7f9}
+h1{font-size:38px;line-height:1.2;margin:0 0 16px;letter-spacing:-.015em}h2{font-size:28px;line-height:1.25;margin:36px 0 12px}h3{font-size:22px;margin:32px 0 10px}h4{font-size:18px;margin:22px 0 8px}
+table{border-collapse:collapse;width:100%;margin:12px 0 20px;font-size:15px;display:table}th,td{border:1px solid #dadde1;padding:8px 12px;text-align:left;vertical-align:top}th{background:#f6f7f9;font-weight:700}tr:nth-child(2n) td{background:#fafbfc}
+blockquote{margin:16px 0;padding:12px 16px;border-left:4px solid #0527ff;background:#f3f5ff;border-radius:6px}
+code{background:#f3f4f6;padding:1px 5px;border-radius:4px;font-size:14px}
+.hl-amber{background:#fef0c7;border-radius:3px;padding:0 3px}.hl-red{background:#fde4e2;border-radius:3px;padding:0 3px}
+ol,ul{padding-left:24px}li{margin:4px 0}
+.toc{padding:28px 16px;font-size:13.5px;position:sticky;top:60px;align-self:start}.toc p{font-weight:700;margin:0 0 8px}.toc a{display:block;color:#525860;padding:3px 0 3px 10px;border-left:1px solid #e5e7eb;line-height:1.35}
+.exp{border:1px solid #dadde1;border-radius:8px;margin:12px 0;background:#fff}.exp summary{cursor:pointer;font-weight:700;padding:14px 18px;list-style:none;display:flex;justify-content:space-between;font-size:17px}.exp summary::after{content:"\25BE";color:#6b7280}.exp[open] summary{border-bottom:1px solid #e5e7eb}.exp summary::-webkit-details-marker{display:none}
+.exp-b{padding:6px 18px 10px}.exp-b p{margin:10px 0}.exp-b i{font-style:italic;color:#111827;font-weight:600}
+.mail{border:1px solid #dadde1;border-radius:10px;margin:22px 0;overflow:hidden}.mail .lab{display:block;font-size:11.5px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:#6b7280}
+.mail-aud{background:#f6f7f9;padding:10px 18px;font-size:14px;border-bottom:1px solid #e5e7eb}.mail-h{padding:12px 18px;border-bottom:1px solid #e5e7eb;font-size:17px}.mail-b{padding:6px 18px 10px}.mail-b h3{font-size:16px;margin:16px 0 4px}
+.foot{margin-top:40px;padding-top:14px;border-top:1px solid #e5e7eb;font-size:13.5px;color:#6b7280}
+.list li{margin:10px 0}.list span{color:#6b7280;font-size:14.5px}</style></head><body>
+<div class="mockbar"><b>Drafts for the case study</b> · Laid out like a help center so they read as customers would see them <a href="../">← Back to the slides</a><span>Not CloudTalk's help center</span></div>
+<header class="navbar"><b>Help center</b><span class="s">Drafts for review</span><span class="r"><a href="../outputs/">All outputs</a><a href="../demo/">Demo</a><a href="../">Slides</a></span></header>
+<div class="wrap"><nav class="side"><p>Help center drafts</p><a href="../outputs/article.html">How to find a report in Insights</a><a href="../outputs/troubleshooting.html" class=on>Troubleshooting reports in Insights</a><a href="../outputs/user-guide-updates.html">User guide updates</a><p>Internal drafts</p><a href="../outputs/cs-briefing.html">CS briefing</a><a href="../outputs/customer-emails.html">Customer emails</a><a href="../outputs/video-script.html">Video script</a><p>Review</p><a href="../outputs/changes.html">What my review changed</a><a href="../outputs/review.html">Helper&#x27;s review notes</a><a href="../outputs/analysis.html">Helper&#x27;s shared analysis</a><p>Mock-ups</p><a href="../hub/">Release Preview Hub</a><a href="../help/">In-product help</a></nav><main class="doc"><div class="crumb">Help center<span>›</span>Insights<span>›</span>Troubleshooting reports in Insights</div><div class="banner"><b>Draft · Written with AI from the reviewed drafts, in the troubleshooting format I use at Lyric · Not published.</b> Not a helper output: the helper did not produce troubleshooting articles.</div><h1>Troubleshooting reports in Insights</h1>
+<p>This page explains common problems finding and using reports after the move from Stats to Insights, and how to fix them.</p>
+<details class="exp" id="i-can-t-find-stats-in-analytics" open><summary>I can't find Stats in Analytics</summary><div class="exp-b">
+<p><i>What you see:</i> <b>Analytics &gt; Stats</b> is no longer where your reports are.</p>
+<p><i>Why it happens:</i> On 1 March, reports moved from Analytics &gt; Stats to <b>Insights</b> in the left menu.</p>
+<p><i>How to fix it:</i> In the left menu, click <b>Insights</b>. Until 15 April, admins can switch back to Stats with the <b>Use old Stats</b> toggle. <span class="hl-amber">[Toggle location and who can use it: to confirm]</span></p>
+</div></details><details class="exp" id="a-report-i-use-is-missing-or-has-a-new-name"><summary>A report I use is missing or has a new name</summary><div class="exp-b">
+<p><i>What you see:</i> You can't find a report by its old name.</p>
+<p><i>Why it happens:</i> Three reports were renamed, and one was merged into another report.</p>
+<p><i>How to fix it:</i> Use the new name:</p>
+<ul><li>Call log summary is now <b>Call overview</b>.</li><li>Agent performance is now <b>Team performance</b>.</li><li>Queue stats is now <span class="hl-amber">[Queue report name: to confirm]</span>.</li><li>The hourly call heatmap is now part of <span class="hl-amber">[Report name: to confirm]</span>.</li></ul>
+</div></details><details class="exp" id="i-can-t-find-the-date-range-or-other-filters"><summary>I can't find the date range or other filters</summary><div class="exp-b">
+<p><i>What you see:</i> The filters aren't where they were in Stats.</p>
+<p><i>Why it happens:</i> In Insights, filters are in a side panel.</p>
+<p><i>How to fix it:</i> <span class="hl-amber">[Steps to set the date range in the side panel: to confirm]</span></p>
+</div></details><details class="exp" id="agent-activity-export-is-missing"><summary>Agent activity export is missing</summary><div class="exp-b">
+<p><i>What you see:</i> You can't find <b>Agent activity export</b>.</p>
+<p><i>Why it happens:</i> Agent activity export switches off on 15 April for most companies. Its data moves to a CSV export in <b>Settings</b>. <span class="hl-amber">[Export date for companies that keep Stats until the end of June: to confirm]</span></p>
+<p><i>How to fix it:</i> Use the CSV export in <b>Settings</b>. See <span class="hl-amber">[CSV export how-to: to write once the export is available]</span>.</p>
+</div></details><details class="exp" id="report-names-differ-from-what-i-saw-in-the-beta"><summary>Report names differ from what I saw in the beta</summary><div class="exp-b">
+<p><i>What you see:</i> A report has a different name from the one you saw during the beta.</p>
+<p><i>Why it happens:</i> <span class="hl-amber">[Whether report names changed after the beta: to confirm]</span></p>
+<p><i>How to fix it:</i> Use the names on this page. See <b>A report I use is missing or has a new name</b>.</p></div></details><div class="foot">Not published. Highlighted text is unconfirmed and must be checked before use.</div></main><aside class="toc"><p>On this page</p><a href=#i-can-t-find-stats-in-analytics>I can&#x27;t find Stats in Analytics</a><a href=#a-report-i-use-is-missing-or-has-a-new-name>A report I use is missing or has a new name</a><a href=#i-can-t-find-the-date-range-or-other-filters>I can&#x27;t find the date range or other filters</a><a href=#agent-activity-export-is-missing>Agent activity export is missing</a><a href=#report-names-differ-from-what-i-saw-in-the-beta>Report names differ from what I saw in the beta</a></aside></div></body></html>
