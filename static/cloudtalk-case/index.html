@@ -189,9 +189,9 @@ a.lk{color:var(--accent);text-decoration:none;font-size:16px;font-weight:600;whi
 .v2 .links{margin-top:auto}
 .v2 .foot{bottom:22px}
 /* v2 · 2 journey */
-.jrny{position:relative;display:grid;grid-template-columns:repeat(4,1fr);gap:18px;flex:1;min-height:0;padding-top:30px;margin-bottom:14px}
+.jrny{position:relative;display:grid;grid-template-columns:repeat(4,1fr);gap:18px;padding-top:30px;margin-bottom:12px}
 .jrny .rail{position:absolute;left:0;right:0;top:6px;height:2px;background:var(--ink);transform-origin:left}
-.jstage{position:relative;background:#f5f6fa;border-radius:2px;padding:18px 20px;display:flex;flex-direction:column;gap:10px}
+.jstage{position:relative;background:#f5f6fa;border-radius:2px;padding:16px 20px;display:flex;flex-direction:column;gap:8px}
 .jstage::before{content:"";position:absolute;left:0;top:-30px;width:14px;height:14px;background:var(--accent)}
 .jstage .no{font-size:13px;font-weight:700;color:var(--muted);letter-spacing:.1em}
 .jstage h3{font-size:22px;margin:0;color:var(--ink);line-height:1.2}
@@ -222,7 +222,7 @@ a.lk{color:var(--accent);text-decoration:none;font-size:16px;font-weight:600;whi
 .steps5 .big{font-size:64px;font-weight:700;color:#c7cfff;line-height:1;letter-spacing:-.03em}
 .steps5 b{display:block;font-size:23px;margin:8px 0 6px}
 .steps5 p{font-size:17px;line-height:1.4}
-.democta{display:flex;align-items:center;gap:22px;background:#f5f6fa;border-radius:2px;padding:18px 22px;margin-bottom:12px}
+.democta{margin-bottom:34px;display:flex;align-items:center;gap:22px;background:#f5f6fa;border-radius:2px;padding:18px 22px}
 /* v2 · 5 loop */
 .evt{display:flex;align-items:center;gap:12px;font-size:19px;color:var(--ink);margin:14px 0 auto}
 .loop{position:relative;display:grid;grid-template-columns:repeat(4,1fr);gap:40px;padding-bottom:44px;margin:26px 0 30px}
@@ -275,7 +275,7 @@ a.lk{color:var(--accent);text-decoration:none;font-size:16px;font-weight:600;whi
 .areas div{background:#f5f6fa;border-radius:2px;padding:16px 18px;display:flex;flex-direction:column;gap:8px}
 .areas b{font-size:18px}
 .areas p{font-size:15.5px;line-height:1.4;color:var(--body)}
-.areas q{margin-top:auto;font-size:15px;font-weight:600;color:var(--accent);quotes:none}
+.areas q{margin-top:auto;font-size:15px;font-weight:600;color:var(--ink);quotes:none;border-top:1px solid #e3e6ec;padding-top:10px}
 .note10{font-size:16px;color:var(--ink);margin-bottom:auto}
 /* v2 · 12 close */
 .close12{display:grid;grid-template-columns:repeat(3,1fr);gap:34px;margin:auto 0}
@@ -303,9 +303,15 @@ a.lk{color:var(--accent);text-decoration:none;font-size:16px;font-weight:600;whi
 .flow9>i{font-style:normal;display:grid;place-items:center;color:var(--muted)}
 .flow9 .flag{display:inline-block;margin-top:6px;font-size:13px;background:var(--amber-soft);color:var(--amber);padding:2px 6px;border-radius:2px}
 
-.linkrule{display:flex;align-items:center;gap:12px;margin:0 0 10px}
+.linkrule{display:flex;align-items:center;gap:12px;margin:auto 0 10px}
 .linkrule span{font-size:11.5px;font-weight:700;letter-spacing:.12em;text-transform:uppercase;color:var(--muted);white-space:nowrap}
 .linkrule::after{content:"";flex:1;height:1px;background:var(--line)}
+
+/* footer rule + small fixes */
+.v2 .foot{border-top:1px solid #eceef2;padding-top:10px;bottom:16px}
+.jstage .st{margin-top:4px;min-height:58px;justify-content:flex-start}
+.areas q small{display:block;font-size:10.5px;font-weight:700;letter-spacing:.12em;text-transform:uppercase;color:var(--muted);margin-bottom:3px}
+.guard .base{display:block;font-size:14.5px;color:var(--muted);margin-top:6px}
 </style>
 </head>
 <body>
@@ -342,7 +348,8 @@ a.lk{color:var(--accent);text-decoration:none;font-size:16px;font-weight:600;whi
     <div class="jstage"><span class="no">03</span><h3>Release</h3><div><p class="lab">AI</p><p>Prepare pull requests, check links and dates, spot missing approvals</p></div><div><p class="lab">People</p><p>Approve content; confirm rollout readiness</p></div><div class="st"><span class="chipx prop">Proposed</span></div></div>
     <div class="jstage"><span class="no">04</span><h3>Maintain</h3><div><p class="lab">AI</p><p>Flag outdated content, compare changes, rerun answer checks</p></div><div><p class="lab">People</p><p>Investigate failures; approve corrections</p></div><div class="st"><span class="chipx part">Partly built</span><small>Search list of old names yes; the rest proposed</small></div></div>
   </div>
-  <div class="links"><a class="lk" href="helper/">Open the helper ↗</a><a class="lk" href="outputs/">See all drafts it produced ↗</a></div>
+  <div class="linkrule"><span>See it · click to open</span></div>
+  <div class="dcards" style="grid-template-columns:repeat(2,1fr);max-width:640px"><a class="dcard" href="helper/"><span class="ico"><svg viewBox="0 0 24 24"><path d="M4 4h16v16H4z"/><path d="M8 9l3 3-3 3M13 15h3"/></svg></span><span><small>Claude skill</small><b>The helper</b></span><span class="go">↗</span></a><a class="dcard" href="outputs/"><span class="ico"><svg viewBox="0 0 24 24"><path d="M6 3h9l4 4v14H6z"/><path d="M15 3v4h4M9 12h7M9 16h7"/></svg></span><span><small>Drafts</small><b>All drafts it produced</b></span><span class="go">↗</span></a></div>
   <div class="foot"><span>Vidya Patil</span><span>2</span></div>
   <div class="notes">AI supports every stage, but people own the decisions: which evidence counts, which formats we need, whether behavior is right, and whether content is ready to go live. I'm clear about what exists today: the helper builds the analysis, finds conflicts, drafts the education and lists old names to search for. Connecting it to Jira and Slack, preparing pull requests and running answer checks automatically are next steps I'd propose, not something I'm claiming is built.</div>
 </section>
@@ -488,14 +495,14 @@ a.lk{color:var(--accent);text-decoration:none;font-size:16px;font-weight:600;whi
   <span class="tagx">Part 2 · The Insights rollout</span>
   <h2>What I would measure</h2>
   <div class="m10top">
-    <div class="guard"><span class="big">≤ 80<small>per two weeks</small></span><div><span class="chipx part">Proposed launch guardrail · provisional</span><p>Report-finding tickets stay at or below this, while reporting activity among previously active companies holds.</p></div></div>
+    <div class="guard"><span class="big">≤ 80<small>per two weeks</small></span><div><span class="chipx part">Proposed launch guardrail · provisional</span><p>Report-finding tickets stay at or below this, while reporting activity among previously active companies holds.<span class="base">Today: 160 last month, about 80 per two weeks. The goal is no increase during migration.</span></p></div></div>
     <div class="when10"><b>15 March</b>First check, two weeks after general release</div>
   </div>
   <div class="areas rise">
-    <div><b>Feature adoption</b><p>Insights use among the 1,800 previously active companies; reports opened; switches back to Stats; replacement CSV exports</p><q>Are customers moving to the new workflows?</q></div>
-    <div><b>Help effectiveness</b><p>Clicks on help links in Insights; article visits; searches with no results; article feedback</p><q>Do customers find and use the guidance?</q></div>
-    <div><b>Support demand</b><p>Report-finding tickets; questions an existing article already answers</p><q>Where is published guidance still failing?</q></div>
-    <div><b>AI answers</b><p>A fixed set of questions: old and new names, paths, both retirement dates, and beta eligibility</p><q>Is the assistant giving the right instructions?</q></div>
+    <div><b>Feature adoption</b><p>Insights use among the 1,800 previously active companies; reports opened; switches back to Stats; replacement CSV exports</p><q><small>Tells me</small>Are customers moving to the new workflows?</q></div>
+    <div><b>Help effectiveness</b><p>Clicks on help links in Insights; article visits; searches with no results; article feedback</p><q><small>Tells me</small>Do customers find and use the guidance?</q></div>
+    <div><b>Support demand</b><p>Report-finding tickets; questions an existing article already answers</p><q><small>Tells me</small>Where is published guidance still failing?</q></div>
+    <div><b>AI answers</b><p>A fixed set of questions: old and new names, paths, both retirement dates, and beta eligibility</p><q><small>Tells me</small>Is the assistant giving the right instructions?</q></div>
   </div>
   <p class="note10">Fewer tickets because people stop using reports is not success. Export migration and custom dashboards get their own checks later.</p>
   <div class="foot"><span>Vidya Patil</span><span>10</span></div>
