@@ -312,6 +312,11 @@ a.lk{color:var(--accent);text-decoration:none;font-size:16px;font-weight:600;whi
 .jstage .st{margin-top:4px;min-height:58px;justify-content:flex-start}
 .areas q small{display:block;font-size:10.5px;font-weight:700;letter-spacing:.12em;text-transform:uppercase;color:var(--muted);margin-bottom:3px}
 .guard .base{display:block;font-size:14.5px;color:var(--muted);margin-top:6px}
+
+.outcol a{display:flex;justify-content:space-between;align-items:center;box-shadow:0 1px 2px rgba(16,24,40,.06)}
+.outcol a::after{content:"↗";font-weight:700}
+.outcol a:hover{background:var(--accent);color:#fff}
+.outcol .label small{font-weight:600;letter-spacing:.08em;color:var(--muted);text-transform:none;margin-left:6px;opacity:.9}
 </style>
 </head>
 <body>
@@ -362,7 +367,7 @@ a.lk{color:var(--accent);text-decoration:none;font-size:16px;font-weight:600;whi
     <svg viewBox="0 0 1120 330" preserveAspectRatio="none" aria-hidden="true"><path pathLength="1" class="dl" d="M250 60 C 330 60, 330 165, 410 165"/><path pathLength="1" class="dl" d="M250 130 C 330 130, 330 165, 410 165"/><path pathLength="1" class="dl" d="M250 200 C 330 200, 330 165, 410 165"/><path pathLength="1" class="dl" d="M250 270 C 330 270, 330 165, 410 165"/><path pathLength="1" class="dl" d="M710 165 C 790 165, 790 30, 870 30"/><path pathLength="1" class="dl" d="M710 165 C 790 165, 790 95, 870 95"/><path pathLength="1" class="dl" d="M710 165 C 790 165, 790 160, 870 160"/><path pathLength="1" class="dl" d="M710 165 C 790 165, 790 225, 870 225"/><path pathLength="1" class="dl" d="M710 165 C 790 165, 790 290, 870 290"/></svg>
     <div class="incol rise" style="grid-column:1"><p class="label">Inputs</p><span>Jira tickets</span><span>Slack updates</span><span>Existing docs</span><span>Release overview</span><small>Later: code changes and other connected sources</small></div>
     <div class="core"><p class="label">AI checks</p><ul><li>What changed?</li><li>Who is affected?</li><li>Which facts disagree?</li><li>What is missing?</li></ul></div>
-    <div class="outcol rise" style="grid-column:5"><p class="label">Draft outputs</p><a href="outputs/article.html">Help article</a><a href="outputs/user-guide-updates.html">Guide updates</a><a href="outputs/cs-briefing.html">CS briefing</a><a href="outputs/customer-emails.html">Customer emails</a><a href="outputs/video-script.html">Video script</a></div>
+    <div class="outcol rise" style="grid-column:5"><p class="label">Draft outputs <small>· click to open</small></p><a href="outputs/article.html">Help article</a><a href="outputs/user-guide-updates.html">Guide updates</a><a href="outputs/cs-briefing.html">CS briefing</a><a href="outputs/customer-emails.html">Customer emails</a><a href="outputs/video-script.html">Video script</a></div>
   </div>
   <div class="rule3"><span class="chipx built">Rule</span><p>Use the supplied case facts for planning. Before publishing, verify changed instructions, resolve conflicts, and confirm availability, dates, or limits that customers will act on. Reuse approved facts.</p></div>
   <div class="rule3"><span class="chipx part">Example</span><p>The sources disagree about the new queue report name. The helper flags it in every affected draft, so the reviewer knows everywhere it needs correcting.</p></div>
@@ -416,7 +421,7 @@ a.lk{color:var(--accent);text-decoration:none;font-size:16px;font-weight:600;whi
   <h2>Who needs what help</h2>
   <p class="ledex">Prepare teams first. Prioritize customers losing a workflow.</p>
   <div class="bento rise">
-    <div class="tile6 pri"><span class="flag6">Losing a workflow</span><span class="num">300</span><span class="who">export users</span><div class="chain"><span>Targeted email</span><i>→</i><span>CSV guide</span><i>→</i><span>CS follow-up</span></div></div>
+    <div class="tile6 pri"><span class="flag6">Losing a workflow</span><span class="num">300</span><span class="who">companies using the export</span><div class="chain"><span>Targeted email</span><i>→</i><span>CSV guide</span><i>→</i><span>CS follow-up</span></div></div>
     <div class="tile6 pri"><span class="flag6">Own deadline</span><span class="num">40</span><span class="who">extended accounts</span><div class="chain"><span>Account manager</span><i>→</i><span>Individual migration plan</span></div></div>
     <div class="tile6"><span class="num">200</span><span class="who">beta companies</span><div class="chain"><span>Beta invitation</span><i>→</i><span>Walkthrough</span><i>→</i><span>Feedback</span></div></div>
     <div class="tile6"><span class="num">1,800</span><span class="who">companies that opened Stats last month: admins and supervisors</span><div class="chain"><span>Change email</span><i>→</i><span>In-product help</span><i>→</i><span>Live session</span></div></div>
@@ -424,7 +429,7 @@ a.lk{color:var(--accent);text-decoration:none;font-size:16px;font-weight:600;whi
     <div class="tile6"><span class="num">600</span><span class="who">top-plan companies</span><div class="chain"><span>Targeted announcement</span><i>→</i><span>Dashboard guide and demo</span></div></div>
   </div>
   <div class="foot"><span>Vidya Patil</span><span>6</span></div>
-  <div class="notes">About 90 seconds; don't read every row. My focus: existing users find their reports, export users complete the new workflow, and customer-facing teams can explain the change before customers ask. I'd identify these groups using usage data, plan eligibility and the confirmed account lists, then deliver the relevant guidance through these channels. Export users and extended accounts need direct follow-up, because they lose a workflow: CS tracks who has moved to the new CSV export before their confirmed deadline, and account managers walk each of the 40 through their own plan. The groups overlap, so one account should get one coordinated message, not three. Agents don't use reporting, so I skip them. Access to the usage data and lists is something I'd confirm with Product, CS and the data owner. The AI helper drafts the materials; it doesn't pick recipients or send anything.</div>
+  <div class="notes">About 90 seconds; don't read every row. My focus: existing users find their reports, export users complete the new workflow, and customer-facing teams can explain the change before customers ask. I'd identify these groups using usage data, plan eligibility and the confirmed account lists, then deliver the relevant guidance through these channels. Export users need help completing the replacement workflow. The 40 extended accounts need a clear migration plan for their different deadline. CS tracks who has moved to the new CSV export, and account managers walk each of the 40 through their own plan. The groups overlap, so one account should get one coordinated message, not three. Agents don't use reporting, so I skip them. Access to the usage data and lists is something I'd confirm with Product, CS and the data owner. The AI helper drafts the materials; it doesn't pick recipients or send anything.</div>
 </section>
 
 <!-- 7 -->
