@@ -73,6 +73,7 @@ a.lk{color:var(--accent);text-decoration:none;font-size:16px;font-weight:600;whi
 .side li b{color:var(--ink)}
 
 /* 7 */
+.tl7 td:first-child{font-weight:700;white-space:nowrap}
 .t7 td{font-size:17px;line-height:1.4;padding:11px 16px 11px 0}
 
 /* 8 delivery grid */
@@ -127,219 +128,386 @@ a.lk{color:var(--accent);text-decoration:none;font-size:16px;font-weight:600;whi
 .rule{background:var(--accent-soft);border-radius:10px;padding:16px 22px;font-size:20px;line-height:1.4;color:var(--ink);margin:0 0 22px}
 .facts{margin-top:auto;display:grid;grid-template-columns:1fr 1fr;gap:32px}
 .facts p{font-size:19px;line-height:1.4;color:var(--ink)}
+
+/* ===== v2 visual system (Lyric deck layouts, CloudTalk-neutral colors) ===== */
+.slide.v2{padding:52px 80px 56px;background:#fff radial-gradient(ellipse 620px 420px at 100% 0%,#eef1ff 0%,rgba(238,241,255,0) 70%)}
+.v2 .tagx{align-self:flex-start;background:var(--accent);color:#fff;font-size:12.5px;font-weight:700;letter-spacing:.12em;text-transform:uppercase;padding:6px 10px;border-radius:2px}
+.v2 h2{font-size:42px;margin:16px 0 8px}
+.v2 .ledex{font-size:20px;line-height:1.45;color:var(--muted);margin:0 0 26px;max-width:980px}
+@media screen and (prefers-reduced-motion:no-preference){
+  .slide.on .rise>*{animation:rise .6s cubic-bezier(.2,.7,.2,1) both}
+  .slide.on .rise>*:nth-child(2){animation-delay:.08s}.slide.on .rise>*:nth-child(3){animation-delay:.16s}.slide.on .rise>*:nth-child(4){animation-delay:.24s}.slide.on .rise>*:nth-child(5){animation-delay:.32s}.slide.on .rise>*:nth-child(6){animation-delay:.40s}
+  .slide.on .drawx{animation:drawx 1s cubic-bezier(.4,0,.2,1) .1s both}
+  .slide.on .dl{stroke-dasharray:1;animation:dl 1.1s cubic-bezier(.4,0,.2,1) .25s both}
+}
+@keyframes rise{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:none}}
+@keyframes dl{from{stroke-dashoffset:1}to{stroke-dashoffset:0}}
+@keyframes drawx{from{transform:scaleX(0)}to{transform:scaleX(1)}}
+
+/* v2 · 1 cover */
+.cover h1{font-size:62px;max-width:1000px;margin:22px 0 0;text-wrap:balance}
+.stmts{display:grid;grid-template-columns:1fr 1fr;gap:56px;margin-top:44px}
+.stmt{display:grid;grid-template-columns:auto 1fr;gap:20px;align-items:start}
+.stmt .n{font-size:56px;line-height:.9;font-weight:700;color:#c7cfff;letter-spacing:-.03em}
+.stmt b{display:block;font-size:28px;line-height:1.2;margin-bottom:8px;letter-spacing:-.01em}
+.stmt p{font-size:19px;line-height:1.45}
+.facts{display:grid;grid-template-columns:1fr 1.15fr 1fr;gap:16px;margin-top:auto}
+.facts div{background:#f5f6fa;border-radius:2px;padding:14px 18px;font-size:15.5px;line-height:1.45;color:var(--ink)}
+.facts .label{font-size:11.5px;letter-spacing:.12em;margin-bottom:6px;color:var(--accent)}
+
+/* v2 · 6 bento */
+.bento{display:grid;grid-template-columns:repeat(3,1fr);grid-template-rows:1fr 1fr;gap:16px;flex:1;min-height:0;margin-bottom:8px}
+.tile6{background:#f5f6fa;border-radius:2px;padding:18px 22px;display:flex;flex-direction:column}
+.tile6 .num{font-size:44px;font-weight:700;line-height:1;color:var(--ink);letter-spacing:-.03em}
+.tile6 .who{font-size:17px;font-weight:600;color:var(--ink);margin:6px 0 auto}
+.tile6 .chain{display:flex;flex-wrap:wrap;align-items:center;gap:6px;margin-top:14px}
+.tile6 .chain span{font-size:14px;line-height:1.2;background:#fff;color:var(--ink);border:1px solid var(--line);border-radius:999px;padding:5px 10px}
+.tile6 .chain i{font-style:normal;color:var(--muted);font-size:14px}
+.tile6.pri{background:var(--accent);color:#fff}
+.tile6.pri .num,.tile6.pri .who{color:#fff}
+.tile6.pri .chain span{background:rgba(255,255,255,.14);border-color:rgba(255,255,255,.35);color:#fff}
+.tile6.pri .chain i{color:#c7cfff}
+.tile6 .flag6{align-self:flex-start;font-size:11px;font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:#fff;border:1px solid rgba(255,255,255,.5);border-radius:2px;padding:3px 7px;margin-bottom:12px}
+
+/* v2 · 7 timeline */
+.tline{position:relative;flex:1;min-height:0;display:grid;grid-template-columns:repeat(6,1fr);grid-template-rows:1fr 40px 1fr;column-gap:14px;margin:2px 0 6px}
+.tline .rail{position:absolute;left:0;right:0;top:50%;height:2px;background:var(--ink);transform-origin:left;margin-top:-1px}
+.tline .node{grid-row:2;align-self:center;justify-self:start;width:14px;height:14px;background:var(--accent);position:relative;z-index:1}
+.tline .node.ret{background:#fff;border:2.5px solid var(--ink)}
+.tline .card{display:flex;flex-direction:column;gap:6px;padding:0 4px 0 0}
+.tline .card.up{grid-row:1;justify-content:flex-end;padding-bottom:14px}
+.tline .card.down{grid-row:3;justify-content:flex-start;padding-top:14px}
+.tline .d{font-size:21px;font-weight:700;color:var(--ink);letter-spacing:-.01em}
+.tline .k{align-self:flex-start;font-size:11px;font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:var(--accent);background:var(--accent-soft);border-radius:2px;padding:3px 7px}
+.tline .k.ret{color:var(--ink);background:#eceef2}
+.tline .t{font-size:15.5px;line-height:1.4;color:var(--body)}
+.tnote{font-size:19px;color:var(--ink);font-weight:600;margin:4px 0 0}
+
+/* v2 · shared */
+.chipx{display:inline-block;font-size:12px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;border-radius:2px;padding:4px 8px;white-space:nowrap}
+.chipx.built{background:var(--accent);color:#fff}.chipx.part{background:var(--accent-soft);color:var(--accent)}.chipx.prop{background:#eceef2;color:var(--muted)}
+.v2 .links{margin-top:auto}
+.v2 .foot{bottom:22px}
+/* v2 · 2 journey */
+.jrny{position:relative;display:grid;grid-template-columns:repeat(4,1fr);gap:18px;flex:1;min-height:0;padding-top:30px;margin-bottom:14px}
+.jrny .rail{position:absolute;left:0;right:0;top:6px;height:2px;background:var(--ink);transform-origin:left}
+.jstage{position:relative;background:#f5f6fa;border-radius:2px;padding:18px 20px;display:flex;flex-direction:column;gap:10px}
+.jstage::before{content:"";position:absolute;left:0;top:-30px;width:14px;height:14px;background:var(--accent)}
+.jstage .no{font-size:13px;font-weight:700;color:var(--muted);letter-spacing:.1em}
+.jstage h3{font-size:22px;margin:0;color:var(--ink);line-height:1.2}
+.jstage .lab{font-size:11px;font-weight:700;letter-spacing:.12em;text-transform:uppercase;color:var(--accent);margin-bottom:2px}
+.jstage p{font-size:15.5px;line-height:1.4;color:var(--body)}
+.jstage .st{margin-top:auto;display:flex;flex-direction:column;gap:6px;align-items:flex-start}
+.jstage .st small{font-size:13px;color:var(--muted);line-height:1.35}
+/* v2 · 3 hub diagram */
+.hubd{position:relative;display:grid;grid-template-columns:250px 1fr 310px 1fr 250px;align-items:center;height:330px;margin:4px 0 18px}
+.hubd svg{position:absolute;inset:0;width:100%;height:100%;overflow:visible}
+.hubd svg path{fill:none;stroke:#aab4ff;stroke-width:1.6}
+.incol,.outcol{display:flex;flex-direction:column;gap:10px;position:relative;z-index:1}
+.incol .label,.outcol .label{margin:0 0 2px}
+.incol span{background:#f5f6fa;border-radius:2px;padding:9px 14px;font-size:16px;color:var(--ink);font-weight:500}
+.incol small{font-size:13px;color:var(--muted);line-height:1.35}
+.outcol a{display:block;background:#fff;border:1.5px solid var(--accent);border-radius:2px;padding:8px 14px;font-size:16px;font-weight:600;color:var(--accent);text-decoration:none}
+.core{grid-column:3;position:relative;z-index:1;background:var(--accent);color:#fff;border-radius:2px;padding:22px 26px}
+.core .label{color:#c7cfff;margin-bottom:10px}
+.core li{font-size:18px;line-height:1.5;color:#fff}
+.core ul{margin:0;padding-left:20px}
+.rule3{display:grid;grid-template-columns:96px 1fr;gap:16px;align-items:start;font-size:17.5px;line-height:1.45;color:var(--ink);margin-bottom:10px}
+.rule3 .chipx{margin-top:2px;justify-self:start;width:84px;text-align:center}
+/* v2 · 4 demo steps */
+.steps5{position:relative;display:grid;grid-template-columns:repeat(5,1fr);gap:22px;padding-top:40px;margin:auto 0}
+.steps5 .rail{position:absolute;left:0;right:0;top:15px;height:2px;background:var(--ink);transform-origin:left}
+.steps5>div:not(.rail){position:relative}
+.steps5>div:not(.rail)::before{content:"";position:absolute;left:0;top:-32px;width:16px;height:16px;background:var(--accent)}
+.steps5 .big{font-size:64px;font-weight:700;color:#c7cfff;line-height:1;letter-spacing:-.03em}
+.steps5 b{display:block;font-size:23px;margin:8px 0 6px}
+.steps5 p{font-size:17px;line-height:1.4}
+.democta{display:flex;align-items:center;gap:22px;background:#f5f6fa;border-radius:2px;padding:18px 22px;margin-bottom:12px}
+/* v2 · 5 loop */
+.evt{display:flex;align-items:center;gap:12px;font-size:19px;color:var(--ink);margin:14px 0 auto}
+.loop{position:relative;display:grid;grid-template-columns:repeat(4,1fr);gap:40px;padding-bottom:44px;margin:26px 0 30px}
+.loop .stp{position:relative;background:#f5f6fa;border-radius:2px;padding:20px 20px;min-height:170px}
+.loop .stp:not(:last-of-type)::after{content:"→";position:absolute;right:-30px;top:50%;transform:translateY(-50%);font-size:22px;color:var(--muted)}
+.loop .stp .n{font-size:13px;font-weight:700;color:var(--accent);letter-spacing:.1em}
+.loop .stp h3{font-size:22px;margin:4px 0 6px;color:var(--ink)}
+.loop .stp p{font-size:15.5px;line-height:1.4}
+.loop svg{position:absolute;left:0;right:0;bottom:0;width:100%;height:40px;overflow:visible}
+.loop svg path{fill:none;stroke:#aab4ff;stroke-width:1.6}
+.loop .back{position:absolute;left:50%;bottom:-6px;transform:translateX(-50%);font-size:12.5px;color:var(--muted);background:#fff;padding:0 10px}
+.kinds5{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;margin-bottom:auto}
+.kinds5 div{border-radius:2px;padding:20px 22px;min-height:120px;background:#fff;border:1px solid var(--line)}
+.kinds5 div.hi{background:var(--accent-soft);border-color:#c7cfff}
+.kinds5 b{display:block;font-size:19px;margin-bottom:4px}
+.kinds5 p{font-size:16px;line-height:1.4}
+/* v2 · 8 help */
+.help8{display:grid;grid-template-columns:1fr 1.25fr;gap:40px;align-items:center;margin:auto 0}
+.stat{display:flex;align-items:baseline;gap:16px;margin-bottom:18px}
+.stat .big{font-size:96px;font-weight:700;line-height:.9;color:var(--accent);letter-spacing:-.04em}
+.stat p{font-size:18px;line-height:1.4;color:var(--ink)}
+.prop8{counter-reset:p;list-style:none;margin:0;padding:0}
+.prop8 li{counter-increment:p;display:grid;grid-template-columns:30px 1fr;font-size:17px;line-height:1.4;color:var(--body);margin-bottom:12px}
+.prop8 li::before{content:counter(p,decimal-leading-zero);font-size:13px;font-weight:700;color:var(--accent);padding-top:3px}
+.shot8{border:1px solid #d0d5dd;border-radius:2px;overflow:hidden;position:relative;box-shadow:0 8px 30px rgba(16,24,40,.08);align-self:start}
+.shot8 img{display:block;width:100%}
+.shot8 .mocktag{position:absolute;right:10px;bottom:10px;background:#fff}
+/* v2 · 9 diagnosis */
+.diag{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;margin:0 0 16px}
+.diag div{background:#f5f6fa;border-radius:2px;padding:14px 18px;display:flex;flex-direction:column;gap:6px}
+.diag .n{font-size:13px;font-weight:700;color:var(--muted);letter-spacing:.1em}
+.diag b{font-size:20px;line-height:1.3}
+.diag i{font-style:normal;color:var(--accent);font-size:20px}
+.diag p{font-size:16.5px;line-height:1.4;color:var(--body)}
+.feat{display:grid;grid-template-columns:auto 1fr;gap:24px;align-items:center;background:var(--accent);color:#fff;border-radius:2px;padding:22px 26px;margin-bottom:auto}
+.feat .ic{width:54px;height:54px;border:2px solid rgba(255,255,255,.6);display:grid;place-items:center;font-size:26px}
+.feat .label{color:#c7cfff;margin:0 0 4px}
+.feat b{display:block;color:#fff;font-size:21px;margin-bottom:4px}
+.feat p{font-size:16.5px;line-height:1.45;color:#e8ebff}
+/* v2 · 10 measure */
+.m10top{display:grid;grid-template-columns:1fr auto;gap:30px;align-items:center;margin:14px 0 24px}
+.guard{display:flex;align-items:center;gap:22px}
+.guard .big{font-size:76px;font-weight:700;color:var(--accent);line-height:.9;letter-spacing:-.04em;white-space:nowrap}
+.guard .big small{font-size:22px;font-weight:600;letter-spacing:0;color:var(--ink);margin-left:6px}
+.guard p{font-size:17px;line-height:1.4;color:var(--ink);max-width:560px}
+.guard .chipx{margin-bottom:6px}
+.when10{background:#f5f6fa;border-radius:2px;padding:12px 16px;font-size:15px;color:var(--ink);max-width:270px;line-height:1.4}
+.when10 b{display:block;font-size:20px}
+.areas{display:grid;grid-template-columns:repeat(4,1fr);gap:14px;min-height:250px;margin-bottom:18px}
+.areas div{background:#f5f6fa;border-radius:2px;padding:16px 18px;display:flex;flex-direction:column;gap:8px}
+.areas b{font-size:18px}
+.areas p{font-size:15.5px;line-height:1.4;color:var(--body)}
+.areas q{margin-top:auto;font-size:15px;font-weight:600;color:var(--accent);quotes:none}
+.note10{font-size:16px;color:var(--ink);margin-bottom:auto}
+/* v2 · 12 close */
+.close12{display:grid;grid-template-columns:repeat(3,1fr);gap:34px;margin:auto 0}
+.close12 .n{font-size:56px;font-weight:700;color:#c7cfff;line-height:1;letter-spacing:-.03em}
+.close12 b{display:block;font-size:26px;line-height:1.2;margin:12px 0 8px}
+.close12 p{font-size:18px;line-height:1.45}
+
+/* v2 · link cards */
+.dcards{display:grid;gap:12px;margin-bottom:12px}
+.dcard{display:grid;grid-template-columns:38px 1fr auto;align-items:center;gap:12px;background:#fff;border:1px solid var(--line);border-radius:2px;padding:10px 14px;text-decoration:none;color:var(--ink);box-shadow:0 1px 2px rgba(16,24,40,.04)}
+.dcard:hover{border-color:var(--accent)}
+.dcard .ico{width:38px;height:38px;background:var(--accent-soft);display:grid;place-items:center}
+.dcard .ico svg{width:20px;height:20px;stroke:var(--accent);fill:none;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round}
+.dcard small{display:block;font-size:11px;font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:var(--muted)}
+.dcard b{font-size:16px;font-weight:600}
+.dcard .go{color:var(--accent);font-weight:700;font-size:16px}
+/* v2 · 9 skill idea */
+.idea{background:#f5f6fa;border-radius:2px;padding:16px 22px;margin-bottom:auto}
+.idea .label{color:var(--accent);margin:0 0 4px}
+.idea h3{font-size:20px;color:var(--ink);margin:0 0 12px}
+.flow9{display:grid;grid-template-columns:1fr 24px 1.35fr 24px 1fr 24px 1fr;align-items:stretch}
+.flow9>div{background:#fff;border:1px solid var(--line);border-radius:2px;padding:12px 14px;font-size:15.5px;line-height:1.4;color:var(--body)}
+.flow9>div b{display:block;font-size:16px;margin-bottom:4px}
+.flow9>div.hot{border-color:var(--accent)}
+.flow9>i{font-style:normal;display:grid;place-items:center;color:var(--muted)}
+.flow9 .flag{display:inline-block;margin-top:6px;font-size:13px;background:var(--amber-soft);color:var(--amber);padding:2px 6px;border-radius:2px}
+
+.linkrule{display:flex;align-items:center;gap:12px;margin:0 0 10px}
+.linkrule span{font-size:11.5px;font-weight:700;letter-spacing:.12em;text-transform:uppercase;color:var(--muted);white-space:nowrap}
+.linkrule::after{content:"";flex:1;height:1px;background:var(--line)}
 </style>
 </head>
 <body>
 <div class="stage">
 
 <!-- 1 -->
-<section class="slide">
-  <div class="sec">Product Education Manager · Case study</div>
+<section class="slide v2 cover">
+  <div class="rise" style="display:flex;flex-direction:column;flex:1">
+  <span class="tagx">Product Education Manager · Case study</span>
   <h1>Help customers succeed as the product changes</h1>
-  <div class="outcomes">
-    <div><b>Reliable guidance at release speed</b><p>Help content, internal guidance and AI answers match what customers can actually use.</p></div>
-    <div><b>Customers ready for Insights</b><p>People find their reports and move existing workflows before Stats retires.</p></div>
+  <div class="stmts">
+    <div class="stmt"><span class="n">01</span><div><b>Reliable guidance at release speed</b><p>Help content, internal guidance and AI answers match what customers can actually use.</p></div></div>
+    <div class="stmt"><span class="n">02</span><div><b>Customers ready for Insights</b><p>People find their reports and move existing workflows before Stats retires.</p></div></div>
   </div>
-  <div class="meta">
+  <div class="facts">
     <div><p class="label">Where I went deep</p>What to trust when sources disagree · customers with different access and retirement dates</div>
     <div><p class="label">Assumptions</p>Public help center · AI assistant can't tell which account is asking · writers can use the product before release</div>
     <div><p class="label">AI use</p>Claude helped build the helper and prepare drafts. I reviewed every output against the evidence.</div>
+  </div>
   </div>
   <div class="foot"><span>Vidya Patil</span><span>1</span></div>
   <div class="notes">I focused on two difficult parts: deciding what to trust when sources disagree, and handling customers with different access and retirement dates. I used Claude to help build the helper and prepare drafts. I reviewed the outputs against the supplied evidence, and I'll show the issues I caught. One assumption matters a lot: the AI assistant can't tell which account is asking, so it can't give the 40 accounts a different answer from everyone else.</div>
 </section>
 
 <!-- 2 -->
-<section class="slide">
-  <div class="sec">Part 1 · The system</div>
-  <h2 style="margin-bottom:18px">AI across the whole workflow</h2>
-  <table class="t2">
-    <tr><th style="width:15%">Stage</th><th style="width:36%">AI supports</th><th style="width:31%">People own</th><th>In my helper today</th></tr>
-    <tr><td>Collect and analyze</td><td>Gather changes from connected sources, find affected content, spot conflicting claims</td><td>Decide which evidence is authoritative; resolve gaps</td><td><span class="tag part">Partly built</span><br><span class="small">Analysis and conflicts yes; source connections proposed</span></td></tr>
-    <tr><td>Create education</td><td>Draft articles, guide updates, CS briefings, targeted emails and video scripts</td><td>Choose the formats; verify behavior; review each draft</td><td><span class="tag built">Built</span></td></tr>
-    <tr><td>Release</td><td>Prepare pull requests, check links and dates, spot missing approvals</td><td>Approve content; confirm rollout readiness</td><td><span class="tag prop">Proposed</span></td></tr>
-    <tr><td>Maintain</td><td>Flag outdated content, compare changes, rerun answer checks</td><td>Investigate failures; approve corrections</td><td><span class="tag part">Partly built</span><br><span class="small">Search list of old names yes; the rest proposed</span></td></tr>
-  </table>
-  <div class="links" style="margin-top:auto"><a class="lk" href="helper/">Open the helper ↗</a><a class="lk" href="outputs/">See all drafts it produced ↗</a></div>
+<section class="slide v2">
+  <span class="tagx">Part 1 · The system</span>
+  <h2>AI across the whole workflow</h2>
+  <p class="ledex">AI supports every stage. People own the decisions.</p>
+  <div class="jrny rise">
+    <div class="rail drawx"></div>
+    <div class="jstage"><span class="no">01</span><h3>Collect and analyze</h3><div><p class="lab">AI</p><p>Gather changes, find affected content, spot conflicting claims</p></div><div><p class="lab">People</p><p>Decide which evidence is authoritative; resolve gaps</p></div><div class="st"><span class="chipx part">Partly built</span><small>Analysis and conflicts yes; source connections proposed</small></div></div>
+    <div class="jstage"><span class="no">02</span><h3>Create education</h3><div><p class="lab">AI</p><p>Draft articles, guide updates, CS briefings, targeted emails and video scripts</p></div><div><p class="lab">People</p><p>Choose the formats; verify behavior; review each draft</p></div><div class="st"><span class="chipx built">Built</span></div></div>
+    <div class="jstage"><span class="no">03</span><h3>Release</h3><div><p class="lab">AI</p><p>Prepare pull requests, check links and dates, spot missing approvals</p></div><div><p class="lab">People</p><p>Approve content; confirm rollout readiness</p></div><div class="st"><span class="chipx prop">Proposed</span></div></div>
+    <div class="jstage"><span class="no">04</span><h3>Maintain</h3><div><p class="lab">AI</p><p>Flag outdated content, compare changes, rerun answer checks</p></div><div><p class="lab">People</p><p>Investigate failures; approve corrections</p></div><div class="st"><span class="chipx part">Partly built</span><small>Search list of old names yes; the rest proposed</small></div></div>
+  </div>
+  <div class="links"><a class="lk" href="helper/">Open the helper ↗</a><a class="lk" href="outputs/">See all drafts it produced ↗</a></div>
   <div class="foot"><span>Vidya Patil</span><span>2</span></div>
   <div class="notes">AI supports every stage, but people own the decisions: which evidence counts, which formats we need, whether behavior is right, and whether content is ready to go live. I'm clear about what exists today: the helper builds the analysis, finds conflicts, drafts the education and lists old names to search for. Connecting it to Jira and Slack, preparing pull requests and running answer checks automatically are next steps I'd propose, not something I'm claiming is built.</div>
 </section>
 
 <!-- 3 -->
-<section class="slide">
-  <div class="sec">Part 1 · The system</div>
-  <h2 style="margin-bottom:24px">From release details to education</h2>
-  <div class="cols3">
-    <div class="bx"><p class="label">Inputs</p><ul><li>Jira tickets</li><li>Slack updates</li><li>Existing docs</li><li>Release overview</li></ul><p class="later">Later: code changes and other connected sources</p></div>
-    <div class="ar">→</div>
-    <div class="bx mid"><p class="label">AI checks</p><ul><li>What changed?</li><li>Who is affected?</li><li>Which facts disagree?</li><li>What is missing?</li></ul></div>
-    <div class="ar">→</div>
-    <div class="bx"><p class="label">Draft outputs</p><ul><li><a href="outputs/article.html">Help article</a></li><li><a href="outputs/user-guide-updates.html">Guide updates</a></li><li><a href="outputs/cs-briefing.html">CS briefing</a></li><li><a href="outputs/customer-emails.html">Customer emails</a></li><li><a href="outputs/video-script.html">Video script</a></li></ul></div>
+<section class="slide v2">
+  <span class="tagx">Part 1 · The system</span>
+  <h2>From release details to education</h2>
+  <div class="hubd">
+    <svg viewBox="0 0 1120 330" preserveAspectRatio="none" aria-hidden="true"><path pathLength="1" class="dl" d="M250 60 C 330 60, 330 165, 410 165"/><path pathLength="1" class="dl" d="M250 130 C 330 130, 330 165, 410 165"/><path pathLength="1" class="dl" d="M250 200 C 330 200, 330 165, 410 165"/><path pathLength="1" class="dl" d="M250 270 C 330 270, 330 165, 410 165"/><path pathLength="1" class="dl" d="M710 165 C 790 165, 790 30, 870 30"/><path pathLength="1" class="dl" d="M710 165 C 790 165, 790 95, 870 95"/><path pathLength="1" class="dl" d="M710 165 C 790 165, 790 160, 870 160"/><path pathLength="1" class="dl" d="M710 165 C 790 165, 790 225, 870 225"/><path pathLength="1" class="dl" d="M710 165 C 790 165, 790 290, 870 290"/></svg>
+    <div class="incol rise" style="grid-column:1"><p class="label">Inputs</p><span>Jira tickets</span><span>Slack updates</span><span>Existing docs</span><span>Release overview</span><small>Later: code changes and other connected sources</small></div>
+    <div class="core"><p class="label">AI checks</p><ul><li>What changed?</li><li>Who is affected?</li><li>Which facts disagree?</li><li>What is missing?</li></ul></div>
+    <div class="outcol rise" style="grid-column:5"><p class="label">Draft outputs</p><a href="outputs/article.html">Help article</a><a href="outputs/user-guide-updates.html">Guide updates</a><a href="outputs/cs-briefing.html">CS briefing</a><a href="outputs/customer-emails.html">Customer emails</a><a href="outputs/video-script.html">Video script</a></div>
   </div>
-  <p class="approve">Use the supplied case facts for planning. Before publishing, verify changed instructions, resolve conflicts, and confirm availability, dates, or limits that customers will act on. Reuse approved facts.</p>
-  <p class="example"><b>Example:</b> the sources disagree about the new queue report name. The helper flags it in every affected draft, so the reviewer knows everywhere it needs correcting.</p>
+  <div class="rule3"><span class="chipx built">Rule</span><p>Use the supplied case facts for planning. Before publishing, verify changed instructions, resolve conflicts, and confirm availability, dates, or limits that customers will act on. Reuse approved facts.</p></div>
+  <div class="rule3"><span class="chipx part">Example</span><p>The sources disagree about the new queue report name. The helper flags it in every affected draft, so the reviewer knows everywhere it needs correcting.</p></div>
   <div class="foot"><span>Vidya Patil</span><span>3</span></div>
   <div class="notes">I give the helper the release information once, and it prepares the materials consistently. The checks in the middle are what make the drafts trustworthy enough to review quickly. The helper doesn't resolve the report-name conflict; it makes it visible everywhere it matters. Each output name opens the actual draft. If asked whether this creates another approval queue: no. The analysis marks many facts unconfirmed because it can't know which are approved. In practice, facts already in an approved release record are reused without asking owners again. Only changed instructions, real conflicts, and the dates, availability and limits customers act on get checked before publishing.</div>
 </section>
 
 <!-- 4 -->
-<section class="slide">
-  <div class="sec">Part 1 · Demo · about 6 minutes</div>
-  <h2 style="margin-bottom:34px">The part I built and tested</h2>
-  <ol class="dsteps">
-    <li>Skill and inputs<span>The helper's instructions and the 3 supplied inputs</span></li>
-    <li>First run<span>Analysis, the draft article and its flags</span></li>
-    <li>Correction<span>The claim I caught, the instruction I added, the second run</span></li>
-    <li>Decision<span>What must be confirmed before publishing</span></li>
-    <li>All outputs<span>Five drafts from the full brief, and what my review changed</span></li>
-  </ol>
-  <div style="margin-top:auto;display:flex;align-items:center;gap:22px"><a class="btn" href="demo/">Open the demo →</a><p style="font-size:18px;color:var(--body)">Saved runs, so nothing waits on generation. I can run it live if you'd like.</p></div>
+<section class="slide v2">
+  <span class="tagx">Part 1 · Demo · about 6 minutes</span>
+  <h2>The part I built and tested</h2>
+  <p class="ledex">A Claude skill, run on the 3 supplied inputs. Five steps, one screen each.</p>
+  <div class="steps5 rise">
+    <div class="rail drawx" style="position:absolute"></div>
+    <div><span class="big">01</span><b>Skill and inputs</b><p>The helper's instructions and the 3 supplied inputs</p></div>
+    <div><span class="big">02</span><b>First run</b><p>Analysis, the draft article and its flags</p></div>
+    <div><span class="big">03</span><b>Correction</b><p>The claim I caught, the instruction I added, the second run</p></div>
+    <div><span class="big">04</span><b>Decision</b><p>What must be confirmed before publishing</p></div>
+    <div><span class="big">05</span><b>All outputs</b><p>Five drafts from the full brief, and what my review changed</p></div>
+  </div>
+  <div class="democta"><a class="btn" href="demo/">Open the demo →</a><p style="font-size:18px;color:var(--body)">Saved runs, so nothing waits on generation.</p></div>
   <div class="foot"><span>Vidya Patil</span><span>4</span></div>
   <div class="notes">Enter the demo once and stay there. (1) Skill and the 3 inputs: 45 seconds. (2) First run: the placeholder, the two blocking flags and the hourly line, 1.5 minutes. (3) Correction: why keeping the hourly claim was not good enough, the instruction I added, and the second run, 2 minutes. (4) Decision: still blocked by the queue name and step 3, 45 seconds. (5) All outputs: one draft, then my review. A consistent set of drafts isn't automatically correct: the CS briefing claimed old names already work in search, which no input says, and the helper hadn't flagged it. 1 minute. Then come back to slide 5.</div>
 </section>
 
 <!-- 5 -->
-<section class="slide">
-  <div class="sec">Part 1 · The system</div>
-  <h2 style="margin-bottom:18px">Keep guidance up to date</h2>
-  <p class="event"><b>Event:</b> a report name or release date changes.</p>
-  <div class="chain">
-    <div class="ch"><span class="n">1</span><h3>Find</h3><p>Identify every affected draft and published page</p></div>
-    <div class="ch"><span class="n">2</span><h3>Update</h3><p>AI prepares the changes</p></div>
-    <div class="ch"><span class="n">3</span><h3>Review</h3><p>The owner confirms the fact; a writer checks it in the product</p></div>
-    <div class="ch"><span class="n">4</span><h3>Check</h3><p>Published guidance and AI answers, with old and new names</p></div>
+<section class="slide v2">
+  <span class="tagx">Part 1 · The system</span>
+  <h2>Keep guidance up to date</h2>
+  <p class="evt"><span class="chipx built">Event</span>A report name or release date changes.</p>
+  <div class="loop rise">
+    <div class="stp"><span class="n">01</span><h3>Find</h3><p>Identify every affected draft and published page</p></div>
+    <div class="stp"><span class="n">02</span><h3>Update</h3><p>AI prepares the changes</p></div>
+    <div class="stp"><span class="n">03</span><h3>Review</h3><p>The owner confirms the fact; a writer checks it in the product</p></div>
+    <div class="stp"><span class="n">04</span><h3>Check</h3><p>Published guidance and AI answers, with old and new names</p></div>
+    <svg viewBox="0 0 1120 40" preserveAspectRatio="none" aria-hidden="true"><path pathLength="1" class="dl" d="M1000 0 L1000 26 L120 26 L120 4"/><path d="M114 10 L120 2 L126 10" /></svg>
+    <span class="back">Next change: start again</span>
   </div>
-  <div class="kinds">
-    <div class="kind"><b>Unsent drafts</b><p>Update and review again before use</p></div>
-    <div class="kind"><b>Published help</b><p>Correct it, then recheck the AI assistant's answers</p></div>
-    <div class="kind"><b>Emails already sent</b><p>Can't be changed. Send a correction to the same audience and brief CS.</p></div>
+  <div class="kinds5 rise">
+    <div><b>Unsent drafts</b><p>Update and review again before use</p></div>
+    <div><b>Published help</b><p>Correct it, then recheck the AI assistant's answers</p></div>
+    <div class="hi"><b>Emails already sent</b><p>Can't be changed. Send a correction to the same audience and brief CS.</p></div>
   </div>
   <div class="foot"><span>Vidya Patil</span><span>5</span></div>
   <div class="notes">Today the helper lists the affected drafts and the old names to search for; automating the rest is proposed. Retirement dates get the same treatment: review the guidance before 15 April and again before the June extension ends. Not every wrong AI answer is a writing problem: some need a content correction, some an Engineering investigation into retrieval.</div>
 </section>
 
 <!-- 6 -->
-<section class="slide">
-  <div class="sec">Part 2 · The Insights rollout</div>
-  <h2 style="margin-bottom:10px">Who needs what help</h2>
-  <p class="lead">My focus: existing users find their reports, export users complete the new workflow, and customer-facing teams can explain the change before customers ask.</p>
-  <table class="t7">
-    <tr><th style="width:24%">Audience</th><th style="width:30%">What they need to do</th><th>How I enable them</th></tr>
-    <tr><td>Beta admins and supervisors</td><td>Find and use reports in Insights</td><td>Beta guide, short walkthrough, feedback route</td></tr>
-    <tr><td>Existing reporting users</td><td>Recognize renamed reports and the new filters</td><td>Old-to-new report map, in-product help, updated articles, targeted email</td></tr>
-    <tr><td>Export users (300)</td><td>Complete the replacement CSV workflow</td><td>Targeted email, verified how-to, CS follow-up for anyone still stuck</td></tr>
-    <tr><td>Extended accounts (40)</td><td>Understand their own deadline</td><td>Account-manager briefing and account-specific communication</td></tr>
-    <tr><td>New customers</td><td>Learn Insights from the start</td><td>Updated onboarding tours and setup guidance</td></tr>
-    <tr><td>Top-plan users (600)</td><td>Create and use custom dashboards</td><td>Task guide and a demo session</td></tr>
-  </table>
+<section class="slide v2">
+  <span class="tagx">Part 2 · The Insights rollout</span>
+  <h2>Who needs what help</h2>
+  <p class="ledex">Prepare teams first. Prioritize customers losing a workflow.</p>
+  <div class="bento rise">
+    <div class="tile6 pri"><span class="flag6">Losing a workflow</span><span class="num">300</span><span class="who">export users</span><div class="chain"><span>Targeted email</span><i>→</i><span>CSV guide</span><i>→</i><span>CS follow-up</span></div></div>
+    <div class="tile6 pri"><span class="flag6">Own deadline</span><span class="num">40</span><span class="who">extended accounts</span><div class="chain"><span>Account manager</span><i>→</i><span>Individual migration plan</span></div></div>
+    <div class="tile6"><span class="num">200</span><span class="who">beta companies</span><div class="chain"><span>Beta invitation</span><i>→</i><span>Walkthrough</span><i>→</i><span>Feedback</span></div></div>
+    <div class="tile6"><span class="num">1,800</span><span class="who">companies that opened Stats last month: admins and supervisors</span><div class="chain"><span>Change email</span><i>→</i><span>In-product help</span><i>→</i><span>Live session</span></div></div>
+    <div class="tile6"><span class="num">New</span><span class="who">customers</span><div class="chain"><span>Onboarding tours</span><i>→</i><span>Insights setup</span></div></div>
+    <div class="tile6"><span class="num">600</span><span class="who">top-plan companies</span><div class="chain"><span>Targeted announcement</span><i>→</i><span>Dashboard guide and demo</span></div></div>
+  </div>
   <div class="foot"><span>Vidya Patil</span><span>6</span></div>
-  <div class="notes">Lead with the focus line, not the number of outputs. The groups overlap, so one account can be in several rows and should get one coordinated message, not three. Agents don't use reporting, so I skip them. 1,800 companies opened Stats last month; that's where the existing reporting users are. The next slide shows when each group gets this.</div>
+  <div class="notes">About 90 seconds; don't read every row. My focus: existing users find their reports, export users complete the new workflow, and customer-facing teams can explain the change before customers ask. I'd identify these groups using usage data, plan eligibility and the confirmed account lists, then deliver the relevant guidance through these channels. Export users and extended accounts need direct follow-up, because they lose a workflow: CS tracks who has moved to the new CSV export before their confirmed deadline, and account managers walk each of the 40 through their own plan. The groups overlap, so one account should get one coordinated message, not three. Agents don't use reporting, so I skip them. Access to the usage data and lists is something I'd confirm with Product, CS and the data owner. The AI helper drafts the materials; it doesn't pick recipients or send anything.</div>
 </section>
 
 <!-- 7 -->
-<section class="slide">
-  <div class="sec">Part 2 · The Insights rollout</div>
-  <h2 style="margin-bottom:18px">When each audience gets it</h2>
-  <div class="dg">
-    <div class="hd"></div>
-    <div class="hd">By 1 Feb<span>Beta: 200</span></div>
-    <div class="hd">February<span>Before everyone</span></div>
-    <div class="hd">1 Mar<span>Everyone</span></div>
-    <div class="hd">By 15 Mar<span>Top plan: 600</span></div>
-    <div class="hd">Before 15 Apr<span>Stats, export end</span></div>
-    <div class="hd">By end of June<span>Stats ends for 40</span></div>
-
-    <div class="rl">Teams</div>
-    <div>Release Preview Hub · Support and CS briefing</div>
-    <div>Account managers briefed on the 40</div>
-    <div>Support guides updated</div>
-    <div>Sales guidance</div>
-    <div>CS follow-up with export users</div>
-    <div>Account managers follow up</div>
-
-    <div class="rl adv">Advance notice</div>
-    <div class="adv e">—</div>
-    <div class="adv">Announcement with old-to-new map · export users' email · letter to the 40</div>
-    <div class="adv e">—</div>
-    <div class="adv e">—</div>
-    <div class="adv">Reminder with both dates</div>
-    <div class="adv">Reminder to the 40</div>
-
-    <div class="rl">How-to guidance</div>
-    <div>Labeled beta guidance beside current Stats guidance · walkthrough · feedback route</div>
-    <div>CSV how-to, <span class="hl-amber">once its date is confirmed</span></div>
-    <div>Help articles · in-product help · tours · live session</div>
-    <div>Custom dashboards guide, prepared with pre-release access · session</div>
-    <div class="e">—</div>
-    <div>Legacy Stats guidance retired after</div>
+<section class="slide v2">
+  <span class="tagx">Part 2 · The Insights rollout</span>
+  <h2>When each audience gets it</h2>
+  <p class="ledex">Explain changes in advance. Publish instructions when that audience gets access.</p>
+  <div class="tline">
+    <div class="rail drawx"></div>
+    <div class="card up" style="grid-column:1"><span class="k">Beta</span><span class="d">Before 1 Feb</span><span class="t">Support and CS briefing; labeled beta guidance for 200 companies</span></div>
+    <div class="card down" style="grid-column:2"><span class="d">February</span><span class="t">Migration notices; account-manager plans; CSV guidance when available</span></div>
+    <div class="card up" style="grid-column:3"><span class="k">Everyone</span><span class="d">1 Mar</span><span class="t">Updated articles, contextual help, onboarding tours and admin session</span></div>
+    <div class="card down" style="grid-column:4"><span class="k">Top plan</span><span class="d">15 Mar</span><span class="t">Custom dashboards guide and session for top-plan users</span></div>
+    <div class="card up" style="grid-column:5"><span class="k ret">Retirement</span><span class="d">15 Apr</span><span class="t">Migration follow-up; redirect retired pages; retain extended-account guidance</span></div>
+    <div class="card down" style="grid-column:6"><span class="k ret">Retirement · 40</span><span class="d">End of June</span><span class="t">Confirm Stats retirement for the 40; retire legacy guidance</span></div>
+    <span class="node" style="grid-column:1"></span><span class="node" style="grid-column:2"></span><span class="node" style="grid-column:3"></span><span class="node" style="grid-column:4"></span><span class="node ret" style="grid-column:5"></span><span class="node ret" style="grid-column:6"></span>
   </div>
-  <p style="margin-top:14px;font-size:16px;color:var(--body)">Advance notice explains what's changing. How-to guidance goes live only when that audience can use the feature.</p>
-  <div class="links" style="margin-top:auto"><span class="label">Drafts</span><a class="lk" href="outputs/customer-emails.html">Open the customer emails ↗</a><a class="lk" href="outputs/cs-briefing.html">Open the CS briefing ↗</a><a class="lk" href="outputs/user-guide-updates.html">Open the guide updates ↗</a><a class="lk" href="outputs/video-script.html">Open the video script ↗</a></div>
+  <div class="linkrule"><span>Open the drafts · click to view</span></div>
+  <div class="dcards" style="grid-template-columns:repeat(4,1fr)"><a class="dcard" href="outputs/customer-emails.html"><span class="ico"><svg viewBox="0 0 24 24"><path d="M3 6h18v12H3z"/><path d="M3 7l9 6 9-6"/></svg></span><span><small>Draft</small><b>Customer emails</b></span><span class="go">↗</span></a><a class="dcard" href="outputs/cs-briefing.html"><span class="ico"><svg viewBox="0 0 24 24"><circle cx="9" cy="9" r="3"/><path d="M3 19c0-3 3-5 6-5s6 2 6 5M16 6a3 3 0 0 1 0 6M18 14c2 .5 3 2 3 5"/></svg></span><span><small>Draft</small><b>CS briefing</b></span><span class="go">↗</span></a><a class="dcard" href="outputs/user-guide-updates.html"><span class="ico"><svg viewBox="0 0 24 24"><path d="M6 3h9l4 4v14H6z"/><path d="M15 3v4h4M9 12h7M9 16h7"/></svg></span><span><small>Draft</small><b>Guide updates</b></span><span class="go">↗</span></a><a class="dcard" href="outputs/video-script.html"><span class="ico"><svg viewBox="0 0 24 24"><path d="M4 5h16v14H4z"/><path d="M10 9l5 3-5 3z"/></svg></span><span><small>Draft</small><b>Video script</b></span><span class="go">↗</span></a></div>
   <div class="foot"><span>Vidya Patil</span><span>7</span></div>
-  <div class="notes">Product dates are the anchors; the question is what must be ready before each audience gets the change. Public docs and the AI assistant give both retirement dates and say "ask your account manager." I'd hold the video until report names are final, because "Queue overview" changed within two days. Still open: which report "Hourly call heatmap" merges into, and whether the 40 accounts get Insights on 1 March like everyone else. Beta, as a proposed approach: publish clearly labeled beta guidance alongside current Stats guidance. Test that the assistant explains eligibility and asks whether beta is enabled before giving beta instructions. If those tests fail, keep beta instructions outside its indexed sources until corrected. On 1 March, Insights becomes the default guidance. Custom dashboards: prepare the guide with pre-release access, verify it before launch, and publish it when the 600 companies get access on 15 March.</div>
+  <div class="notes">About 2 minutes. Explain the stages, not every asset. Product dates are the anchors; the question is what must be ready before each audience gets the change. Beta, as a proposed approach: publish clearly labeled beta guidance alongside current Stats guidance. Test that the assistant explains eligibility and asks whether beta is enabled before giving beta instructions. If those tests fail, keep beta instructions outside its indexed sources until corrected. On 1 March, Insights becomes the default guidance. The export deadline for the 40 extended accounts is still unconfirmed, so the CSV guidance and their emails wait for the PM. Custom dashboards: prepare the guide with pre-release access, verify it before launch, and publish it when the 600 companies get access on 15 March. Public docs and the AI assistant give both retirement dates and say "ask your account manager." I'd hold the video until report names are final, because "Queue overview" changed within two days.</div>
 </section>
 
 <!-- 8 -->
-<section class="slide">
-  <div class="sec">Part 2 · The Insights rollout</div>
-  <h2 style="margin-bottom:18px">Put help where users get stuck</h2>
-  <p class="why">Why: 160 "How do I find a report?" tickets last month, although an article exists.</p>
-  <div class="shot" style="grid-template-columns:1.3fr 1fr">
-    <div class="img"><img src="img/help.png" alt="In-product help mock-up"><span class="mocktag">Mock-up</span></div>
-    <div class="side">
-      <ul>
-        <li>A clearly labeled <b>help link in Insights</b>, opening the report-finding article</li>
-        <li>During the transition, <b>show where Stats moved</b> and link to an old-to-new report map</li>
-        <li><b>Search terms</b> so old report names lead to current guidance</li>
-        <li><b>Test with beta users</b> before general release</li>
-      </ul>
-      <a class="lk" href="help/">Try the in-product help ↗</a><br><a class="lk" href="outputs/troubleshooting.html">Read the troubleshooting article ↗</a>
+<section class="slide v2">
+  <span class="tagx">Part 2 · The Insights rollout</span>
+  <h2>Put help where users get stuck</h2>
+  <div class="help8">
+    <div>
+      <div class="stat"><span class="big">160</span><p>"How do I find a report?" tickets last month, although an article exists</p></div>
+      <ol class="prop8 rise">
+        <li><span>A clearly labeled <b>help link in Insights</b>, opening the report-finding article</span></li>
+        <li><span>During the transition, <b>show where Stats moved</b> and link to an old-to-new report map</span></li>
+        <li><span><b>Search terms</b> so old report names lead to current guidance</span></li>
+      </ol>
     </div>
+    <div class="shot8"><img src="img/help.png" alt="In-product help mock-up"><span class="mocktag">Mock-up</span></div>
   </div>
+  <div class="linkrule"><span>Try it · click to open</span></div>
+  <div class="dcards" style="grid-template-columns:repeat(2,1fr);max-width:640px"><a class="dcard" href="help/"><span class="ico"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M9.5 9.5a2.5 2.5 0 1 1 3.5 2.3c-.7.3-1 .9-1 1.7M12 17h.01"/></svg></span><span><small>Mock-up</small><b>In-product help</b></span><span class="go">↗</span></a><a class="dcard" href="outputs/troubleshooting.html"><span class="ico"><svg viewBox="0 0 24 24"><path d="M6 3h9l4 4v14H6z"/><path d="M15 3v4h4M9 12h7M9 16h7"/></svg></span><span><small>Draft</small><b>Troubleshooting article</b></span><span class="go">↗</span></a></div>
   <div class="foot"><span>Vidya Patil</span><span>8</span></div>
-  <div class="notes">These are proposals. The 160 tickets explain why I'd prioritize this, but I don't assume findability explains all of them. A ticket sample tells me whether people never found the article, couldn't follow it, or couldn't find the report in the product. Beta testing tells me whether the help link actually solves the problem before 1 March. The mock-up is mine, not generated by the helper; its text comes from the reviewed article. I'll open it live near the end, with the Hub.</div>
+  <div class="notes">These are proposals. The 160 tickets explain why I'd prioritize this, but I don't assume findability explains all of them. A ticket sample tells me whether people never found the article, couldn't follow it, or couldn't find the report in the product. The mock-up is mine, not generated by the helper; its text comes from the reviewed article. I'll open it live near the end, with the Hub.</div>
 </section>
 
 <!-- 9 -->
-<section class="slide">
-  <div class="sec">Part 2 · The Insights rollout</div>
-  <h2 style="margin-bottom:20px">When tickets continue despite the help</h2>
-  <p class="why">A sample of tickets tells me which of three problems it is.</p>
-  <table class="t11">
-    <tr><th style="width:42%">Problem</th><th>My response</th></tr>
-    <tr><td>Customers never find the help</td><td>Contextual links inside Insights and better search</td></tr>
-    <tr><td>They find it but remain stuck</td><td>Improve the instructions, or investigate product usability with Product</td></tr>
-    <tr><td>The assistant retrieves incomplete or unsuitable content</td><td>Check the article's structure with the answer-readiness check below, then test retrieval</td></tr>
-  </table>
-  <div class="skill"><p class="label">Adapt the answer-readiness check I use at Lyric</p><p>It flags passages that may be unclear when retrieved on their own, such as table content that becomes incomplete. A writer decides what to change. I test the assistant afterwards to see whether the changes help.</p></div>
+<section class="slide v2">
+  <span class="tagx">Part 2 · The Insights rollout</span>
+  <h2>When tickets continue despite the help</h2>
+  <p class="ledex">A sample of tickets tells me which of three problems it is.</p>
+  <div class="diag rise">
+    <div><span class="n">01</span><b>Customers never find the help</b><i>↓</i><p>Contextual links inside Insights and better search</p></div>
+    <div><span class="n">02</span><b>They find it but remain stuck</b><i>↓</i><p>Improve the instructions, or investigate product usability with Product</p></div>
+    <div><span class="n">03</span><b>The assistant retrieves incomplete or unsuitable content</b><i>↓</i><p>Check the article's structure with the answer-readiness check, then test retrieval</p></div>
+  </div>
+  <div class="idea"><p class="label">Proposed</p><h3>An answer-readiness check for articles the assistant uses</h3>
+    <div class="flow9 rise">
+      <div><b>Article</b>Updated help content before it is indexed</div><i>→</i>
+      <div class="hot"><b>Check</b>Flags passages that may be unclear when retrieved on their own<br><span class="flag">Table rows cut off from their headings</span></div><i>→</i>
+      <div><b>Writer decides</b>What to change, and what to leave</div><i>→</i>
+      <div><b>Retest</b>Ask the assistant again to see whether the changes help</div>
+    </div></div>
   <div class="foot"><span>Vidya Patil</span><span>9</span></div>
-  <div class="notes">A ticket about a task an article covers isn't automatically a writing problem. If people never find the article, the fix is in the product and in search. If they find it and stay stuck, I fix the steps, or take it to Product if the instructions are right and the task still fails. The third case is the AI assistant. The assistant reads articles in pieces, so a section that depends on the rest of the page, or table content cut off from its headings, can come back incomplete. A table isn't automatically a problem. I use an answer-readiness check at Lyric and would adapt it here. It flags passages that may be unclear on their own; it doesn't prove a retrieval failure. So I test the assistant afterwards to see whether the changes help. It doesn't rewrite good articles: if an article is already clear and the assistant still answers badly, the problem may be in retrieval, and that goes to Engineering.</div>
+  <div class="notes">A ticket about a task an article covers isn't automatically a writing problem. If people never find the article, the fix is in the product and in search. If they find it and stay stuck, I fix the steps, or take it to Product if the instructions are right and the task still fails. The third case is the AI assistant. The assistant reads articles in pieces, so a section that depends on the rest of the page, or table content cut off from its headings, can come back incomplete. A table isn't automatically a problem. I built a similar check at Lyric, so I would propose one here. It flags passages that may be unclear on their own; it doesn't prove a retrieval failure. So I test the assistant afterwards to see whether the changes help. It doesn't rewrite good articles: if an article is already clear and the assistant still answers badly, the problem may be in retrieval, and that goes to Engineering.</div>
 </section>
 
 <!-- 10 -->
-<section class="slide">
-  <div class="sec">Part 2 · The Insights rollout</div>
-  <h2 style="margin-bottom:20px">What I would measure</h2>
-  <p class="when">First check: around 15 March, two weeks after general release</p>
-  <p class="goal"><b>Proposed launch guardrail (provisional):</b> report-finding tickets stay at or below about 80 per two weeks, while reporting activity among previously active companies holds.</p>
-  <table class="t10">
-    <tr><th style="width:20%">Area</th><th style="width:46%">What I'd track</th><th>What it tells me</th></tr>
-    <tr><td>Feature adoption</td><td>Insights use among the 1,800 previously active companies; reports opened; switches back to Stats; replacement CSV exports</td><td>Are customers moving to the new workflows?</td></tr>
-    <tr><td>Help effectiveness</td><td>Clicks on help links in Insights; article visits; searches with no results; article feedback</td><td>Do customers find and use the guidance?</td></tr>
-    <tr><td>Support demand</td><td>Report-finding tickets; questions an existing article already answers</td><td>Where is published guidance still failing?</td></tr>
-    <tr><td>AI answers</td><td>A fixed set of questions: old and new names, paths, both retirement dates, and beta eligibility</td><td>Is the assistant giving the right instructions?</td></tr>
-  </table>
-  <div class="after"><p>Fewer tickets because people stop using reports is not success. Export migration and custom dashboards get their own checks later.</p></div>
+<section class="slide v2">
+  <span class="tagx">Part 2 · The Insights rollout</span>
+  <h2>What I would measure</h2>
+  <div class="m10top">
+    <div class="guard"><span class="big">≤ 80<small>per two weeks</small></span><div><span class="chipx part">Proposed launch guardrail · provisional</span><p>Report-finding tickets stay at or below this, while reporting activity among previously active companies holds.</p></div></div>
+    <div class="when10"><b>15 March</b>First check, two weeks after general release</div>
+  </div>
+  <div class="areas rise">
+    <div><b>Feature adoption</b><p>Insights use among the 1,800 previously active companies; reports opened; switches back to Stats; replacement CSV exports</p><q>Are customers moving to the new workflows?</q></div>
+    <div><b>Help effectiveness</b><p>Clicks on help links in Insights; article visits; searches with no results; article feedback</p><q>Do customers find and use the guidance?</q></div>
+    <div><b>Support demand</b><p>Report-finding tickets; questions an existing article already answers</p><q>Where is published guidance still failing?</q></div>
+    <div><b>AI answers</b><p>A fixed set of questions: old and new names, paths, both retirement dates, and beta eligibility</p><q>Is the assistant giving the right instructions?</q></div>
+  </div>
+  <p class="note10">Fewer tickets because people stop using reports is not success. Export migration and custom dashboards get their own checks later.</p>
   <div class="foot"><span>Vidya Patil</span><span>10</span></div>
   <div class="notes">The goal: 160 report-finding tickets last month is about 80 per two weeks. During migration, I want that number not to rise, compared over periods of the same length. That means avoiding an increase, not proving the education worked; I'd set a reduction target once the baseline is validated. It only counts if reporting activity among previously active companies holds: fewer tickets because people gave up on reports would not be success. I look at adoption, help usage and support questions together. An article visit doesn't mean the problem was solved. A few task tests with admins explain why customers struggle. The AI checks include asking about beta, to test that the assistant explains eligibility first.</div>
 </section>
 
 <!-- 11 -->
-<section class="slide">
-  <div class="sec">Part 2 · In practice</div>
-  <h2 style="margin-bottom:10px">How it looks in practice</h2>
-  <p class="lead">That's the plan. Here's how Support and customers would experience it.</p>
-  <div class="tiles">
+<section class="slide v2">
+  <span class="tagx">Part 2 · In practice</span>
+  <h2>How it looks in practice</h2>
+  <p class="ledex">That's the plan. Here's how Support and customers would experience it.</p>
+  <div class="tiles rise">
     <a class="tile" href="hub/"><div class="th"><img src="img/hub.png" alt="Release Preview Hub mock-up"></div><b>Release Preview Hub ↗</b><span>How Support, CS and Sales prepare before a change. Based on the release hub I built at Lyric.</span></a>
     <a class="tile" href="help/"><div class="th"><img src="img/help.png" alt="In-product help mock-up"></div><b>In-product help ↗</b><span>How customers reach guidance while they use Insights.</span></a>
     <a class="tile" href="outputs/"><div class="th"><img src="img/drafts.png" alt="Education drafts in a help-center layout"></div><b>Education pack ↗</b><span>Help article, troubleshooting, CS briefing, emails and video script, with what my review changed.</span></a>
@@ -350,78 +518,32 @@ a.lk{color:var(--accent);text-decoration:none;font-size:16px;font-weight:600;whi
 </section>
 
 <!-- 12 -->
-<section class="slide">
-  <div class="sec">Summary</div>
-  <h2 style="margin-bottom:10px">Ready for each release</h2>
-  <div class="ready">
-    <div>Reviewed guidance<span>Drafted with AI from the release details, checked by people</span></div>
-    <div>Prepared customer-facing teams<span>Release Preview Hub and a briefing before each change</span></div>
-    <div>Help available where customers need it<span>In the product, in search and in the AI assistant</span></div>
+<section class="slide v2 cover">
+  <span class="tagx">Summary</span>
+  <h1 style="font-size:56px">Ready for each release</h1>
+  <div class="close12 rise">
+    <div><span class="n">01</span><b>Reviewed guidance</b><p>Drafted with AI from the release details, checked by people</p></div>
+    <div><span class="n">02</span><b>Prepared customer-facing teams</b><p>Release Preview Hub and a briefing before each change</p></div>
+    <div><span class="n">03</span><b>Help where customers need it</b><p>In the product, in search and in the AI assistant</p></div>
   </div>
-  <p style="margin-top:auto"><a class="lk" style="font-size:18px" href="outputs/">Working example and supporting materials →</a></p>
+  <p style="margin-bottom:14px"><a class="lk" style="font-size:18px" href="outputs/">Working example and supporting materials →</a></p>
   <div class="foot"><span>Vidya Patil</span><span>12</span></div>
   <div class="notes">That's how I would keep the education moving with the release, while checking that customers can actually complete their work.</div>
-</section>
-
-<!-- A1 -->
-<section class="slide">
-  <div class="sec">Appendix · Demo record · First run</div>
-  <h2 style="margin-bottom:10px">The first draft</h2>
-  <p class="small" style="margin-bottom:20px;font-size:16px">Unedited output from the 3 supplied inputs: Jira ticket · designer's Slack message · old article</p>
-  <div style="display:grid;grid-template-columns:1.45fr 1fr;gap:44px">
-    <div class="doc">
-      <p class="t">How to find a report in Insights</p>
-      <p>Reports are now in <b>Insights</b> in the left menu. They were in <b>Analytics</b> &gt; <b>Stats</b>.</p>
-      <ol>
-        <li>In the left menu, click <b>Insights</b>.</li>
-        <li>Choose a report: <b>Call overview</b>, <b>Team performance</b> or <b class="hl-amber">[Queue report name: to confirm]</b>.</li>
-        <li>Set the date range and click <b>Apply</b>.</li>
-      </ol>
-      <p><span class="hl-amber">Report data updates every hour.</span> Dashboards in Insights refresh every 60 seconds.</p>
-      <p style="margin-top:10px;font-size:15px;color:var(--muted)">+ a Renamed table and a note on the 1 March date and the <b>Use old Stats</b> toggle</p>
-    </div>
-    <div>
-      <p class="label">Blocks publishing</p>
-      <div class="flag"><i></i><span>Queue report name: "Queue overview" or "Queues"?</span></div>
-      <div class="flag"><i></i><span>Step 3 may no longer work: the layout changed</span></div>
-      <p class="label" style="margin-top:24px">Flagged, not blocking</p>
-      <div class="flag"><i class="amber"></i><span>"Report data updates every hour": kept from the old article, unconfirmed</span></div>
-    </div>
-  </div>
-  <div class="foot"><span>Vidya Patil</span><span>A1</span></div>
-  <div class="notes">Backup for the PDF. During the talk, use the demo page instead.</div>
-</section>
-
-<!-- A2 -->
-<section class="slide">
-  <div class="sec">Appendix · Demo record · Review and second run</div>
-  <h2 style="margin-bottom:22px">What I caught and changed</h2>
-  <p class="rule"><b>Instruction added (summary):</b> if the release changes a feature, remove any old claim about how it behaves that no input confirms, and flag it for Engineering or QA.</p>
-  <div class="ba">
-    <div class="card">
-      <p class="label">First run</p>
-      <p class="x">3. Set the date range and click <b>Apply</b>.</p>
-      <p class="x"><span class="hl-amber">Report data updates every hour.</span> Dashboards in Insights refresh every 60 seconds.</p>
-      <p class="ann">Kept in the customer draft. Flagged as "reviewer to accept or fix".</p>
-    </div>
-    <div class="card">
-      <p class="label">Second run · same 3 inputs</p>
-      <p class="x">3. Set the date range and click <b>Apply</b>.</p>
-      <p class="x gone">Hourly claim removed</p>
-      <p class="ann">Flag: "Reports are part of this release and no input confirms the hourly rate." → Engineering or QA</p>
-    </div>
-  </div>
-  <div class="facts">
-    <p><b>Still blocking in both runs:</b> the queue report name and step 3</p>
-    <p><b>Decision:</b> publish once both are checked in the product, and not before the release date the PM confirms</p>
-  </div>
-  <div class="foot"><span>Vidya Patil</span><span>A2</span></div>
-  <div class="notes">Backup for the PDF. The demo page shows the exact instruction text.</div>
 </section>
 
 </div>
 <div id="notes"></div>
 <div class="nav" id="nav"></div>
+<script>
+function hubLines(){document.querySelectorAll('.hubd').forEach(function(h){
+  var svg=h.querySelector('svg'),core=h.querySelector('.core'),W=h.offsetWidth,H=h.offsetHeight;
+  svg.setAttribute('viewBox','0 0 '+W+' '+H);svg.setAttribute('preserveAspectRatio','none');
+  var cx1=core.offsetLeft,cx2=cx1+core.offsetWidth,cy=core.offsetTop+core.offsetHeight/2,d='';
+  h.querySelectorAll('.incol span').forEach(function(e){var x=e.offsetLeft+e.offsetWidth+e.parentNode.offsetLeft,y=e.offsetTop+e.parentNode.offsetTop+e.offsetHeight/2,m=(x+cx1)/2;d+='<path pathLength="1" class="dl" d="M'+x+' '+y+' C '+m+' '+y+', '+m+' '+cy+', '+cx1+' '+cy+'"/>';});
+  h.querySelectorAll('.outcol a').forEach(function(e){var x=e.offsetLeft+e.parentNode.offsetLeft,y=e.offsetTop+e.parentNode.offsetTop+e.offsetHeight/2,m=(x+cx2)/2;d+='<path pathLength="1" class="dl" d="M'+cx2+' '+cy+' C '+m+' '+cy+', '+m+' '+y+', '+x+' '+y+'"/>';});
+  svg.innerHTML=d;});}
+window.addEventListener('load',hubLines);window.addEventListener('beforeprint',hubLines);new MutationObserver(function(){setTimeout(hubLines,0)}).observe(document.body,{subtree:true,attributes:true,attributeFilter:['class']});document.addEventListener('keydown',function(){setTimeout(hubLines,30)});window.addEventListener('hashchange',function(){setTimeout(hubLines,30)});
+</script>
 <script src="deck.js"></script>
 </body>
 </html>
