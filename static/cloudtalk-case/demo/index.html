@@ -47,7 +47,7 @@ h2{margin:8px 0 20px}
 </style></head><body><div class="stage">
 
 <section class="slide">
-  <div class="sec">Demo 1 of 5 · The helper and its inputs</div><div class="steps"><span class="on"></span><span></span><span></span><span></span><span></span></div>
+  <div class="sec">Demo 1 of 5 · Inputs</div><div class="steps"><span class="on"></span><span></span><span></span><span></span><span></span></div>
   <h2>A Claude skill, run on the 3 supplied inputs</h2>
   <div class="two" style="grid-template-columns:1.35fr 1fr">
     <div class="col"><div class="tabs"><button class="tab on" data-g="skill" data-t="0">SKILL.md<span>The workflow</span></button><button class="tab" data-g="skill" data-t="1">verification.md<span>Who confirms what (first-run version)</span></button><button class="tab" data-g="skill" data-t="2">style.md<span>Writing rules</span></button></div><div class="pane md on" data-g="skill" data-t="0"><h2>Release education drafts</h2>
@@ -95,8 +95,8 @@ h2{margin:8px 0 20px}
 </section>
 
 <section class="slide">
-  <div class="sec">Demo 2 of 5 · First run (unedited)</div><div class="steps"><span></span><span class="on"></span><span></span><span></span><span></span></div>
-  <h2>Shared analysis, draft article and flags</h2>
+  <div class="sec">Demo 2 of 5 · First draft (unedited)</div><div class="steps"><span></span><span class="on"></span><span></span><span></span><span></span></div>
+  <h2>What the first run produced</h2>
   <div class="two" style="grid-template-columns:1.2fr 1fr">
     <div class="col"><div class="tabs"><button class="tab on" data-g="run1" data-t="0">article.md<span>Customer draft</span></button><button class="tab" data-g="run1" data-t="1">analysis.md<span>Shared analysis</span></button></div><div class="pane md on" data-g="run1" data-t="0"><h2>How to find a report in Insights</h2>
 <p>Reports are now in <b>Insights</b> in the left menu. They were in <b>Analytics</b> &gt; <b>Stats</b>.</p>
@@ -125,12 +125,12 @@ h2{margin:8px 0 20px}
 <ul><li>The new name of the queue report (C1).</li><li>Whether reports in Insights still use a date range and an <b>Apply</b> button (F16).</li><li>How often report data updates in Insights. The ticket gives a rate for dashboards only.</li><li>Where the <b>Use old Stats</b> toggle is and how an admin turns it on or off.</li><li>Whether switching back affects only that admin or the whole company.</li><li>What happens on or after 15 April (for example, whether old Stats is removed).</li><li>Whether "all companies" includes every plan or region.</li><li>Screenshots of the new <b>Insights</b> menu item and report list.</li></ul>
 <h3>7. What the inputs cannot tell us</h3>
 <ul><li>A product manager decision on the queue report name, the 1 March date, the audience or the 15 April end date. None was supplied.</li><li>A check of the released product. S2 reports the final build second-hand; it is not a check by the reviewer.</li><li>Whether INS-412 was updated after the designer's message.</li><li>Engineering or QA confirmation of any refresh rate.</li><li>Release notes or a release overview for this change.</li><li>Whether other help articles, in-product tours or Support guides already mention Insights or any of the new names.</li></ul></div></div>
-    <div class="col flags"><div class="fl f-block"><div class="fh"><b>Flag 1</b><span class="badge red">Blocks</span><span class="who">Check in the released product</span></div><p>Queue report name is in conflict: "Queue overview" (ticket) vs "Queues" (designer, two days later, "final build"). The draft uses the placeholder <code>[Queue report name: to confirm]</code>. (C1)</p></div><div class="fl f-block"><div class="fh"><b>Flag 2</b><span class="badge red">Blocks</span><span class="who">Check in the released product</span></div><p>Step 3 "Set the date range and click <b>Apply</b>" is carried over from the old Stats article. The layout changed and no input gives the new steps, so it may no longer work. (F16)</p></div><div class="fl f-ok"><div class="fh"><b>Flag 3</b><span class="badge grey">Doesn't block</span><span class="who">Check in the released product</span></div><p>Menu path <b>Insights</b> and the names <b>Call overview</b> and <b>Team performance</b> come from the ticket only. (F1 to F3)</p></div><div class="fl f-ok f-hi"><div class="fh"><b>Flag 4</b><span class="badge grey">Doesn't block</span><span class="who">Engineering or QA</span></div><p>Refresh rates. The ticket says "dashboards" refresh every 60 seconds; it does not mention reports. "Report data updates every hour" is kept from the old article, and no input says whether it still holds in Insights. If Insights reports count as dashboards, the two lines contradict each other. (F9, F10)</p></div><div class="fl f-ok"><div class="fh"><b>Flag 5</b><span class="badge grey">Doesn't block</span><span class="who">Product manager</span></div><p>Start date 1 March and audience "all companies" come from the ticket only. The draft does not say "all companies" but implies everyone gets Insights. (F7, F8)</p></div><div class="fl f-ok"><div class="fh"><b>Flag 6</b><span class="badge grey">Doesn't block</span><span class="who">Product manager (audience, date); check label in the released product</span></div><p>Toggle: admins only, label <b>Use old Stats</b>, until 15 April. All from the ticket only. The draft does not say where the toggle is, because no input does. "Until 15 April" does not say whether 15 April is included. (F11 to F13)</p></div></div>
+    <div class="col flags"><p class="label">What to notice</p><div class="fl f-block"><div class="fh"><b>Flag 1</b><span class="badge red">Blocks</span><span class="who">Check in the released product</span></div><p>Queue report name is in conflict: "Queue overview" (ticket) vs "Queues" (designer, two days later, "final build"). The draft uses the placeholder <code>[Queue report name: to confirm]</code>. (C1)</p></div><div class="fl f-block"><div class="fh"><b>Flag 2</b><span class="badge red">Blocks</span><span class="who">Check in the released product</span></div><p>Step 3 "Set the date range and click <b>Apply</b>" is carried over from the old Stats article. The layout changed and no input gives the new steps, so it may no longer work. (F16)</p></div><div class="fl f-ok f-hi"><div class="fh"><b>Flag 4</b><span class="badge grey">Doesn't block</span><span class="who">Engineering or QA</span></div><p>Refresh rates. The ticket says "dashboards" refresh every 60 seconds; it does not mention reports. "Report data updates every hour" is kept from the old article, and no input says whether it still holds in Insights. If Insights reports count as dashboards, the two lines contradict each other. (F9, F10)</p></div><p class="foot-note">3 more facts to confirm, each with an owner. <a href="../helper/run1/review.txt" style="color:var(--accent);font-weight:600;text-decoration:none">All flags ↗</a></p></div>
   </div>
 </section>
 
 <section class="slide">
-  <div class="sec">Demo 3 of 5 · My review and the second run</div><div class="steps"><span></span><span></span><span class="on"></span><span></span><span></span></div>
+  <div class="sec">Demo 3 of 5 · Correction and second run</div><div class="steps"><span></span><span></span><span class="on"></span><span></span><span></span></div>
   <h2>What I caught, and what changed</h2>
   <div class="two" style="grid-template-columns:1fr 1.1fr">
     <div class="col">
@@ -152,7 +152,7 @@ h2{margin:8px 0 20px}
 </section>
 
 <section class="slide">
-  <div class="sec">Demo 4 of 5 · Publication decision</div><div class="steps"><span></span><span></span><span></span><span class="on"></span><span></span></div>
+  <div class="sec">Demo 4 of 5 · Remaining checks</div><div class="steps"><span></span><span></span><span></span><span class="on"></span><span></span></div>
   <h2>Not ready to publish yet</h2>
   <div class="two" style="grid-template-columns:1fr 1fr;gap:56px">
     <div class="col">
@@ -163,14 +163,14 @@ h2{margin:8px 0 20px}
       <p class="foot-note">Flags 1 and 2 (queue report name, step 3) block in both runs.</p>
     </div>
     <div class="col">
-      <p class="label">Other checks, with their owners</p>
-      <div class="flags"><div class="fl f-ok"><div class="fh"><b>Flag 3</b><span class="badge grey">Doesn't block</span><span class="who">Engineering or QA</span></div><p>Removed "Report data updates every hour". Reports are part of this release and no input confirms the hourly rate. The ticket's 60 seconds is for dashboards, not reports, so it was not used.</p></div><div class="fl f-ok"><div class="fh"><b>Flag 4</b><span class="badge grey">Doesn't block</span><span class="who">Check in the released product</span></div><p><b>Insights</b> menu item and its place in the left menu come from the ticket only.</p></div><div class="fl f-ok"><div class="fh"><b>Flag 5</b><span class="badge grey">Doesn't block</span><span class="who">Check in the released product</span></div><p><b>Call overview</b> and <b>Team performance</b> come from the ticket only.</p></div><div class="fl f-ok"><div class="fh"><b>Flag 6</b><span class="badge grey">Doesn't block</span><span class="who">Product manager</span></div><p>Audience "all companies" and date 1 March come from the ticket only. No year given.</p></div><div class="fl f-ok"><div class="fh"><b>Flag 7</b><span class="badge grey">Doesn't block</span><span class="who">Label: released product. Audience and date: product manager</span></div><p><b>Use old Stats</b> toggle: label, admin-only audience and 15 April end date come from the ticket only. Toggle location, scope (company or one admin) and whether 15 April is inclusive are not given.</p></div></div>
+      <p class="label">Other checks</p>
+      <div class="was"><p class="q">5 more facts to confirm</p><p class="s">Each has an owner: Engineering or QA, the product manager, or a check in the released product. None blocks publishing.</p><p class="s" style="margin-top:10px"><a href="../helper/rerun/review.txt" style="color:var(--accent);font-weight:600;text-decoration:none">All flags (second run) ↗</a></p></div>
     </div>
   </div>
 </section>
 
 <section class="slide">
-  <div class="sec">Demo 5 of 5 · All outputs and my review</div><div class="steps"><span></span><span></span><span></span><span></span><span class="on"></span></div>
+  <div class="sec">Demo 5 of 5 · Five drafts</div><div class="steps"><span></span><span></span><span></span><span></span><span class="on"></span></div>
   <h2>One analysis, five education drafts</h2>
   <div class="two" style="grid-template-columns:1.45fr 1fr">
     <div class="col"><div class="tabs"><button class="tab on" data-g="pack" data-t="0">article.md<span>Help article: complete a task</span></button><button class="tab" data-g="pack" data-t="1">user-guide-updates.md<span>Guide updates: keep reference accurate</span></button><button class="tab" data-g="pack" data-t="2">cs-briefing.md<span>CS briefing: impact, exceptions, questions</span></button><button class="tab" data-g="pack" data-t="3">customer-emails.md<span>Targeted emails: who does what, when</span></button><button class="tab" data-g="pack" data-t="4">video-script.md<span>Video script: show the changed workflow</span></button></div><div class="pane md on" data-g="pack" data-t="0"><h2>How to find a report in Insights</h2>
@@ -244,7 +244,7 @@ h2{margin:8px 0 20px}
       <p class="label">One unresolved name, flagged in every draft</p>
       <div class="flags" style="flex:none"><div class="fl f-block"><div class="fh"><b>Flag 1</b><span class="badge red">Blocks</span><span class="who">Check the released product</span></div><p><b>New name for Queue stats is in conflict (C1).</b> "Queue overview" (Jira INS-412) vs "Queues" (designer, two days later, "final build"). The designer message is newer but is not confirmation. Placeholder used everywhere</p></div></div>
       <p class="label" style="margin-top:16px">What my review caught that the helper missed</p>
-      <div class="was" style="padding:12px 16px"><p style="font-size:15px;color:var(--ink);margin:0 0 6px">CS briefing: <span class="hl-red">"Old names still work as search terms in the help center."</span> No input says this.</p><p style="font-size:15px;color:var(--ink);margin:0 0 6px">Emails: audiences and steps the review flagged were still in the drafts, such as beta companies getting Email 1.</p><p style="font-size:15px;color:var(--ink);margin:0">All runs: "The layout changed." Right to ask for a check, but the 3 inputs don't say that.</p><p class="s" style="margin-top:8px"><a href="../outputs/changes.html" style="color:var(--accent);font-weight:600;text-decoration:none">All 9 changes and 2 findings ↗</a> · <a href="../outputs/" style="color:var(--accent);font-weight:600;text-decoration:none">Reviewed drafts ↗</a></p></div>
+      <div class="was" style="padding:12px 16px"><p style="font-size:15px;color:var(--ink);margin:0">CS briefing: <span class="hl-red">"Old names still work as search terms in the help center."</span> No input says this.</p><p class="s" style="margin-top:8px"><a href="../outputs/changes.html" style="color:var(--accent);font-weight:600;text-decoration:none">All 9 changes and 2 findings ↗</a> · <a href="../outputs/" style="color:var(--accent);font-weight:600;text-decoration:none">Reviewed drafts ↗</a></p></div>
       <p class="foot-note" style="margin-top:12px"><a class="btn" href="../#5">Back to the slides →</a></p>
     </div>
   </div>

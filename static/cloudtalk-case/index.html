@@ -309,7 +309,7 @@ a.lk{color:var(--accent);text-decoration:none;font-size:16px;font-weight:600;whi
 
 /* footer rule + small fixes */
 .v2 .foot{border-top:1px solid #eceef2;padding-top:10px;bottom:16px}
-.jstage .st{margin-top:4px;min-height:58px;justify-content:flex-start}
+.jstage .st{margin-top:auto;padding-top:10px}
 .areas q small{display:block;font-size:10.5px;font-weight:700;letter-spacing:.12em;text-transform:uppercase;color:var(--muted);margin-bottom:3px}
 .guard .base{display:block;font-size:14.5px;color:var(--muted);margin-top:6px}
 
@@ -317,6 +317,30 @@ a.lk{color:var(--accent);text-decoration:none;font-size:16px;font-weight:600;whi
 .outcol a::after{content:"↗";font-weight:700}
 .outcol a:hover{background:var(--accent);color:#fff}
 .outcol .label small{font-weight:600;letter-spacing:.08em;color:var(--muted);text-transform:none;margin-left:6px;opacity:.9}
+/* simplified layout */
+.areas.q4{min-height:0;margin-bottom:auto}
+.areas.q4 div{padding:26px 24px 24px;min-height:260px}
+.h10{display:flex;align-items:center;gap:16px;margin:16px 0 34px}
+.h10 h2{margin:0 auto 0 0}
+.cal{width:66px;border:1px solid #c7cfff;border-radius:6px;overflow:hidden;text-align:center;background:#fff;flex:none}
+.cal .cm{display:block;background:var(--accent);color:#fff;font-size:12px;font-weight:700;letter-spacing:.12em;text-transform:uppercase;padding:3px 0}
+.cal .cd{display:block;font-size:30px;font-weight:700;color:var(--ink);line-height:1.25;padding:2px 0 4px}
+.calt{font-size:16px;line-height:1.35;color:var(--body);max-width:190px}
+.calt b{display:block;font-size:18px;color:var(--ink)}
+.areas.q4 .n{font-size:13px;font-weight:700;color:var(--accent);letter-spacing:.1em}
+.areas.q4 b{font-size:22px;line-height:1.3;color:var(--ink)}
+.areas.q4 p{font-size:17px;line-height:1.4;min-height:62px;margin-top:auto;border-top:1px solid #e3e6ec;padding-top:12px}
+.evt:has(+ .loop.solo){margin-bottom:0}
+.loop.solo{margin:56px 0 auto}
+.loop.solo .stp{min-height:190px;padding:24px 22px}
+.loop.solo .stp p{font-size:18px}
+.diag.d3{margin:36px 0 auto}
+.diag.d3 div{padding:26px 26px;min-height:260px;gap:12px}
+.diag.d3 b{font-size:22px}
+.diag.d3 p{font-size:18px}
+.idea.solo{padding:24px 26px}
+.idea.solo h3{font-size:22px;margin:0}
+.rule3.solo{font-size:20px;margin-top:6px}
 </style>
 </head>
 <body>
@@ -338,7 +362,7 @@ a.lk{color:var(--accent);text-decoration:none;font-size:16px;font-weight:600;whi
   </div>
   </div>
   <div class="foot"><span>Vidya Patil</span><span>1</span></div>
-  <div class="notes">I focused on two difficult parts: deciding what to trust when sources disagree, and handling customers with different access and retirement dates. I used Claude to help build the helper and prepare drafts. I reviewed the outputs against the supplied evidence, and I'll show the issues I caught. One assumption matters a lot: the AI assistant can't tell which account is asking, so it can't give the 40 accounts a different answer from everyone else.</div>
+  <div class="notes">Two goals. Where I went deep: sources that disagree, and customers with different access and dates. Key assumption: the assistant can't tell which account is asking, so public guidance gives both retirement dates. Claude helped build the helper and drafts; I reviewed every output.</div>
 </section>
 
 <!-- 2 -->
@@ -348,15 +372,15 @@ a.lk{color:var(--accent);text-decoration:none;font-size:16px;font-weight:600;whi
   <p class="ledex">AI supports every stage. People own the decisions.</p>
   <div class="jrny rise">
     <div class="rail drawx"></div>
-    <div class="jstage"><span class="no">01</span><h3>Collect and analyze</h3><div><p class="lab">AI</p><p>Gather changes, find affected content, spot conflicting claims</p></div><div><p class="lab">People</p><p>Decide which evidence is authoritative; resolve gaps</p></div><div class="st"><span class="chipx part">Partly built</span><small>Analysis and conflicts yes; source connections proposed</small></div></div>
-    <div class="jstage"><span class="no">02</span><h3>Create education</h3><div><p class="lab">AI</p><p>Draft articles, guide updates, CS briefings, targeted emails and video scripts</p></div><div><p class="lab">People</p><p>Choose the formats; verify behavior; review each draft</p></div><div class="st"><span class="chipx built">Built</span></div></div>
-    <div class="jstage"><span class="no">03</span><h3>Release</h3><div><p class="lab">AI</p><p>Prepare pull requests, check links and dates, spot missing approvals</p></div><div><p class="lab">People</p><p>Approve content; confirm rollout readiness</p></div><div class="st"><span class="chipx prop">Proposed</span></div></div>
-    <div class="jstage"><span class="no">04</span><h3>Maintain</h3><div><p class="lab">AI</p><p>Flag outdated content, compare changes, rerun answer checks</p></div><div><p class="lab">People</p><p>Investigate failures; approve corrections</p></div><div class="st"><span class="chipx part">Partly built</span><small>Search list of old names yes; the rest proposed</small></div></div>
+    <div class="jstage"><span class="no">01</span><h3>Gather information</h3><div><p class="lab">AI</p><p>Finds what changed and which facts disagree</p></div><div><p class="lab">People</p><p>Decide which source to trust</p></div><div class="st"><span class="chipx part">Partly built</span></div></div>
+    <div class="jstage"><span class="no">02</span><h3>Prepare drafts</h3><div><p class="lab">AI</p><p>Drafts articles, briefings, emails and scripts</p></div><div><p class="lab">People</p><p>Choose formats; review each draft</p></div><div class="st"><span class="chipx built">Built</span></div></div>
+    <div class="jstage"><span class="no">03</span><h3>Review and publish</h3><div><p class="lab">AI</p><p>Checks links, dates and approvals</p></div><div><p class="lab">People</p><p>Approve and publish</p></div><div class="st"><span class="chipx prop">Proposed</span></div></div>
+    <div class="jstage"><span class="no">04</span><h3>Keep updated</h3><div><p class="lab">AI</p><p>Flags outdated pages and old names</p></div><div><p class="lab">People</p><p>Approve corrections</p></div><div class="st"><span class="chipx part">Partly built</span></div></div>
   </div>
   <div class="linkrule"><span>See it · click to open</span></div>
   <div class="dcards" style="grid-template-columns:repeat(2,1fr);max-width:640px"><a class="dcard" href="helper/"><span class="ico"><svg viewBox="0 0 24 24"><path d="M4 4h16v16H4z"/><path d="M8 9l3 3-3 3M13 15h3"/></svg></span><span><small>Claude skill</small><b>The helper</b></span><span class="go">↗</span></a><a class="dcard" href="outputs/"><span class="ico"><svg viewBox="0 0 24 24"><path d="M6 3h9l4 4v14H6z"/><path d="M15 3v4h4M9 12h7M9 16h7"/></svg></span><span><small>Drafts</small><b>All drafts it produced</b></span><span class="go">↗</span></a></div>
   <div class="foot"><span>Vidya Patil</span><span>2</span></div>
-  <div class="notes">AI supports every stage, but people own the decisions: which evidence counts, which formats we need, whether behavior is right, and whether content is ready to go live. I'm clear about what exists today: the helper builds the analysis, finds conflicts, drafts the education and lists old names to search for. Connecting it to Jira and Slack, preparing pull requests and running answer checks automatically are next steps I'd propose, not something I'm claiming is built.</div>
+  <div class="notes">People own the decisions. Partly built (1): the helper finds changes and conflicts in what I give it; connecting Jira and Slack is proposed. Built (2): the drafts. Proposed (3): pull requests and link, date and approval checks. Partly built (4): it lists old names to search for; automatic answer checks are proposed.</div>
 </section>
 
 <!-- 3 -->
@@ -369,28 +393,27 @@ a.lk{color:var(--accent);text-decoration:none;font-size:16px;font-weight:600;whi
     <div class="core"><p class="label">AI checks</p><ul><li>What changed?</li><li>Who is affected?</li><li>Which facts disagree?</li><li>What is missing?</li></ul></div>
     <div class="outcol rise" style="grid-column:5"><p class="label">Draft outputs <small>· click to open</small></p><a href="outputs/article.html">Help article</a><a href="outputs/user-guide-updates.html">Guide updates</a><a href="outputs/cs-briefing.html">CS briefing</a><a href="outputs/customer-emails.html">Customer emails</a><a href="outputs/video-script.html">Video script</a></div>
   </div>
-  <div class="rule3"><span class="chipx built">Rule</span><p>Use the supplied case facts for planning. Before publishing, verify changed instructions, resolve conflicts, and confirm availability, dates, or limits that customers will act on. Reuse approved facts.</p></div>
-  <div class="rule3"><span class="chipx part">Example</span><p>The sources disagree about the new queue report name. The helper flags it in every affected draft, so the reviewer knows everywhere it needs correcting.</p></div>
+  <div class="rule3 solo"><span class="chipx built">Rule</span><p>Check changed facts once. Use them consistently across every draft.</p></div>
   <div class="foot"><span>Vidya Patil</span><span>3</span></div>
-  <div class="notes">I give the helper the release information once, and it prepares the materials consistently. The checks in the middle are what make the drafts trustworthy enough to review quickly. The helper doesn't resolve the report-name conflict; it makes it visible everywhere it matters. Each output name opens the actual draft. If asked whether this creates another approval queue: no. The analysis marks many facts unconfirmed because it can't know which are approved. In practice, facts already in an approved release record are reused without asking owners again. Only changed instructions, real conflicts, and the dates, availability and limits customers act on get checked before publishing.</div>
+  <div class="notes">Release details go in once. The four checks make the drafts quick to review. Each output opens the draft. Approved facts are reused; only changed instructions, conflicts, and dates or limits customers act on get checked. The queue-name conflict: show it in the demo.</div>
 </section>
 
 <!-- 4 -->
 <section class="slide v2">
-  <span class="tagx">Part 1 · Demo · about 6 minutes</span>
+  <span class="tagx">Part 1 · Demo</span>
   <h2>The part I built and tested</h2>
-  <p class="ledex">A Claude skill, run on the 3 supplied inputs. Five steps, one screen each.</p>
+  <p class="ledex">A Claude skill, run on the 3 supplied inputs.</p>
   <div class="steps5 rise">
     <div class="rail drawx" style="position:absolute"></div>
-    <div><span class="big">01</span><b>Skill and inputs</b><p>The helper's instructions and the 3 supplied inputs</p></div>
-    <div><span class="big">02</span><b>First run</b><p>Analysis, the draft article and its flags</p></div>
-    <div><span class="big">03</span><b>Correction</b><p>The claim I caught, the instruction I added, the second run</p></div>
-    <div><span class="big">04</span><b>Decision</b><p>What must be confirmed before publishing</p></div>
-    <div><span class="big">05</span><b>All outputs</b><p>Five drafts from the full brief, and what my review changed</p></div>
+    <div><span class="big">01</span><b>Inputs</b><p>The skill and the 3 inputs</p></div>
+    <div><span class="big">02</span><b>First draft</b><p>What the first run produced</p></div>
+    <div><span class="big">03</span><b>Correction</b><p>What I caught, and the second run</p></div>
+    <div><span class="big">04</span><b>Remaining checks</b><p>What must be confirmed before publishing</p></div>
+    <div><span class="big">05</span><b>Five drafts</b><p>The full set of outputs</p></div>
   </div>
   <div class="democta"><a class="btn" href="demo/">Open the demo →</a><p style="font-size:18px;color:var(--body)">Saved runs, so nothing waits on generation.</p></div>
   <div class="foot"><span>Vidya Patil</span><span>4</span></div>
-  <div class="notes">Enter the demo once and stay there. (1) Skill and the 3 inputs: 45 seconds. (2) First run: the placeholder, the two blocking flags and the hourly line, 1.5 minutes. (3) Correction: why keeping the hourly claim was not good enough, the instruction I added, and the second run, 2 minutes. (4) Decision: still blocked by the queue name and step 3, 45 seconds. (5) All outputs: one draft, then my review. A consistent set of drafts isn't automatically correct: the CS briefing claimed old names already work in search, which no input says, and the helper hadn't flagged it. 1 minute. Then come back to slide 5.</div>
+  <div class="notes">Open the demo and stay there. 1 Inputs: 45 sec. 2 First draft: queue-name placeholder, the two blocking flags, the hourly line: 1 min. 3 Correction: why keeping the hourly claim wasn't enough, the instruction I added, the second run: 1.5 min. 4 Remaining checks: still blocked by the queue name and step 3: 30 sec. 5 Five drafts: queue name flagged in every draft, and the CS briefing claim the helper missed: 1 min. Then back to slide 5.</div>
 </section>
 
 <!-- 5 -->
@@ -398,21 +421,16 @@ a.lk{color:var(--accent);text-decoration:none;font-size:16px;font-weight:600;whi
   <span class="tagx">Part 1 · The system</span>
   <h2>Keep guidance up to date</h2>
   <p class="evt"><span class="chipx built">Event</span>A report name or release date changes.</p>
-  <div class="loop rise">
-    <div class="stp"><span class="n">01</span><h3>Find</h3><p>Identify every affected draft and published page</p></div>
+  <div class="loop solo rise">
+    <div class="stp"><span class="n">01</span><h3>Find</h3><p>Every draft and page that mentions it</p></div>
     <div class="stp"><span class="n">02</span><h3>Update</h3><p>AI prepares the changes</p></div>
-    <div class="stp"><span class="n">03</span><h3>Review</h3><p>The owner confirms the fact; a writer checks it in the product</p></div>
-    <div class="stp"><span class="n">04</span><h3>Check</h3><p>Published guidance and AI answers, with old and new names</p></div>
+    <div class="stp"><span class="n">03</span><h3>Review</h3><p>People confirm the fact in the product</p></div>
+    <div class="stp"><span class="n">04</span><h3>Check</h3><p>Help pages and AI answers use the new facts</p></div>
     <svg viewBox="0 0 1120 40" preserveAspectRatio="none" aria-hidden="true"><path pathLength="1" class="dl" d="M1000 0 L1000 26 L120 26 L120 4"/><path d="M114 10 L120 2 L126 10" /></svg>
     <span class="back">Next change: start again</span>
   </div>
-  <div class="kinds5 rise">
-    <div><b>Unsent drafts</b><p>Update and review again before use</p></div>
-    <div><b>Published help</b><p>Correct it, then recheck the AI assistant's answers</p></div>
-    <div class="hi"><b>Emails already sent</b><p>Can't be changed. Send a correction to the same audience and brief CS.</p></div>
-  </div>
   <div class="foot"><span>Vidya Patil</span><span>5</span></div>
-  <div class="notes">Today the helper lists the affected drafts and the old names to search for; automating the rest is proposed. Retirement dates get the same treatment: review the guidance before 15 April and again before the June extension ends. Not every wrong AI answer is a writing problem: some need a content correction, some an Engineering investigation into retrieval.</div>
+  <div class="notes">Today the helper lists affected drafts and old names; the rest is proposed. Unsent drafts: update and review again. Published help: correct it, then recheck the assistant. Sent emails can't change: send a correction to the same audience and brief CS. Same for retirement dates: before 15 April and before the end of June.</div>
 </section>
 
 <!-- 6 -->
@@ -429,7 +447,7 @@ a.lk{color:var(--accent);text-decoration:none;font-size:16px;font-weight:600;whi
     <div class="tile6"><span class="num">600</span><span class="who">top-plan companies</span><div class="chain"><span>Targeted announcement</span><i>→</i><span>Dashboard guide and demo</span></div></div>
   </div>
   <div class="foot"><span>Vidya Patil</span><span>6</span></div>
-  <div class="notes">About 90 seconds; don't read every row. My focus: existing users find their reports, export users complete the new workflow, and customer-facing teams can explain the change before customers ask. I'd identify these groups using usage data, plan eligibility and the confirmed account lists, then deliver the relevant guidance through these channels. Export users need help completing the replacement workflow. The 40 extended accounts need a clear migration plan for their different deadline. CS tracks who has moved to the new CSV export, and account managers walk each of the 40 through their own plan. The groups overlap, so one account should get one coordinated message, not three. Agents don't use reporting, so I skip them. Access to the usage data and lists is something I'd confirm with Product, CS and the data owner. The AI helper drafts the materials; it doesn't pick recipients or send anything.</div>
+  <div class="notes">Don't read every tile. The 300 export companies need help completing the new CSV workflow; CS tracks who has moved. The 40 extended accounts: account managers walk each through their own plan. Groups overlap, so one account gets one coordinated message. Agents don't use reporting. Usage data and lists: confirm with Product, CS and the data owner. The helper drafts; it doesn't choose recipients or send.</div>
 </section>
 
 <!-- 7 -->
@@ -450,7 +468,7 @@ a.lk{color:var(--accent);text-decoration:none;font-size:16px;font-weight:600;whi
   <div class="linkrule"><span>Open the drafts · click to view</span></div>
   <div class="dcards" style="grid-template-columns:repeat(4,1fr)"><a class="dcard" href="outputs/customer-emails.html"><span class="ico"><svg viewBox="0 0 24 24"><path d="M3 6h18v12H3z"/><path d="M3 7l9 6 9-6"/></svg></span><span><small>Draft</small><b>Customer emails</b></span><span class="go">↗</span></a><a class="dcard" href="outputs/cs-briefing.html"><span class="ico"><svg viewBox="0 0 24 24"><circle cx="9" cy="9" r="3"/><path d="M3 19c0-3 3-5 6-5s6 2 6 5M16 6a3 3 0 0 1 0 6M18 14c2 .5 3 2 3 5"/></svg></span><span><small>Draft</small><b>CS briefing</b></span><span class="go">↗</span></a><a class="dcard" href="outputs/user-guide-updates.html"><span class="ico"><svg viewBox="0 0 24 24"><path d="M6 3h9l4 4v14H6z"/><path d="M15 3v4h4M9 12h7M9 16h7"/></svg></span><span><small>Draft</small><b>Guide updates</b></span><span class="go">↗</span></a><a class="dcard" href="outputs/video-script.html"><span class="ico"><svg viewBox="0 0 24 24"><path d="M4 5h16v14H4z"/><path d="M10 9l5 3-5 3z"/></svg></span><span><small>Draft</small><b>Video script</b></span><span class="go">↗</span></a></div>
   <div class="foot"><span>Vidya Patil</span><span>7</span></div>
-  <div class="notes">About 2 minutes. Explain the stages, not every asset. Product dates are the anchors; the question is what must be ready before each audience gets the change. Beta, as a proposed approach: publish clearly labeled beta guidance alongside current Stats guidance. Test that the assistant explains eligibility and asks whether beta is enabled before giving beta instructions. If those tests fail, keep beta instructions outside its indexed sources until corrected. On 1 March, Insights becomes the default guidance. The export deadline for the 40 extended accounts is still unconfirmed, so the CSV guidance and their emails wait for the PM. Custom dashboards: prepare the guide with pre-release access, verify it before launch, and publish it when the 600 companies get access on 15 March. Public docs and the AI assistant give both retirement dates and say "ask your account manager." I'd hold the video until report names are final, because "Queue overview" changed within two days.</div>
+  <div class="notes">Stages, not every asset. Beta: labeled beta guidance; if the assistant can't explain eligibility first, keep beta instructions out of its sources. 1 March: Insights becomes the default guidance. The 40 accounts' export deadline is unconfirmed, so their CSV guidance waits for the PM. 15 March: dashboards guide when the 600 get access. Public guidance gives both retirement dates. Hold the video until names are final.</div>
 </section>
 
 <!-- 8 -->
@@ -471,7 +489,7 @@ a.lk{color:var(--accent);text-decoration:none;font-size:16px;font-weight:600;whi
   <div class="linkrule"><span>Try it · click to open</span></div>
   <div class="dcards" style="grid-template-columns:repeat(2,1fr);max-width:640px"><a class="dcard" href="help/"><span class="ico"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M9.5 9.5a2.5 2.5 0 1 1 3.5 2.3c-.7.3-1 .9-1 1.7M12 17h.01"/></svg></span><span><small>Mock-up</small><b>In-product help</b></span><span class="go">↗</span></a><a class="dcard" href="outputs/troubleshooting.html"><span class="ico"><svg viewBox="0 0 24 24"><path d="M6 3h9l4 4v14H6z"/><path d="M15 3v4h4M9 12h7M9 16h7"/></svg></span><span><small>Draft</small><b>Troubleshooting article</b></span><span class="go">↗</span></a></div>
   <div class="foot"><span>Vidya Patil</span><span>8</span></div>
-  <div class="notes">These are proposals. The 160 tickets explain why I'd prioritize this, but I don't assume findability explains all of them. A ticket sample tells me whether people never found the article, couldn't follow it, or couldn't find the report in the product. The mock-up is mine, not generated by the helper; its text comes from the reviewed article. I'll open it live near the end, with the Hub.</div>
+  <div class="notes">These are proposals. The 160 tickets are why I'd prioritize this; a ticket sample tells me the cause. The mock-up is mine; its text comes from the reviewed article. I open it live on slide 11.</div>
 </section>
 
 <!-- 9 -->
@@ -479,39 +497,28 @@ a.lk{color:var(--accent);text-decoration:none;font-size:16px;font-weight:600;whi
   <span class="tagx">Part 2 · The Insights rollout</span>
   <h2>When tickets continue despite the help</h2>
   <p class="ledex">A sample of tickets tells me which of three problems it is.</p>
-  <div class="diag rise">
+  <div class="diag d3 rise">
     <div><span class="n">01</span><b>Customers never find the help</b><i>↓</i><p>Contextual links inside Insights and better search</p></div>
     <div><span class="n">02</span><b>They find it but remain stuck</b><i>↓</i><p>Improve the instructions, or investigate product usability with Product</p></div>
-    <div><span class="n">03</span><b>The assistant retrieves incomplete or unsuitable content</b><i>↓</i><p>Check the article's structure with the answer-readiness check, then test retrieval</p></div>
+    <div><span class="n">03</span><b>The assistant retrieves incomplete or unsuitable content</b><i>↓</i><p>Check the article's structure, then test the assistant again</p></div>
   </div>
-  <div class="idea"><p class="label">Proposed</p><h3>An answer-readiness check for articles the assistant uses</h3>
-    <div class="flow9 rise">
-      <div><b>Article</b>Updated help content before it is indexed</div><i>→</i>
-      <div class="hot"><b>Check</b>Flags passages that may be unclear when retrieved on their own<br><span class="flag">Table rows cut off from their headings</span></div><i>→</i>
-      <div><b>Writer decides</b>What to change, and what to leave</div><i>→</i>
-      <div><b>Retest</b>Ask the assistant again to see whether the changes help</div>
-    </div></div>
   <div class="foot"><span>Vidya Patil</span><span>9</span></div>
-  <div class="notes">A ticket about a task an article covers isn't automatically a writing problem. If people never find the article, the fix is in the product and in search. If they find it and stay stuck, I fix the steps, or take it to Product if the instructions are right and the task still fails. The third case is the AI assistant. The assistant reads articles in pieces, so a section that depends on the rest of the page, or table content cut off from its headings, can come back incomplete. A table isn't automatically a problem. I built a similar check at Lyric, so I would propose one here. It flags passages that may be unclear on their own; it doesn't prove a retrieval failure. So I test the assistant afterwards to see whether the changes help. It doesn't rewrite good articles: if an article is already clear and the assistant still answers badly, the problem may be in retrieval, and that goes to Engineering.</div>
+  <div class="notes">Never find it: fix it in the product and search. Stuck: fix the steps, or take it to Product. The assistant reads articles in pieces, so a section that depends on the rest of the page, or table rows cut off from their headings, can come back incomplete. I built a similar check at Lyric, so I'd propose one here. It flags passages; it doesn't prove a retrieval failure, so I retest. If the article is clear and answers are still wrong, that goes to Engineering.</div>
 </section>
 
 <!-- 10 -->
 <section class="slide v2">
   <span class="tagx">Part 2 · The Insights rollout</span>
-  <h2>What I would measure</h2>
-  <div class="m10top">
-    <div class="guard"><span class="big">≤ 80<small>per two weeks</small></span><div><span class="chipx part">Proposed launch guardrail · provisional</span><p>Report-finding tickets stay at or below this, while reporting activity among previously active companies holds.<span class="base">Today: 160 last month, about 80 per two weeks. The goal is no increase during migration.</span></p></div></div>
-    <div class="when10"><b>15 March</b>First check, two weeks after general release</div>
+  <div class="h10"><h2>What I would measure</h2>
+    <div class="cal"><span class="cm">Mar</span><span class="cd">15</span></div><p class="calt"><b>First check</b>Two weeks after general release</p></div>
+  <div class="areas q4 rise">
+    <div><span class="n">01</span><b>Are customers using Insights?</b><p>Reports opened in Insights</p></div>
+    <div><span class="n">02</span><b>Can they find help?</b><p>Help link clicks and searches</p></div>
+    <div><span class="n">03</span><b>What questions still reach Support?</b><p>Report-finding tickets</p></div>
+    <div><span class="n">04</span><b>Is the assistant answering correctly?</b><p>A fixed set of test questions</p></div>
   </div>
-  <div class="areas rise">
-    <div><b>Feature adoption</b><p>Insights use among the 1,800 previously active companies; reports opened; switches back to Stats; replacement CSV exports</p><q><small>Tells me</small>Are customers moving to the new workflows?</q></div>
-    <div><b>Help effectiveness</b><p>Clicks on help links in Insights; article visits; searches with no results; article feedback</p><q><small>Tells me</small>Do customers find and use the guidance?</q></div>
-    <div><b>Support demand</b><p>Report-finding tickets; questions an existing article already answers</p><q><small>Tells me</small>Where is published guidance still failing?</q></div>
-    <div><b>AI answers</b><p>A fixed set of questions: old and new names, paths, both retirement dates, and beta eligibility</p><q><small>Tells me</small>Is the assistant giving the right instructions?</q></div>
-  </div>
-  <p class="note10">Fewer tickets because people stop using reports is not success. Export migration and custom dashboards get their own checks later.</p>
   <div class="foot"><span>Vidya Patil</span><span>10</span></div>
-  <div class="notes">The goal: 160 report-finding tickets last month is about 80 per two weeks. During migration, I want that number not to rise, compared over periods of the same length. That means avoiding an increase, not proving the education worked; I'd set a reduction target once the baseline is validated. It only counts if reporting activity among previously active companies holds: fewer tickets because people gave up on reports would not be success. I look at adoption, help usage and support questions together. An article visit doesn't mean the problem was solved. A few task tests with admins explain why customers struggle. The AI checks include asking about beta, to test that the assistant explains eligibility first.</div>
+  <div class="notes">Look at the four together. (1) Insights use among the 1,800, switches back to Stats, replacement CSV exports. (2) Help link clicks, article visits, searches with no results. (3) Report-finding tickets. Provisional guardrail: 80 or fewer per two weeks, from 160 last month, so no increase during migration; a reduction target once the baseline is validated. (4) Old and new names, paths, both retirement dates, beta eligibility. Fewer tickets because people stopped using reports isn't success. Export and dashboards get their own checks later.</div>
 </section>
 
 <!-- 11 -->
@@ -526,7 +533,7 @@ a.lk{color:var(--accent);text-decoration:none;font-size:16px;font-weight:600;whi
   </div>
   <p class="small" style="margin-top:14px">Mock-ups and drafts, made for this case study. Not CloudTalk tools or published content.</p>
   <div class="foot"><span>Vidya Patil</span><span>11</span></div>
-  <div class="notes">About 2.5 minutes; don't walk through every output. (1) Hub, 1 minute: at Lyric I built a release hub so customer-facing teams see changes before customers do. Click the "Agent activity export" card: your action, the customer action, and the open questions sit right next to them. Then the "Share with customers" tab: only customer-safe text, and the extended-account deadline stays marked as awaiting confirmation. (2) In-product help, 1 minute: click "Find a report", type "queue stats", and show the old name leading to the new one. (3) Education pack, 30 seconds: open the troubleshooting article, then the emails. Everything else is there for questions.</div>
+  <div class="notes">Hub, 1 min: open the Agent activity export card, then Share with customers; the 40 accounts' deadline stays marked unconfirmed. Help, 45 sec: Find a report, type queue stats. Education pack, 15 sec: point to it; open drafts only for questions.</div>
 </section>
 
 <!-- 12 -->
@@ -540,7 +547,7 @@ a.lk{color:var(--accent);text-decoration:none;font-size:16px;font-weight:600;whi
   </div>
   <p style="margin-bottom:14px"><a class="lk" style="font-size:18px" href="outputs/">Working example and supporting materials →</a></p>
   <div class="foot"><span>Vidya Patil</span><span>12</span></div>
-  <div class="notes">That's how I would keep the education moving with the release, while checking that customers can actually complete their work.</div>
+  <div class="notes">Education moves with the release, and I check that customers can complete their work.</div>
 </section>
 
 </div>
