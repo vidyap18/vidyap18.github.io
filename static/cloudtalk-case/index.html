@@ -92,6 +92,13 @@ a.lk{color:var(--accent);text-decoration:none;font-size:16px;font-weight:600;whi
 .t10 td{font-size:16.5px;line-height:1.4;padding:10px 16px 10px 0}
 .t10 td:first-child{font-size:18px}
 .after{display:grid;grid-template-columns:1fr;gap:24px;margin-top:auto}
+.tiles{display:grid;grid-template-columns:repeat(3,1fr);gap:22px;margin-top:6px}
+.tile{display:flex;flex-direction:column;gap:6px;text-decoration:none;color:var(--body)}
+.tile .th{border:1px solid #d0d5dd;border-radius:10px;overflow:hidden;height:250px;box-shadow:0 2px 10px rgba(16,24,40,.07)}
+.tile .th img{width:100%;display:block}
+.tile b{font-size:19px;color:var(--accent);margin-top:6px}
+.tile span{font-size:15.5px;line-height:1.45}
+.lead{font-size:18px;line-height:1.45;color:var(--ink);margin:0 0 18px}
 .goal{font-size:18px;line-height:1.45;color:var(--ink);border-left:3px solid var(--accent);padding:4px 0 4px 16px;margin:0 0 14px}
 .t11 td{font-size:19px;line-height:1.4;padding:14px 16px 14px 0}
 .skill{margin-top:36px;border:1px solid var(--line);border-left:4px solid var(--accent);border-radius:0 10px 10px 0;padding:14px 20px}
@@ -214,29 +221,8 @@ a.lk{color:var(--accent);text-decoration:none;font-size:16px;font-weight:600;whi
 <!-- 6 -->
 <section class="slide">
   <div class="sec">Part 2 · The Insights rollout</div>
-  <h2 style="margin-bottom:20px">Release Preview Hub</h2>
-  <div class="shot" style="grid-template-columns:1.25fr 1fr">
-    <div class="img" style="height:480px"><img src="img/hub.png" alt="Release Preview Hub mock-up"><span class="mocktag">Mock-up</span></div>
-    <div class="side">
-      <p><b>Support and CS see</b> what's coming, which customers are affected, what they need to do, and which materials are ready.</p>
-      <ul>
-        <li><b>Product</b> verifies the release information</li>
-        <li><b>Support and CS</b> use it to prepare, then join a pre-release briefing</li>
-        <li><b>Sales</b> gets the top-plan guidance</li>
-        <li>I follow up open questions with their owners</li>
-      </ul>
-      <p style="font-size:15px;color:var(--muted)">Based on the release hub I built at Lyric.</p>
-      <a class="lk" href="hub/">Open the Release Preview Hub ↗</a>
-    </div>
-  </div>
-  <div class="foot"><span>Vidya Patil</span><span>6</span></div>
-  <div class="notes">This is something I've done in practice. At Lyric I built a release hub so customer-facing teams could see upcoming changes before customers did. Here, the Hub holds the change, the affected customers and their dates, what customers must do, links to the reviewed materials, and the open questions with owners. The briefing is where people ask questions; anything unanswered is tracked in the Hub until it's resolved.</div>
-</section>
-
-<!-- 7 -->
-<section class="slide">
-  <div class="sec">Part 2 · The Insights rollout</div>
-  <h2 style="margin-bottom:20px">Who needs what help</h2>
+  <h2 style="margin-bottom:10px">Who needs what help</h2>
+  <p class="lead">My focus: existing users find their reports, export users complete the new workflow, and customer-facing teams can explain the change before customers ask.</p>
   <table class="t7">
     <tr><th style="width:24%">Audience</th><th style="width:30%">What they need to do</th><th>How I enable them</th></tr>
     <tr><td>Beta admins and supervisors</td><td>Find and use reports in Insights</td><td>Beta guide, short walkthrough, feedback route</td></tr>
@@ -246,11 +232,11 @@ a.lk{color:var(--accent);text-decoration:none;font-size:16px;font-weight:600;whi
     <tr><td>New customers</td><td>Learn Insights from the start</td><td>Updated onboarding tours and setup guidance</td></tr>
     <tr><td>Top-plan users (600)</td><td>Create and use custom dashboards</td><td>Task guide and a demo session</td></tr>
   </table>
-  <div class="foot"><span>Vidya Patil</span><span>7</span></div>
-  <div class="notes">The groups overlap, so one account can be in several rows and should get one coordinated message, not three. Agents don't use reporting, so I skip them. 1,800 companies opened Stats last month; that's where the existing reporting users are. The next slide shows when each group gets this.</div>
+  <div class="foot"><span>Vidya Patil</span><span>6</span></div>
+  <div class="notes">Lead with the focus line, not the number of outputs. The groups overlap, so one account can be in several rows and should get one coordinated message, not three. Agents don't use reporting, so I skip them. 1,800 companies opened Stats last month; that's where the existing reporting users are. The next slide shows when each group gets this.</div>
 </section>
 
-<!-- 8 -->
+<!-- 7 -->
 <section class="slide">
   <div class="sec">Part 2 · The Insights rollout</div>
   <h2 style="margin-bottom:18px">When each audience gets it</h2>
@@ -289,11 +275,11 @@ a.lk{color:var(--accent);text-decoration:none;font-size:16px;font-weight:600;whi
   </div>
   <p style="margin-top:14px;font-size:16px;color:var(--body)">Advance notice explains what's changing. How-to guidance goes live only when that audience can use the feature.</p>
   <div class="links" style="margin-top:auto"><span class="label">Drafts</span><a class="lk" href="outputs/customer-emails.html">Open the customer emails ↗</a><a class="lk" href="outputs/cs-briefing.html">Open the CS briefing ↗</a><a class="lk" href="outputs/user-guide-updates.html">Open the guide updates ↗</a><a class="lk" href="outputs/video-script.html">Open the video script ↗</a></div>
-  <div class="foot"><span>Vidya Patil</span><span>8</span></div>
+  <div class="foot"><span>Vidya Patil</span><span>7</span></div>
   <div class="notes">Product dates are the anchors; the question is what must be ready before each audience gets the change. Public docs and the AI assistant give both retirement dates and say "ask your account manager." I'd hold the video until report names are final, because "Queue overview" changed within two days. Still open: which report "Hourly call heatmap" merges into, and whether the 40 accounts get Insights on 1 March like everyone else. Beta, as a proposed approach: publish clearly labeled beta guidance alongside current Stats guidance. Test that the assistant explains eligibility and asks whether beta is enabled before giving beta instructions. If those tests fail, keep beta instructions outside its indexed sources until corrected. On 1 March, Insights becomes the default guidance. Custom dashboards: prepare the guide with pre-release access, verify it before launch, and publish it when the 600 companies get access on 15 March.</div>
 </section>
 
-<!-- 9 -->
+<!-- 8 -->
 <section class="slide">
   <div class="sec">Part 2 · The Insights rollout</div>
   <h2 style="margin-bottom:18px">Put help where users get stuck</h2>
@@ -310,8 +296,24 @@ a.lk{color:var(--accent);text-decoration:none;font-size:16px;font-weight:600;whi
       <a class="lk" href="help/">Try the in-product help ↗</a><br><a class="lk" href="outputs/troubleshooting.html">Read the troubleshooting article ↗</a>
     </div>
   </div>
+  <div class="foot"><span>Vidya Patil</span><span>8</span></div>
+  <div class="notes">These are proposals. The 160 tickets explain why I'd prioritize this, but I don't assume findability explains all of them. A ticket sample tells me whether people never found the article, couldn't follow it, or couldn't find the report in the product. Beta testing tells me whether the help link actually solves the problem before 1 March. The mock-up is mine, not generated by the helper; its text comes from the reviewed article. I'll open it live near the end, with the Hub.</div>
+</section>
+
+<!-- 9 -->
+<section class="slide">
+  <div class="sec">Part 2 · The Insights rollout</div>
+  <h2 style="margin-bottom:20px">When tickets continue despite the help</h2>
+  <p class="why">A sample of tickets tells me which of three problems it is.</p>
+  <table class="t11">
+    <tr><th style="width:42%">Problem</th><th>My response</th></tr>
+    <tr><td>Customers never find the help</td><td>Contextual links inside Insights and better search</td></tr>
+    <tr><td>They find it but remain stuck</td><td>Improve the instructions, or investigate product usability with Product</td></tr>
+    <tr><td>The assistant retrieves incomplete or unsuitable content</td><td>Check the article's structure with the answer-readiness check below, then test retrieval</td></tr>
+  </table>
+  <div class="skill"><p class="label">Adapt the answer-readiness check I use at Lyric</p><p>It flags passages that may be unclear when retrieved on their own, such as table content that becomes incomplete. A writer decides what to change. I test the assistant afterwards to see whether the changes help.</p></div>
   <div class="foot"><span>Vidya Patil</span><span>9</span></div>
-  <div class="notes">These are proposals. The 160 tickets explain why I'd prioritize this, but I don't assume findability explains all of them. A ticket sample tells me whether people never found the article, couldn't follow it, or couldn't find the report in the product. Beta testing tells me whether the help link actually solves the problem before 1 March. The mock-up is mine, not generated by the helper; its text comes from the reviewed article.</div>
+  <div class="notes">A ticket about a task an article covers isn't automatically a writing problem. If people never find the article, the fix is in the product and in search. If they find it and stay stuck, I fix the steps, or take it to Product if the instructions are right and the task still fails. The third case is the AI assistant. The assistant reads articles in pieces, so a section that depends on the rest of the page, or table content cut off from its headings, can come back incomplete. A table isn't automatically a problem. I use an answer-readiness check at Lyric and would adapt it here. It flags passages that may be unclear on their own; it doesn't prove a retrieval failure. So I test the assistant afterwards to see whether the changes help. It doesn't rewrite good articles: if an article is already clear and the assistant still answers badly, the problem may be in retrieval, and that goes to Engineering.</div>
 </section>
 
 <!-- 10 -->
@@ -334,18 +336,17 @@ a.lk{color:var(--accent);text-decoration:none;font-size:16px;font-weight:600;whi
 
 <!-- 11 -->
 <section class="slide">
-  <div class="sec">Part 2 · The Insights rollout</div>
-  <h2 style="margin-bottom:20px">When tickets continue despite the help</h2>
-  <p class="why">A sample of tickets tells me which of three problems it is.</p>
-  <table class="t11">
-    <tr><th style="width:42%">Problem</th><th>My response</th></tr>
-    <tr><td>Customers never find the help</td><td>Contextual links inside Insights and better search</td></tr>
-    <tr><td>They find it but remain stuck</td><td>Improve the instructions, or investigate product usability with Product</td></tr>
-    <tr><td>The assistant retrieves incomplete or unsuitable content</td><td>Check the article's structure with the answer-readiness check below, then test retrieval</td></tr>
-  </table>
-  <div class="skill"><p class="label">A skill I'd build: Answer-readiness check</p><p>Reviews an article the way the AI assistant reads it: in pieces, without the rest of the page. It flags sections that don't make sense alone and facts that exist only inside tables. It recommends; a writer decides.</p></div>
+  <div class="sec">Part 2 · In practice</div>
+  <h2 style="margin-bottom:10px">How it looks in practice</h2>
+  <p class="lead">That's the plan. Here's how Support and customers would experience it.</p>
+  <div class="tiles">
+    <a class="tile" href="hub/"><div class="th"><img src="img/hub.png" alt="Release Preview Hub mock-up"></div><b>Release Preview Hub ↗</b><span>How Support, CS and Sales prepare before a change. Based on the release hub I built at Lyric.</span></a>
+    <a class="tile" href="help/"><div class="th"><img src="img/help.png" alt="In-product help mock-up"></div><b>In-product help ↗</b><span>How customers reach guidance while they use Insights.</span></a>
+    <a class="tile" href="outputs/"><div class="th"><img src="img/drafts.png" alt="Education drafts in a help-center layout"></div><b>Education pack ↗</b><span>Help article, troubleshooting, CS briefing, emails and video script, with what my review changed.</span></a>
+  </div>
+  <p class="small" style="margin-top:14px">Mock-ups and drafts, made for this case study. Not CloudTalk tools or published content.</p>
   <div class="foot"><span>Vidya Patil</span><span>11</span></div>
-  <div class="notes">A ticket about a task an article covers isn't automatically a writing problem. If people never find the article, the fix is in the product and in search. If they find it and stay stuck, I fix the steps, or take it to Product if the instructions are right and the task still fails. The third case is the AI assistant. The assistant reads articles in pieces, so a section that depends on the rest of the page, or a fact that exists only in a table, can come back incomplete. The skill checks for that, based on a retrieval-readiness skill I use at Lyric. It doesn't rewrite good articles: if an article is already clear and the assistant still answers badly, the problem may be in retrieval, and that goes to Engineering.</div>
+  <div class="notes">About 2.5 minutes; don't walk through every output. (1) Hub, 1 minute: at Lyric I built a release hub so customer-facing teams see changes before customers do. Click the "Agent activity export" card: your action, the customer action, and the open questions sit right next to them. Then the "Share with customers" tab: only customer-safe text, and the extended-account deadline stays marked as awaiting confirmation. (2) In-product help, 1 minute: click "Find a report", type "queue stats", and show the old name leading to the new one. (3) Education pack, 30 seconds: open the troubleshooting article, then the emails. Everything else is there for questions.</div>
 </section>
 
 <!-- 12 -->

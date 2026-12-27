@@ -126,7 +126,9 @@ var Q = {
   heat:'Which report now holds the hourly call heatmap (Check in the released product)',
   refresh:'How often report data updates (Engineering or QA)',
   beta:'Feedback route for beta companies, and whether they saw a different queue name (PM)',
-  access:'Pre-release access for the education team (PM)'
+  access:'Pre-release access for the education team (PM)',
+  missed:'Launch date for Missed call trends, and what the report shows (PM)',
+  heatdate:'When the hourly call heatmap merge takes effect (PM)'
 };
 var COLS = [
   {k:'action',name:'Immediate action',hint:'Something stops working unless the customer acts.',c:'#111827'},
@@ -136,11 +138,11 @@ var COLS = [
 ];
 var ROWS = [
   {id:'export',cat:'action',area:'Reports',title:'Agent activity export switches off',scope:'300 companies used it in the last 30 days',when:'15 April. For the 40 biggest accounts: <span class="ph">to confirm</span>',
-   you:'Contact export users before 15 April and help them set up the CSV export in Settings.',cust:'Move to the CSV export in Settings before 15 April.',
-   know:'On 15 April, Agent activity export switches off. Its data moves to a CSV export in Settings.',q:['csv','exp40'],
+   you:'Contact export users before 15 April and help them set up the CSV export in Settings.',cust:'Move to the CSV export in Settings before 15 April. Extended accounts: deadline awaiting confirmation.',
+   know:'Agent activity export ends on 15 April for most companies. The deadline for extended accounts is awaiting confirmation. Its data moves to a CSV export in Settings.',q:['csv','exp40'],
    mat:[['Customer email 2','../outputs/customer-emails.html'],['CSV export how-to: not written yet',null]]},
   {id:'stats',cat:'action',area:'Navigation',title:'Stats switches off',scope:'All companies. The 40 biggest accounts keep Stats until the end of June',when:'15 April. 40 biggest accounts: end of June',
-   you:'Help customers who still use Stats move to Insights before 15 April. Refer requests for more time to the PM.',cust:'Use Insights before 15 April. Until then, admins can switch back with the Use old Stats toggle.',
+   you:'Help customers who still use Stats move to Insights before 15 April. Refer requests for more time to the PM.',cust:'Use Insights before 15 April. Until then, admins can switch back with the Use old Stats toggle. Extended accounts keep Stats until the end of June; how they keep access is awaiting confirmation.',
    know:'From 1 March, reports are in Insights. Stats switches off on 15 April for most companies, and at the end of June for some.',q:['toggle','keep40'],
    mat:[['Help article, note','../outputs/article.html'],['Customer emails 1 and 3','../outputs/customer-emails.html'],['CS briefing','../outputs/cs-briefing.html']]},
   {id:'move',cat:'heads',area:'Navigation',title:'Reports move to Insights, and filters move to a side panel',scope:'All 4,000 companies. 1,800 opened Stats in the last 30 days',when:'1 March',
@@ -151,9 +153,9 @@ var ROWS = [
    you:'Use the old-to-new names table. Don\'t quote either queue report name until it is confirmed.',cust:'None required.',
    know:'Call log summary is now Call overview. Agent performance is now Team performance. Queue stats is now <span class="ph">[Queue report name: to confirm]</span>.',q:['queue'],
    mat:[['Help article, Renamed table','../outputs/article.html'],['Video script (on hold)','../outputs/video-script.html']]},
-  {id:'heat',cat:'heads',area:'Reports',title:'Hourly call heatmap merges into another report',scope:'Everyone who uses the heatmap',when:'1 March',
+  {id:'heat',cat:'heads',area:'Reports',title:'Hourly call heatmap merges into another report',scope:'Everyone who uses the heatmap',when:'Launch date: <span class="ph">to confirm</span>',
    you:'Tell customers the heatmap is now part of another report. Don\'t name the report until it is confirmed.',cust:'None required.',
-   know:'The hourly call heatmap is now part of <span class="ph">[Report name: to confirm]</span>.',q:['heat'],
+   know:'The hourly call heatmap is now part of <span class="ph">[Report name: to confirm]</span>.',q:['heat','heatdate'],
    mat:[['Help article, Removed table','../outputs/article.html']]},
   {id:'beta',cat:'heads',area:'Beta',title:'Beta: 200 companies get Insights early',scope:'200 beta companies',when:'1 Feb',
    you:'Know which companies are in the beta. Beta guidance sits beside the current Stats guidance until 1 March.',cust:'Use the beta guidance. Send feedback through <span class="ph">[Feedback route: to confirm]</span>.',
@@ -163,10 +165,10 @@ var ROWS = [
    you:'Say dashboards refresh every 60 seconds. Don\'t say reports are live.',cust:'None.',
    know:'Dashboards in Insights refresh every 60 seconds.',q:['refresh'],
    mat:[['CS briefing','../outputs/cs-briefing.html']]},
-  {id:'missed',cat:'optional',area:'Reports',title:'New report: Missed call trends',scope:'Part of Insights',when:'1 March',
+  {id:'missed',cat:'optional',area:'Reports',title:'New report: Missed call trends',scope:'Part of Insights',when:'Launch date: <span class="ph">to confirm</span>',
    you:'Mention it when customers ask about missed calls.',cust:'None. Optional to use.',
-   know:'Insights includes a new report, Missed call trends.',q:[],
-   mat:[['Help article','../outputs/article.html']]},
+   know:'Insights includes a new report, Missed call trends. <span class="ph">[Launch date: to confirm]</span>',q:['missed'],
+   mat:[['Guide not yet prepared',null]]},
   {id:'custom',cat:'optional',area:'Dashboards',title:'Custom dashboards on the top plan',scope:'600 top-plan companies',when:'15 March',
    you:'Sales: position custom dashboards as a top-plan feature from 15 March.',cust:'None. Optional to set up.',
    know:'From 15 March, top-plan companies can build custom dashboards.',q:['access'],
