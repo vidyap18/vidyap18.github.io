@@ -536,12 +536,13 @@ a.lk{color:var(--accent);text-decoration:none;font-size:16px;font-weight:600;whi
 <div class="nav" id="nav"></div>
 <script>
 function hubLines(){document.querySelectorAll('.hubd').forEach(function(h){
+  var sl=h.closest('.slide'),tmp=sl&&getComputedStyle(sl).display==='none';if(tmp){sl.style.display='flex';sl.style.visibility='hidden';}
   var svg=h.querySelector('svg'),core=h.querySelector('.core'),W=h.offsetWidth,H=h.offsetHeight;
   svg.setAttribute('viewBox','0 0 '+W+' '+H);svg.setAttribute('preserveAspectRatio','none');
   var cx1=core.offsetLeft,cx2=cx1+core.offsetWidth,cy=core.offsetTop+core.offsetHeight/2,d='';
   h.querySelectorAll('.incol span').forEach(function(e){var x=e.offsetLeft+e.offsetWidth+e.parentNode.offsetLeft,y=e.offsetTop+e.parentNode.offsetTop+e.offsetHeight/2,m=(x+cx1)/2;d+='<path pathLength="1" class="dl" d="M'+x+' '+y+' C '+m+' '+y+', '+m+' '+cy+', '+cx1+' '+cy+'"/>';});
   h.querySelectorAll('.outcol a').forEach(function(e){var x=e.offsetLeft+e.parentNode.offsetLeft,y=e.offsetTop+e.parentNode.offsetTop+e.offsetHeight/2,m=(x+cx2)/2;d+='<path pathLength="1" class="dl" d="M'+cx2+' '+cy+' C '+m+' '+cy+', '+m+' '+y+', '+x+' '+y+'"/>';});
-  svg.innerHTML=d;});}
+  svg.innerHTML=d;if(tmp){sl.style.display='';sl.style.visibility='';}});}
 window.addEventListener('load',hubLines);window.addEventListener('beforeprint',hubLines);new MutationObserver(function(){setTimeout(hubLines,0)}).observe(document.body,{subtree:true,attributes:true,attributeFilter:['class']});document.addEventListener('keydown',function(){setTimeout(hubLines,30)});window.addEventListener('hashchange',function(){setTimeout(hubLines,30)});
 </script>
 <script src="deck.js"></script>
