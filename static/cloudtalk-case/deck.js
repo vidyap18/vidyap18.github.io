@@ -10,7 +10,7 @@
   function presenter(){if(!me)return;var w=420,sw=screen.availWidth||1440,sh=screen.availHeight||900,sl=screen.availLeft||0,st=screen.availTop||0;window.open(new URL('presenter.html',me).href,'cloudtalk-presenter','popup=yes,width='+w+',height='+sh+',left='+(sl+sw-w)+',top='+st);setTimeout(state,800)}
   function fit(){var k=Math.min(innerWidth/1280,innerHeight/720)*0.96;s.forEach(function(x){x.style.transform='scale('+k+')'})}
   function go(n){i=Math.max(0,Math.min(s.length-1,n));s.forEach(function(x,j){x.classList.toggle('on',j===i)});
-    if(nav)nav.textContent=(i+1)+' / '+s.length+(nb?' · P for notes':' · arrow keys to move');
+    if(nav)nav.textContent=(i+1)+' / '+s.length+' · arrow keys to move';
     if(nb){var n2=s[i].querySelector('.notes');nb.textContent=n2?n2.textContent:''}
     history.replaceState(null,'','#'+(i+1));if(!isDemo){try{sessionStorage.setItem('cloudtalk-slide',i+1)}catch(e){}}state()}
   addEventListener('resize',fit);
