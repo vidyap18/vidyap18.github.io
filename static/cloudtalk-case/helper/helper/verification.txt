@@ -4,16 +4,16 @@
 |---|---|---|
 | Names and paths users see | Checking the released product | A ticket or designer message is a strong hint, not confirmation |
 | Steps | Checking the released product | If the layout changed and no input gives the new steps, old steps need confirmation |
-| Behaviour (refresh rates, limits, permissions) | Engineering or QA | A ticket is a hint. Be exact about scope: "dashboards" is not "reports" |
+| Behavior (refresh rates, limits, permissions) | Engineering or QA | A ticket is a hint. Be exact about scope: "dashboards" is not "reports" |
 | Audience and dates | The product manager | A ticket is a hint. A later product manager message beats an earlier ticket |
 
-## Old claims about behaviour
+## Old claims about behavior
 
 If the release changes a feature, and the current article states how that
 feature behaves (a number, a time, a limit) that no input confirms still holds,
 remove the claim from the customer-facing draft and flag it for Engineering or
 QA. A stale number is worse than no number, because the AI assistant repeats it.
-Leave behaviour claims about features the release does not touch as they are.
+Leave behavior claims about features the release does not touch as they are.
 *(Added after review 1: the first draft kept "Report data updates every hour",
 which no input confirmed. Narrowed after review 2, so small releases don't
 trigger checks on unrelated claims.)*

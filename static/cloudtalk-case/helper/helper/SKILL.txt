@@ -18,7 +18,7 @@ Write `analysis.md` with these sections. Every later draft uses only this analys
 
 1. **Sources**: each input, who wrote it, and its order or date if known.
 2. **Facts**: one row per claim: claim, source, type (name, path, steps,
-   behaviour, audience, date), and status:
+   behavior, audience, date), and status:
    - **confirmed**: the right owner stated it (see `verification.md`)
    - **needs confirmation**: one source, not the owner, or scope unclear
    - **in conflict**: sources disagree and no owner has settled it
