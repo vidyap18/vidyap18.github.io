@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="robots" content="noindex, nofollow">
+<title>Presenter notes</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;font-family:Inter,ui-sans-serif,system-ui,-apple-system,sans-serif;color:#111827;background:#fff;display:flex;flex-direction:column;height:100vh}
+header{display:flex;align-items:center;flex-wrap:wrap;gap:4px 10px;padding:10px 14px;border-bottom:1px solid #e5e7eb}
+#where{font-size:13px;font-weight:700;color:#0527ff;letter-spacing:.04em;text-transform:uppercase}
+#aim{font-size:12.5px;color:#6b7280;width:100%;order:3}
+#timer{margin-left:auto;font-size:22px;font-weight:700;font-variant-numeric:tabular-nums;cursor:pointer;padding:2px 10px;border-radius:6px}
+#timer:hover{background:#f3f4f6}
+#timer small{display:block;font-size:11px;font-weight:500;color:#6b7280;text-align:right;letter-spacing:0}
+main{flex:1;overflow:auto;padding:14px 16px}
+#title{font-size:16px;font-weight:700;margin:0 0 10px;color:#6b7280}
+#notes{font-size:18px;line-height:1.5;margin:0}
+#notes p{margin:0 0 10px}
+#notes p.cue{font-style:italic;color:#0527ff;font-size:.85em;background:#f0f3ff;border-radius:6px;padding:6px 10px}
+#wait{font-size:15px;color:#6b7280;line-height:1.5}
+footer{display:flex;align-items:center;flex-wrap:wrap;gap:8px;padding:10px 14px;border-top:1px solid #e5e7eb;background:#f9fafb}
+#next{font-size:13.5px;color:#374151;width:100%}
+#next b{color:#111827}
+button{font:inherit;font-size:14px;font-weight:600;border:1px solid #d1d5db;background:#fff;border-radius:8px;padding:7px 12px;cursor:pointer}
+#prev{margin-left:auto}
+button:hover{border-color:#0527ff;color:#0527ff}
+.size{display:flex;gap:6px}
+.size button{padding:7px 10px}
+</style></head><body>
+<header><span id="where">Waiting for the slides</span><span id="aim"></span><div id="timer" title="Click to restart">0:00<small>click to restart</small></div></header>
+<main><p id="title"></p><div id="notes"></div><p id="wait">Keep this window off the screen you share. In the call, share only the slides window or tab, not your entire screen.<br><br>Move through the slides here with the arrow keys or the buttons, or in the slides window as usual.</p></main>
+<footer><span id="next"></span><div class="size"><button id="sm" title="Smaller text">A−</button><button id="lg" title="Larger text">A+</button></div><button id="prev">← Previous</button><button id="fwd">Next →</button></footer>
+<script>
+(function(){
+  var ch='BroadcastChannel' in window?new BroadcastChannel('cloudtalk-deck'):null,$=function(id){return document.getElementById(id)};
+  var aim={deck:{1:'1:00',2:'1:15',3:'1:15',4:'5:00 incl. demo',5:'1:00',6:'1:30',7:'1:45',8:'1:15',9:'1:00',10:'1:15',11:'2:00',12:'0:30'},demo:{1:'0:45',2:'1:00',3:'1:30',4:'0:30',5:'1:00'}};
+  var t0=Date.now(),size=18;
+  function tick(){var s=Math.floor((Date.now()-t0)/1000);$('timer').firstChild.nodeValue=Math.floor(s/60)+':'+('0'+s%60).slice(-2)}
+  setInterval(tick,500);
+  $('timer').onclick=function(){t0=Date.now();tick()};
+  function setSize(d){size=Math.max(14,Math.min(30,size+d));$('notes').style.fontSize=size+'px'}
+  $('sm').onclick=function(){setSize(-2)};$('lg').onclick=function(){setSize(2)};
+  function nav(d){if(ch)ch.postMessage({type:'nav',dir:d})}
+  $('prev').onclick=function(){nav(-1)};$('fwd').onclick=function(){nav(1)};
+  addEventListener('keydown',function(e){var k=e.key;if(k==='ArrowRight'||k==='PageDown'||k===' '){e.preventDefault();nav(1)}else if(k==='ArrowLeft'||k==='PageUp'){e.preventDefault();nav(-1)}});
+  if(!ch){$('wait').textContent='This browser cannot link the two windows. Use Chrome, Edge, Firefox or Safari.';return}
+  ch.onmessage=function(e){var m=e.data;if(!m||m.type!=='state')return;
+    $('wait').style.display='none';
+    $('where').textContent=(m.page==='demo'?'Demo step ':'Slide ')+m.n+' of '+m.total;
+    var a=aim[m.page]&&aim[m.page][m.n];$('aim').textContent=a?'Aim: '+a:'';
+    $('title').textContent=m.title||'';
+    $('notes').innerHTML=m.notes||'<p>(No notes for this slide.)</p>';$('notes').parentNode.scrollTop=0;
+    $('next').innerHTML='';var b=document.createElement('b');b.textContent='Next: ';$('next').appendChild(b);$('next').appendChild(document.createTextNode(m.next||'End'));
+    document.title='Notes · '+$('where').textContent};
+  ch.postMessage({type:'hello'});
+})();
+</script>
+</body></html>

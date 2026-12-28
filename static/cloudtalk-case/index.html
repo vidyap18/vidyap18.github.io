@@ -362,7 +362,7 @@ a.lk{color:var(--accent);text-decoration:none;font-size:16px;font-weight:600;whi
   </div>
   </div>
   <div class="foot"><span>Vidya Patil</span><span>1</span></div>
-  <div class="notes">Two goals. Where I went deep: sources that disagree, and customers with different access and dates. Key assumption: the assistant can't tell which account is asking, so public guidance gives both retirement dates. Claude helped build the helper and drafts; I reviewed every output.</div>
+  <div class="notes"><p>Thank you. I'll take about twenty minutes and leave questions until the end.</p><p>My plan has two parts.</p><p>First, how we keep the guidance correct when release details come from different places.</p><p>Then, how we help customers move to Insights.</p><p>I spent more time on information that doesn't agree and customers with different deadlines. Both could lead us to give someone the wrong answer.</p><p>I've assumed the help center is public and writers can try the product before release.</p><p>I've also assumed the assistant doesn't know which account is asking. That matters because some customers keep Stats longer than others.</p><p>Claude helped me build the helper and write drafts. I checked the results, and I'll show you what I changed.</p></div>
 </section>
 
 <!-- 2 -->
@@ -380,7 +380,7 @@ a.lk{color:var(--accent);text-decoration:none;font-size:16px;font-weight:600;whi
   <div class="linkrule"><span>See it · click to open</span></div>
   <div class="dcards" style="grid-template-columns:repeat(2,1fr);max-width:640px"><a class="dcard" href="helper/"><span class="ico"><svg viewBox="0 0 24 24"><path d="M4 4h16v16H4z"/><path d="M8 9l3 3-3 3M13 15h3"/></svg></span><span><small>Claude skill</small><b>The helper</b></span><span class="go">↗</span></a><a class="dcard" href="outputs/"><span class="ico"><svg viewBox="0 0 24 24"><path d="M6 3h9l4 4v14H6z"/><path d="M15 3v4h4M9 12h7M9 16h7"/></svg></span><span><small>Drafts</small><b>All drafts it produced</b></span><span class="go">↗</span></a></div>
   <div class="foot"><span>Vidya Patil</span><span>2</span></div>
-  <div class="notes">People own the decisions. Partly built (1): the helper finds changes and conflicts in what I give it; connecting Jira and Slack is proposed. Built (2): the drafts. Proposed (3): pull requests and link, date and approval checks. Partly built (4): it lists old names to search for; automatic answer checks are proposed.</div>
+  <div class="notes"><p>I'll start with how I'd organize the work.</p><p>First, we gather the release details. AI helps compare them and flags anything that doesn't agree.</p><p>Then it writes drafts. We decide which materials we need and review what it produces.</p><p>Before publishing, the writer checks the steps in the product. Product confirms dates and access. Engineering or QA confirms how the feature works.</p><p>After release, we check for changes and update the guidance.</p><p>For this case, the helper reads the information I give it, writes drafts and flags questions.</p><p>Connecting it to Jira or Slack and adding automatic checks would come later.</p><p class="cue">Don't open the links.</p></div>
 </section>
 
 <!-- 3 -->
@@ -395,7 +395,7 @@ a.lk{color:var(--accent);text-decoration:none;font-size:16px;font-weight:600;whi
   </div>
   <div class="rule3 solo"><span class="chipx built">Rule</span><p>Check changed facts once. Use them consistently across every draft.</p></div>
   <div class="foot"><span>Vidya Patil</span><span>3</span></div>
-  <div class="notes">Release details go in once. The four checks make the drafts quick to review. Each output opens the draft. Approved facts are reused; only changed instructions, conflicts, and dates or limits customers act on get checked. The queue-name conflict: show it in the demo.</div>
+  <div class="notes"><p>This shows the drafting part more closely.</p><p>On the left are the inputs. These include tickets, messages, old articles and the wider release details.</p><p>For this case, the wider details include the dates and customer groups.</p><p>The helper checks what changed, who is affected, what doesn't agree and what's missing.</p><p>Then it writes the drafts on the right.</p><p>The article explains the steps. The email tells customers what they need to do. The CS briefing explains the changes and any exceptions.</p><p>Each draft uses the same facts, but explains them for a different purpose.</p><p>We reuse approved information and check anything changed or unclear.</p><p>Let me show you how that worked.</p></div>
 </section>
 
 <!-- 4 -->
@@ -413,7 +413,7 @@ a.lk{color:var(--accent);text-decoration:none;font-size:16px;font-weight:600;whi
   </div>
   <div class="democta"><a class="btn" href="demo/">Open the demo →</a><p style="font-size:18px;color:var(--body)">Saved runs, so nothing waits on generation.</p></div>
   <div class="foot"><span>Vidya Patil</span><span>4</span></div>
-  <div class="notes">Open the demo and stay there. 1 Inputs: 45 sec. 2 First draft: queue-name placeholder, the two blocking flags, the hourly line: 1 min. 3 Correction: why keeping the hourly claim wasn't enough, the instruction I added, the second run: 1.5 min. 4 Remaining checks: still blocked by the queue name and step 3: 30 sec. 5 Five drafts: queue name flagged in every draft, and the CS briefing claim the helper missed: 1 min. Then back to slide 5.</div>
+  <div class="notes"><p class="cue">Open the demo. Keep all five screens within about five minutes.</p></div>
 </section>
 
 <!-- 5 -->
@@ -430,7 +430,7 @@ a.lk{color:var(--accent);text-decoration:none;font-size:16px;font-weight:600;whi
     <span class="back">Next change: start again</span>
   </div>
   <div class="foot"><span>Vidya Patil</span><span>5</span></div>
-  <div class="notes">Today the helper lists affected drafts and old names; the rest is proposed. Unsent drafts: update and review again. Published help: correct it, then recheck the assistant. Sent emails can't change: send a correction to the same audience and brief CS. Same for retirement dates: before 15 April and before the end of June.</div>
+  <div class="notes"><p class="cue">Checkpoint: about 8 minutes.</p><p>That shows what I've built. Now, how would I keep the guidance correct over time?</p><p>Say Product changes a report name after we've written the drafts.</p><p>We need to find everywhere it appears, update it, review the change and check the result.</p><p>That's the process shown here.</p><p>The helper already lists affected drafts and old names to search for.</p><p>For example, it can tell the writer to look for 'Queue stats' in other articles and guides.</p><p>It doesn't search all our systems automatically today. That would be further work.</p><p>The aim is to update all the places our teams and customers use.</p></div>
 </section>
 
 <!-- 6 -->
@@ -447,7 +447,7 @@ a.lk{color:var(--accent);text-decoration:none;font-size:16px;font-weight:600;whi
     <div class="tile6"><span class="num">600</span><span class="who">top-plan companies</span><div class="chain"><span>Targeted announcement</span><i>→</i><span>Dashboard guide and demo</span></div></div>
   </div>
   <div class="foot"><span>Vidya Patil</span><span>6</span></div>
-  <div class="notes">Don't read every tile. The 300 export companies need help completing the new CSV workflow; CS tracks who has moved. The 40 extended accounts: account managers walk each through their own plan. Groups overlap, so one account gets one coordinated message. Agents don't use reporting. Usage data and lists: confirm with Product, CS and the data owner. The helper drafts; it doesn't choose recipients or send.</div>
+  <div class="notes"><p>Now I'll move to the Insights rollout: who needs help and how we reach them.</p><p>Support and CS need to be ready first.</p><p>For customers, I'd focus most closely on the two highlighted groups.</p><p>The 300 companies using the export need another way to complete that work. They get an email, a CSV guide and follow-up from CS.</p><p>The 40 extended accounts need their own dates and plans, through their account managers.</p><p>Beta companies get a walkthrough and somewhere to ask questions. Their questions help us improve the guidance before everyone gets access.</p><p>Existing users need help with names and navigation. New customers learn Insights through onboarding. Top-plan customers get dashboard guidance.</p><p>I'd use usage data, plan details and account lists to reach them. One account may belong to several groups, so we need to coordinate the messages.</p></div>
 </section>
 
 <!-- 7 -->
@@ -468,7 +468,7 @@ a.lk{color:var(--accent);text-decoration:none;font-size:16px;font-weight:600;whi
   <div class="linkrule"><span>Open the drafts · click to view</span></div>
   <div class="dcards" style="grid-template-columns:repeat(4,1fr)"><a class="dcard" href="outputs/customer-emails.html"><span class="ico"><svg viewBox="0 0 24 24"><path d="M3 6h18v12H3z"/><path d="M3 7l9 6 9-6"/></svg></span><span><small>Draft</small><b>Customer emails</b></span><span class="go">↗</span></a><a class="dcard" href="outputs/cs-briefing.html"><span class="ico"><svg viewBox="0 0 24 24"><circle cx="9" cy="9" r="3"/><path d="M3 19c0-3 3-5 6-5s6 2 6 5M16 6a3 3 0 0 1 0 6M18 14c2 .5 3 2 3 5"/></svg></span><span><small>Draft</small><b>CS briefing</b></span><span class="go">↗</span></a><a class="dcard" href="outputs/user-guide-updates.html"><span class="ico"><svg viewBox="0 0 24 24"><path d="M6 3h9l4 4v14H6z"/><path d="M15 3v4h4M9 12h7M9 16h7"/></svg></span><span><small>Draft</small><b>Guide updates</b></span><span class="go">↗</span></a><a class="dcard" href="outputs/video-script.html"><span class="ico"><svg viewBox="0 0 24 24"><path d="M4 5h16v14H4z"/><path d="M10 9l5 3-5 3z"/></svg></span><span><small>Draft</small><b>Video script</b></span><span class="go">↗</span></a></div>
   <div class="foot"><span>Vidya Patil</span><span>7</span></div>
-  <div class="notes">Stages, not every asset. Beta: labeled beta guidance; if the assistant can't explain eligibility first, keep beta instructions out of its sources. 1 March: Insights becomes the default guidance. The 40 accounts' export deadline is unconfirmed, so their CSV guidance waits for the PM. 15 March: dashboards guide when the 600 get access. Public guidance gives both retirement dates. Hold the video until names are final.</div>
+  <div class="notes"><p>This shows when the education needs to happen.</p><p>Before February first, Support and CS get their briefing. Beta guidance is ready when those customers get access.</p><p>During February, we send notices and prepare account managers. Customers should hear about the change before they need to act.</p><p>On March first, the updated articles, in-product help and onboarding tours become available for everyone.</p><p>Dashboard guidance goes out with that feature on March fifteenth.</p><p>In April, most companies lose Stats. Old pages should point them to the new guidance.</p><p>We keep the old Stats instructions for the extended accounts until June.</p><p>We still need to confirm whether those accounts also keep the export longer.</p><p>We also need to check that the assistant gives beta instructions only when they apply. If it mixes up the audiences, I'd keep beta instructions outside its sources until we fix that.</p><p class="cue">Don't open the links.</p></div>
 </section>
 
 <!-- 8 -->
@@ -489,7 +489,7 @@ a.lk{color:var(--accent);text-decoration:none;font-size:16px;font-weight:600;whi
   <div class="linkrule"><span>Try it · click to open</span></div>
   <div class="dcards" style="grid-template-columns:repeat(2,1fr);max-width:640px"><a class="dcard" href="help/"><span class="ico"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M9.5 9.5a2.5 2.5 0 1 1 3.5 2.3c-.7.3-1 .9-1 1.7M12 17h.01"/></svg></span><span><small>Mock-up</small><b>In-product help</b></span><span class="go">↗</span></a><a class="dcard" href="outputs/troubleshooting.html"><span class="ico"><svg viewBox="0 0 24 24"><path d="M6 3h9l4 4v14H6z"/><path d="M15 3v4h4M9 12h7M9 16h7"/></svg></span><span><small>Draft</small><b>Troubleshooting article</b></span><span class="go">↗</span></a></div>
   <div class="foot"><span>Vidya Patil</span><span>8</span></div>
-  <div class="notes">These are proposals. The 160 tickets are why I'd prioritize this; a ticket sample tells me the cause. The mock-up is mine; its text comes from the reviewed article. I open it live on slide 11.</div>
+  <div class="notes"><p class="cue">Checkpoint: about 13 minutes.</p><p>Customers also need to find the guidance.</p><p>There were 160 questions about finding reports, even though an article exists.</p><p>So I'd read some of those tickets before writing more content.</p><p>The proposal here makes help easier to reach from Insights.</p><p>There's a clear help link, an explanation of where Stats moved and a list of old and new report names.</p><p>Customers should also be able to search with the names they already know.</p><p>I'll show you the mock-up shortly.</p></div>
 </section>
 
 <!-- 9 -->
@@ -503,7 +503,7 @@ a.lk{color:var(--accent);text-decoration:none;font-size:16px;font-weight:600;whi
     <div><span class="n">03</span><b>The assistant retrieves incomplete or unsuitable content</b><i>↓</i><p>Check the article's structure, then test the assistant again</p></div>
   </div>
   <div class="foot"><span>Vidya Patil</span><span>9</span></div>
-  <div class="notes">Never find it: fix it in the product and search. Stuck: fix the steps, or take it to Product. The assistant reads articles in pieces, so a section that depends on the rest of the page, or table rows cut off from their headings, can come back incomplete. I built a similar check at Lyric, so I'd propose one here. It flags passages; it doesn't prove a retrieval failure, so I retest. If the article is clear and answers are still wrong, that goes to Engineering.</div>
+  <div class="notes"><p>But making help easier to find may not solve every question.</p><p>If customers never reach the article, we improve links and search.</p><p>If they read it but still can't do the task, I'd check the steps. If the steps are right, I'd look at the product with Product.</p><p>The assistant may have a different problem.</p><p>It can read one part of an article without the rest of the explanation.</p><p>I've built a similar check at Lyric. It flags text that may be unclear on its own.</p><p>A writer decides what to change. Then we test the answer again.</p><p>If the article is clear and the answer is still wrong, I'd investigate with Engineering.</p></div>
 </section>
 
 <!-- 10 -->
@@ -518,7 +518,7 @@ a.lk{color:var(--accent);text-decoration:none;font-size:16px;font-weight:600;whi
     <div><span class="n">04</span><b>Is the assistant answering correctly?</b><p>A fixed set of test questions</p></div>
   </div>
   <div class="foot"><span>Vidya Patil</span><span>10</span></div>
-  <div class="notes">Look at the four together. (1) Insights use among the 1,800, switches back to Stats, replacement CSV exports. (2) Help link clicks, article visits, searches with no results. (3) Report-finding tickets. Provisional guardrail: 80 or fewer per two weeks, from 160 last month, so no increase during migration; a reduction target once the baseline is validated. (4) Old and new names, paths, both retirement dates, beta eligibility. Fewer tickets because people stopped using reports isn't success. Export and dashboards get their own checks later.</div>
+  <div class="notes"><p>On March fifteenth, I'd check these four areas together.</p><p>First, are customers using Insights? Are they opening reports or switching back to Stats?</p><p>Second, can they find help? I'd look at help clicks, searches and article feedback.</p><p>Third, what still reaches Support? Are people asking questions our guidance should answer?</p><p>Fourth, is the assistant answering correctly? I'd test names, steps, beta access and both retirement dates.</p><p>I'd also watch a few admins find a report. Opening an article doesn't tell us whether it helped.</p><p>And fewer tickets only count as progress if customers are still using reports.</p></div>
 </section>
 
 <!-- 11 -->
@@ -533,7 +533,7 @@ a.lk{color:var(--accent);text-decoration:none;font-size:16px;font-weight:600;whi
   </div>
   <p class="small" style="margin-top:14px">Mock-ups and drafts, made for this case study. Not CloudTalk tools or published content.</p>
   <div class="foot"><span>Vidya Patil</span><span>11</span></div>
-  <div class="notes">Hub, 1 min: open the Agent activity export card, then Share with customers; the 40 accounts' deadline stays marked unconfirmed. Help, 45 sec: Find a report, type queue stats. Education pack, 15 sec: point to it; open drafts only for questions.</div>
+  <div class="notes"><p>I'll finish by showing how teams and customers would use this.</p><p class="cue">Open the hub.</p><p>This is based on the release hub I built at Lyric.</p><p>Teams can see what's coming, who is affected and what they need to do.</p><p class="cue">Open the export card.</p><p>The team action, customer action and open questions are together.</p><p>The deadline for extended accounts is still unconfirmed. That tells the team not to promise a date.</p><p class="cue">Press Back to return to the slides. Open the in-product help. Click "Find a report" and search "Queue stats."</p><p>This is the customer side.</p><p>They can open help from Insights and search with the old report name.</p><p>The final queue name still needs checking, so it stays marked.</p><p>The other drafts and review notes are linked in the education pack.</p><p class="cue">Press Back to return to the slides.</p></div>
 </section>
 
 <!-- 12 -->
@@ -547,7 +547,7 @@ a.lk{color:var(--accent);text-decoration:none;font-size:16px;font-weight:600;whi
   </div>
   <p style="margin-bottom:14px"><a class="lk" style="font-size:18px" href="outputs/">Working example and supporting materials →</a></p>
   <div class="foot"><span>Vidya Patil</span><span>12</span></div>
-  <div class="notes">Education moves with the release, and I check that customers can complete their work.</div>
+  <div class="notes"><p class="cue">Checkpoint: about 18 minutes.</p><p>That brings the two parts together.</p><p>We have a way to prepare and check the guidance, and a plan to get it to the right people.</p><p>Our teams are ready before customers ask. Customers can reach help while they work. And we check whether it helps them complete the task.</p><p>Thank you. Happy to take your questions.</p></div>
 </section>
 
 </div>

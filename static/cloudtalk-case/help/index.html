@@ -61,7 +61,7 @@ aside.on{display:flex}
 </style>
 </head>
 <body>
-<div class="mockbar"><b>Mock-up for the case study</b> · Proposed in-product help · Help text comes from the reviewed help article <a href="../">← Back to the slides</a><span>Not CloudTalk's interface</span></div>
+<div class="mockbar"><b>Mock-up for the case study</b> · Proposed in-product help · Help text comes from the reviewed help article <a class="back" href="../">← Back to the slides</a><span>Not CloudTalk's interface</span></div>
 <div class="app">
   <nav>
     <div class="prod">Phone system</div>
@@ -102,5 +102,6 @@ hb.onclick=function(){panel.classList.contains('on')?(panel.classList.remove('on
 document.getElementById('close').onclick=function(){panel.classList.remove('on');hb.classList.remove('on')};
 var h=location.hash.slice(1);if(h==='search'){show('home');var q=document.getElementById('q');q.value='queue stats';q.dispatchEvent(new Event('input'));}else if(VIEWS[h]||h==='home')show(h);
 </script>
+<script>(function(){try{var n=sessionStorage.getItem('cloudtalk-slide');if(n)document.querySelectorAll('a.back').forEach(function(a){a.href=a.getAttribute('href').split('#')[0]+'#'+n})}catch(e){}})()</script>
 </body>
 </html>

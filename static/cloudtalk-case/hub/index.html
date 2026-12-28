@@ -71,7 +71,7 @@ a{color:var(--accent);text-decoration:none;font-weight:500}a:hover{text-decorati
 </style>
 </head>
 <body>
-<div class="mockbar"><b>Mock-up for the case study</b> · Based on a release hub I built at Lyric · Content from the case brief and the reviewed drafts <a href="../">← Back to the slides</a><span>Not a real CloudTalk tool</span></div>
+<div class="mockbar"><b>Mock-up for the case study</b> · Based on a release hub I built at Lyric · Content from the case brief and the reviewed drafts <a class="back" href="../">← Back to the slides</a><span>Not a real CloudTalk tool</span></div>
 <header><b>Release Preview Hub</b>
   <nav><a href="#board" data-p="board" class="on">Internal briefing</a><a href="#materials" data-p="materials">Education materials</a><a href="#questions" data-p="questions">Open questions</a><a href="#share" data-p="share">Share with customers</a></nav>
   <span class="pill">INTERNAL</span></header>
@@ -199,5 +199,6 @@ function route(){var h=location.hash.slice(1)||'board',p=h.split('/')[0];if(!doc
   var c=h.split('/')[1];if(c)open(c);else shut()}
 addEventListener('hashchange',route);route();
 </script>
+<script>(function(){try{var n=sessionStorage.getItem('cloudtalk-slide');if(n)document.querySelectorAll('a.back').forEach(function(a){a.href=a.getAttribute('href').split('#')[0]+'#'+n})}catch(e){}})()</script>
 </body>
 </html>
