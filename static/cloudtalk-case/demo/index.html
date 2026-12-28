@@ -47,7 +47,7 @@ h2{margin:8px 0 20px}
 </style></head><body><div class="stage">
 
 <section class="slide">
-  <div class="sec">Demo 1 of 5 · Inputs</div><div class="notes"><p>These files tell the helper what to do, who confirms each detail and how to write the materials.</p><p>For the first test, I gave it only these three inputs.</p><p>The ticket describes the release. The designer's message changes one report name. The old article is what we need to update.</p><p>These are saved runs, so we can look at the results without waiting.</p></div><div class="steps"><span class="on"></span><span></span><span></span><span></span><span></span></div>
+  <div class="sec">Demo 1 of 4 · Inputs</div><div class="notes"><p>These files tell the helper what to do, who confirms each detail and how to write the materials.</p><p>For the first test, I gave it only these three inputs.</p><p>The ticket describes the release. The designer's message changes one report name. The old article is what we need to update.</p><p>These are saved runs, so we can look at the results without waiting.</p></div><div class="steps"><span class="on"></span><span></span><span></span><span></span></div>
   <h2>A Claude skill, run on the 3 supplied inputs</h2>
   <div class="two" style="grid-template-columns:1.35fr 1fr">
     <div class="col"><div class="tabs"><button class="tab on" data-g="skill" data-t="0">SKILL.md<span>The workflow</span></button><button class="tab" data-g="skill" data-t="1">verification.md<span>Who confirms what (first-run version)</span></button><button class="tab" data-g="skill" data-t="2">style.md<span>Writing rules</span></button></div><div class="pane md on" data-g="skill" data-t="0"><h2>Release education drafts</h2>
@@ -95,7 +95,7 @@ h2{margin:8px 0 20px}
 </section>
 
 <section class="slide">
-  <div class="sec">Demo 2 of 5 · First draft (unedited)</div><div class="notes"><p>The article on the left is what it wrote. On the right are the things it wants us to check.</p><p>The queue report name is the first one.</p><p>The ticket says 'Queue overview.' The designer says 'Queues.' The helper doesn't pick one. It leaves a placeholder and asks us to check it.</p><p>It also asks us to check the old date-range step.</p><p>But it kept this line saying report data updates every hour.</p><p>That came from the old article. Nothing confirms it still applies.</p><p>The helper flagged it, but left it in the draft. That's what I wanted to change.</p><p class="cue">Point to the queue-name placeholder, then the hourly line.</p></div><div class="steps"><span></span><span class="on"></span><span></span><span></span><span></span></div>
+  <div class="sec">Demo 2 of 4 · First draft (unedited)</div><div class="notes"><p>The article on the left is what it wrote. On the right are the things it wants us to check.</p><p>The queue report name is the first one.</p><p>The ticket says 'Queue overview.' The designer says 'Queues.' The helper doesn't pick one. It leaves a placeholder and asks us to check it.</p><p>It also asks us to check the old date-range step.</p><p>But it kept this line saying report data updates every hour.</p><p>That came from the old article. Nothing confirms it still applies.</p><p>The helper flagged it, but left it in the draft. That's what I wanted to change.</p><p class="cue">Point to the queue-name placeholder, then the hourly line.</p></div><div class="steps"><span></span><span class="on"></span><span></span><span></span></div>
   <h2>What the first run produced</h2>
   <div class="two" style="grid-template-columns:1.2fr 1fr">
     <div class="col"><div class="tabs"><button class="tab on" data-g="run1" data-t="0">article.md<span>Customer draft</span></button><button class="tab" data-g="run1" data-t="1">analysis.md<span>Shared analysis</span></button></div><div class="pane md on" data-g="run1" data-t="0"><h2>How to find a report in Insights</h2>
@@ -130,7 +130,7 @@ h2{margin:8px 0 20px}
 </section>
 
 <section class="slide">
-  <div class="sec">Demo 3 of 5 · Correction and second run</div><div class="notes"><p>I added an instruction.</p><p>If a feature is changing, don't carry over an old claim unless the inputs support it. Leave it out and ask for confirmation.</p><p>Then I ran it again with the same inputs.</p><p>The hourly line is now gone. There's a question for Engineering or QA.</p><p>It hasn't replaced the number with sixty seconds either. That figure is for dashboards, not reports.</p></div><div class="steps"><span></span><span></span><span class="on"></span><span></span><span></span></div>
+  <div class="sec">Demo 3 of 4 · Correction and second run</div><div class="notes"><p>I added an instruction.</p><p>If a feature is changing, don't carry over an old claim unless the inputs support it. Leave it out and ask for confirmation.</p><p>Then I ran it again with the same inputs.</p><p>The hourly line is now gone, and there's a question for Engineering or QA.</p><p>It didn't swap in sixty seconds either. That figure is for dashboards, not reports.</p><p>It's better, but it still can't be published until someone checks the queue name and the date step.</p><p class="cue">Next: the five drafts.</p></div><div class="steps"><span></span><span></span><span class="on"></span><span></span></div>
   <h2>What I caught, and what changed</h2>
   <div class="two" style="grid-template-columns:1fr 1.1fr">
     <div class="col">
@@ -138,6 +138,7 @@ h2{margin:8px 0 20px}
       <div class="arrow-d">↓</div>
       <p class="label">Instruction I added to verification.md</p>
       <div class="added">If the release changes a feature, and the current article states how that feature behaves (a number, a time, a limit) that no input confirms still holds, remove the claim from the customer-facing draft and flag it for Engineering or QA. A stale number is worse than no number, because the AI assistant repeats it. Leave behavior claims about features the release does not touch as they are.</div>
+      <p class="foot-note" style="margin-top:18px">Second run: still blocked by the queue report name and step 3. <a href="../helper/rerun/review.txt" style="color:var(--accent);font-weight:600;text-decoration:none">All flags ↗</a></p>
     </div>
     <div class="col doc">
       <p class="label">Second run · same 3 inputs, fresh session</p>
@@ -152,25 +153,7 @@ h2{margin:8px 0 20px}
 </section>
 
 <section class="slide">
-  <div class="sec">Demo 4 of 5 · Remaining checks</div><div class="notes"><p>The article still needs checking before we publish it.</p><p>The writer needs to confirm the queue name and try the date-range step.</p><p>The other questions are linked here, with the people who can answer them.</p><p>We also need to confirm when the article should go live.</p><p>So this is a better draft, but it isn't approved yet.</p></div><div class="steps"><span></span><span></span><span></span><span class="on"></span><span></span></div>
-  <h2>Not ready to publish yet</h2>
-  <div class="two" style="grid-template-columns:1fr 1fr;gap:56px">
-    <div class="col">
-      <p class="label">The helper's publishing decision (second run)</p>
-      <div class="md"><p>Do not publish yet. Before publishing:</p>
-<ul><li>Confirm the queue report name in the released product (flag 1).</li><li>Confirm step 3 still works in Insights (flag 2).</li></ul>
-<p>Publish no earlier than the release date the product manager confirms, because the AI assistant answers from the live article.</p></div>
-      <p class="foot-note">Flags 1 and 2 (queue report name, step 3) block in both runs.</p>
-    </div>
-    <div class="col">
-      <p class="label">Other checks</p>
-      <div class="was"><p class="q">5 more facts to confirm</p><p class="s">Each has an owner: Engineering or QA, the product manager, or a check in the released product. None blocks publishing.</p><p class="s" style="margin-top:10px"><a href="../helper/rerun/review.txt" style="color:var(--accent);font-weight:600;text-decoration:none">All flags (second run) ↗</a></p></div>
-    </div>
-  </div>
-</section>
-
-<section class="slide">
-  <div class="sec">Demo 5 of 5 · Five drafts</div><div class="notes"><p>Next, I added the rest of the case information. That includes the rollout dates, beta customers and the PM's message about the 40 accounts.</p><p>The helper then wrote the five drafts shown here.</p><p>The article is open now. The queue name still needs checking. The helper flags it in the other drafts too.</p><p>My review found another problem.</p><p>The CS briefing said old report names already worked in search. The case didn't say that, so I corrected it.</p><p>The original drafts are unchanged. My reviewed copies and changes are linked here.</p><p class="cue">Return to slide 5. Don't open every draft.</p></div><div class="steps"><span></span><span></span><span></span><span></span><span class="on"></span></div>
+  <div class="sec">Demo 4 of 4 · Five drafts</div><div class="notes"><p>Next, I added the rest of the case information. That includes the rollout dates, beta customers and the PM's message about the 40 accounts.</p><p>The helper then wrote the five drafts shown here.</p><p>The article is open now. The queue name still needs checking. The helper flags it in the other drafts too.</p><p>My review found another problem.</p><p>The CS briefing said old report names already worked in search. The case didn't say that, so I corrected it.</p><p>The original drafts are unchanged. My reviewed copies and changes are linked here.</p><p class="cue">Return to slide 5. Don't open every draft.</p></div><div class="steps"><span></span><span></span><span></span><span class="on"></span></div>
   <h2>One analysis, five education drafts</h2>
   <div class="two" style="grid-template-columns:1.45fr 1fr">
     <div class="col"><div class="tabs"><button class="tab on" data-g="pack" data-t="0">article.md<span>Help article: complete a task</span></button><button class="tab" data-g="pack" data-t="1">user-guide-updates.md<span>Guide updates: keep reference accurate</span></button><button class="tab" data-g="pack" data-t="2">cs-briefing.md<span>CS briefing: impact, exceptions, questions</span></button><button class="tab" data-g="pack" data-t="3">customer-emails.md<span>Targeted emails: who does what, when</span></button><button class="tab" data-g="pack" data-t="4">video-script.md<span>Video script: show the changed workflow</span></button></div><div class="pane md on" data-g="pack" data-t="0"><h2>How to find a report in Insights</h2>

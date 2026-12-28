@@ -215,7 +215,7 @@ a.lk{color:var(--accent);text-decoration:none;font-size:16px;font-weight:600;whi
 .rule3{display:grid;grid-template-columns:96px 1fr;gap:16px;align-items:start;font-size:17.5px;line-height:1.45;color:var(--ink);margin-bottom:10px}
 .rule3 .chipx{margin-top:2px;justify-self:start;width:84px;text-align:center}
 /* v2 · 4 demo steps */
-.steps5{position:relative;display:grid;grid-template-columns:repeat(5,1fr);gap:22px;padding-top:40px;margin:auto 0}
+.steps5{position:relative;display:grid;grid-template-columns:repeat(4,1fr);gap:22px;padding-top:40px;margin:auto 0}
 .steps5 .rail{position:absolute;left:0;right:0;top:15px;height:2px;background:var(--ink);transform-origin:left}
 .steps5>div:not(.rail){position:relative}
 .steps5>div:not(.rail)::before{content:"";position:absolute;left:0;top:-32px;width:16px;height:16px;background:var(--accent)}
@@ -380,7 +380,7 @@ a.lk{color:var(--accent);text-decoration:none;font-size:16px;font-weight:600;whi
   <div class="linkrule"><span>See it · click to open</span></div>
   <div class="dcards" style="grid-template-columns:repeat(2,1fr);max-width:640px"><a class="dcard" href="helper/"><span class="ico"><svg viewBox="0 0 24 24"><path d="M4 4h16v16H4z"/><path d="M8 9l3 3-3 3M13 15h3"/></svg></span><span><small>Claude skill</small><b>The helper</b></span><span class="go">↗</span></a><a class="dcard" href="outputs/"><span class="ico"><svg viewBox="0 0 24 24"><path d="M6 3h9l4 4v14H6z"/><path d="M15 3v4h4M9 12h7M9 16h7"/></svg></span><span><small>Drafts</small><b>All drafts it produced</b></span><span class="go">↗</span></a></div>
   <div class="foot"><span>Vidya Patil</span><span>2</span></div>
-  <div class="notes"><p>I'll start with how I'd organize the work.</p><p>First, we gather the release details. AI helps compare them and flags anything that doesn't agree.</p><p>Then it writes drafts. We decide which materials we need and review what it produces.</p><p>Before publishing, the writer checks the steps in the product. Product confirms dates and access. Engineering or QA confirms how the feature works.</p><p>After release, we check for changes and update the guidance.</p><p>For this case, the helper reads the information I give it, writes drafts and flags questions.</p><p>Connecting it to Jira or Slack and adding automatic checks would come later.</p><p class="cue">Don't open the links.</p></div>
+  <div class="notes"><p>I'll start with how I'd organize the work.</p><p>First, we gather the release details. AI helps compare them and flags anything that doesn't agree.</p><p>Then it writes drafts. We decide which materials we need and review what it produces.</p><p>Before publishing, the writer checks the steps in the product. Product confirms dates and access. Engineering or QA confirms how the feature works.</p><p>After release, we check for changes and update the guidance.</p><p>For this case, the helper reads the information I give it, writes drafts and flags questions.</p><p>Connecting it to Jira or Slack and adding automatic checks would come later.</p><p>You'll see links like these on a few slides. To save time, I won't open them now. I'm happy to show any of them at the end, and they're all in the link I shared, if you'd like to look later.</p><p class="cue">Don't open the links.</p></div>
 </section>
 
 <!-- 3 -->
@@ -408,12 +408,11 @@ a.lk{color:var(--accent);text-decoration:none;font-size:16px;font-weight:600;whi
     <div><span class="big">01</span><b>Inputs</b><p>The skill and the 3 inputs</p></div>
     <div><span class="big">02</span><b>First draft</b><p>What the first run produced</p></div>
     <div><span class="big">03</span><b>Correction</b><p>What I caught, and the second run</p></div>
-    <div><span class="big">04</span><b>Remaining checks</b><p>What must be confirmed before publishing</p></div>
-    <div><span class="big">05</span><b>Five drafts</b><p>The full set of outputs</p></div>
+    <div><span class="big">04</span><b>Five drafts</b><p>The full set of outputs</p></div>
   </div>
   <div class="democta"><a class="btn" href="demo/">Open the demo →</a><p style="font-size:18px;color:var(--body)">Saved runs, so nothing waits on generation.</p></div>
   <div class="foot"><span>Vidya Patil</span><span>4</span></div>
-  <div class="notes"><p class="cue">Open the demo. Keep all five screens within about five minutes.</p></div>
+  <div class="notes"><p class="cue">Open the demo. Keep all four screens within about five minutes.</p></div>
 </section>
 
 <!-- 5 -->
@@ -447,7 +446,7 @@ a.lk{color:var(--accent);text-decoration:none;font-size:16px;font-weight:600;whi
     <div class="tile6"><span class="num">600</span><span class="who">top-plan companies</span><div class="chain"><span>Targeted announcement</span><i>→</i><span>Dashboard guide and demo</span></div></div>
   </div>
   <div class="foot"><span>Vidya Patil</span><span>6</span></div>
-  <div class="notes"><p>Now I'll move to the Insights rollout: who needs help and how we reach them.</p><p>Support and CS need to be ready first.</p><p>For customers, I'd focus most closely on the two highlighted groups.</p><p>The 300 companies using the export need another way to complete that work. They get an email, a CSV guide and follow-up from CS.</p><p>The 40 extended accounts need their own dates and plans, through their account managers.</p><p>Beta companies get a walkthrough and somewhere to ask questions. Their questions help us improve the guidance before everyone gets access.</p><p>Existing users need help with names and navigation. New customers learn Insights through onboarding. Top-plan customers get dashboard guidance.</p><p>I'd use usage data, plan details and account lists to reach them. One account may belong to several groups, so we need to coordinate the messages.</p></div>
+  <div class="notes"><p>Now I'll move to the Insights rollout: who needs help and how we reach them.</p><p>Support and CS need to be ready first.</p><p>For customers, I'd focus on the two highlighted groups.</p><p>The 300 companies using the export need another way to do that work. They get an email, a CSV guide and follow-up from CS.</p><p>The 40 extended accounts have a different deadline, so their account managers take them through their own plan.</p><p>Everyone else gets help that fits how they use reports: beta companies, existing users, new customers and the top plan.</p><p>One company can be in several groups, so we coordinate the messages.</p><p class="cue">Don't read every tile.</p></div>
 </section>
 
 <!-- 7 -->
@@ -468,7 +467,7 @@ a.lk{color:var(--accent);text-decoration:none;font-size:16px;font-weight:600;whi
   <div class="linkrule"><span>Open the drafts · click to view</span></div>
   <div class="dcards" style="grid-template-columns:repeat(4,1fr)"><a class="dcard" href="outputs/customer-emails.html"><span class="ico"><svg viewBox="0 0 24 24"><path d="M3 6h18v12H3z"/><path d="M3 7l9 6 9-6"/></svg></span><span><small>Draft</small><b>Customer emails</b></span><span class="go">↗</span></a><a class="dcard" href="outputs/cs-briefing.html"><span class="ico"><svg viewBox="0 0 24 24"><circle cx="9" cy="9" r="3"/><path d="M3 19c0-3 3-5 6-5s6 2 6 5M16 6a3 3 0 0 1 0 6M18 14c2 .5 3 2 3 5"/></svg></span><span><small>Draft</small><b>CS briefing</b></span><span class="go">↗</span></a><a class="dcard" href="outputs/user-guide-updates.html"><span class="ico"><svg viewBox="0 0 24 24"><path d="M6 3h9l4 4v14H6z"/><path d="M15 3v4h4M9 12h7M9 16h7"/></svg></span><span><small>Draft</small><b>Guide updates</b></span><span class="go">↗</span></a><a class="dcard" href="outputs/video-script.html"><span class="ico"><svg viewBox="0 0 24 24"><path d="M4 5h16v14H4z"/><path d="M10 9l5 3-5 3z"/></svg></span><span><small>Draft</small><b>Video script</b></span><span class="go">↗</span></a></div>
   <div class="foot"><span>Vidya Patil</span><span>7</span></div>
-  <div class="notes"><p>This shows when the education needs to happen.</p><p>Before February first, Support and CS get their briefing. Beta guidance is ready when those customers get access.</p><p>During February, we send notices and prepare account managers. Customers should hear about the change before they need to act.</p><p>On March first, the updated articles, in-product help and onboarding tours become available for everyone.</p><p>Dashboard guidance goes out with that feature on March fifteenth.</p><p>In April, most companies lose Stats. Old pages should point them to the new guidance.</p><p>We keep the old Stats instructions for the extended accounts until June.</p><p>We still need to confirm whether those accounts also keep the export longer.</p><p>We also need to check that the assistant gives beta instructions only when they apply. If it mixes up the audiences, I'd keep beta instructions outside its sources until we fix that.</p><p class="cue">Don't open the links.</p></div>
+  <div class="notes"><p>This shows when each group gets it.</p><p>I think of it as three moments.</p><p>Before beta, our Support and CS teams get briefed.</p><p>On March first, everyone gets the new guidance: updated articles, help inside Insights and onboarding tours.</p><p>And in April, Stats goes away, except for the 40 accounts, who keep it until June.</p><p>One thing is still open: we don't know if those 40 also keep the export longer. I'd confirm that before we give them a date.</p><p class="cue">Don't open the links. If asked about beta and the assistant: test that it gives beta steps only to beta users. If it doesn't, keep beta steps out of its sources until that's fixed.</p></div>
 </section>
 
 <!-- 8 -->
@@ -503,7 +502,7 @@ a.lk{color:var(--accent);text-decoration:none;font-size:16px;font-weight:600;whi
     <div><span class="n">03</span><b>The assistant retrieves incomplete or unsuitable content</b><i>↓</i><p>Check the article's structure, then test the assistant again</p></div>
   </div>
   <div class="foot"><span>Vidya Patil</span><span>9</span></div>
-  <div class="notes"><p>But making help easier to find may not solve every question.</p><p>If customers never reach the article, we improve links and search.</p><p>If they read it but still can't do the task, I'd check the steps. If the steps are right, I'd look at the product with Product.</p><p>The assistant may have a different problem.</p><p>It can read one part of an article without the rest of the explanation.</p><p>I've built a similar check at Lyric. It flags text that may be unclear on its own.</p><p>A writer decides what to change. Then we test the answer again.</p><p>If the article is clear and the answer is still wrong, I'd investigate with Engineering.</p></div>
+  <div class="notes"><p>But making help easier to find may not solve every question.</p><p>If customers never reach the article, we improve links and search.</p><p>If they read it but still can't do the task, I'd check the steps. If the steps are right, I'd look at the product with Product.</p><p>The assistant can have a different problem.</p><p>It might pull out just one step, like 'Click Apply'. On its own, that step doesn't say which report you're in.</p><p>I've built a similar check at Lyric. It flags text that doesn't make sense on its own.</p><p>A writer decides what to change, then we test the answer again.</p><p>If the article is clear and the answer is still wrong, I'd look into it with Engineering.</p></div>
 </section>
 
 <!-- 10 -->

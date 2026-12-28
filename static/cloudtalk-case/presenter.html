@@ -31,7 +31,7 @@ button:hover{border-color:#0527ff;color:#0527ff}
 <script>
 (function(){
   var ch='BroadcastChannel' in window?new BroadcastChannel('cloudtalk-deck'):null,$=function(id){return document.getElementById(id)};
-  var aim={deck:{1:'1:00',2:'1:15',3:'1:15',4:'5:00 incl. demo',5:'1:00',6:'1:30',7:'1:45',8:'1:15',9:'1:00',10:'1:15',11:'2:00',12:'0:30'},demo:{1:'0:45',2:'1:00',3:'1:30',4:'0:30',5:'1:00'}};
+  var aim={deck:{1:'1:00',2:'1:15',3:'1:15',4:'5:00 incl. demo',5:'1:00',6:'1:30',7:'1:45',8:'1:15',9:'1:00',10:'1:15',11:'2:00',12:'0:30'},demo:{1:'0:45',2:'1:15',3:'1:45',4:'1:00'}};
   var t0=Date.now(),size=18;
   function tick(){var s=Math.floor((Date.now()-t0)/1000);$('timer').firstChild.nodeValue=Math.floor(s/60)+':'+('0'+s%60).slice(-2)}
   setInterval(tick,500);
